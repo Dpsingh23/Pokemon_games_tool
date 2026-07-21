@@ -4,6 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include <cctype>
+#include <vector>
 
 using namespace std;
 
@@ -62,6 +63,9 @@ int main()
 {
     unordered_map <string , Pokemon> PokedexByname;
     unordered_map <int , Pokemon> PokedexByid;
+    unordered_map<string, unordered_map<string, float>> typechart;
+
+    vector<string> deftype;
 
     int i;
     string n;
@@ -83,20 +87,26 @@ int main()
     string binput;
     int searchid;
     
-    ifstream myFile("pokemon.csv");
+    string attype;
+
+    string cinput;
+    bool yehnah;
+
+
+    ifstream pokemons("pokemon.csv");
+    ifstream Chart ("Type_chart.csv");
 
     
-    if (myFile.is_open()) 
+    if (pokemons.is_open()) 
     {
-
         cout<<"File opened successfully!"<<endl;
 
 
         string line;
+        getline(pokemons, line);
 
-        getline(myFile, line);
 
-        while (getline(myFile, line)) 
+        while (getline(pokemons, line)) 
         {
         
             stringstream ss(line);
@@ -173,11 +183,50 @@ int main()
         cout << "ERROR: Could not find or open the file." << endl;
 
     }
+    
+
+    if (Chart.is_open())
+    {
+     
+        string line1;
+        string cell;
+        getline(Chart , line1);
+
+        stringstream ss(line1);
+        getline(ss, cell, ',');
+
+        while (getline(ss, cell , ','))
+        {
+            deftype.push_back(cell);
+        }
+        
+        while (getline(Chart , line1))
+        {
+            stringstream ss(line1);
+
+            getline(ss, cell , ',');
+            attype = cell ;
+
+            int attyIndex = 0;
+
+        while (getline(ss, cell ,','))
+        {
+            typechart[attype][deftype[attyIndex]] = stof(cell);
+
+            ++attyIndex;
+        }
+
+        }
+
+
+    }
 
 
     cout<<"Successfully loaded data into Pokedex!"<<endl;
-        cout<<"Do you wish to search up a Pokemon's stats? (Yes/No): ";
-        cin>>ainput;
+    cout<<"Successfully loaded Pokemon Types into Pokedex!"<<endl;
+
+    cout<<"Do you wish to search up a Pokemon's stats? (Yes/No): ";
+    cin>>ainput;
         
         if (ainput == "yes" || ainput == "Yes") 
         {
@@ -219,6 +268,10 @@ int main()
                 cout<<"Legendary: "<<PokedexByid[searchid].legendary<<endl;
             }
 
+            else
+            {
+                cout << "Error: Pokedex ID not found." << endl;
+            }
         }
 
         else
@@ -268,6 +321,78 @@ int main()
                 cout<<"Invalid input!"<<endl;
                 }
     }
+            
+    
+    cout<<"Do you wish to search up a Type matchups on pokedex?(Yes or No)";
+    cin>>cinput;
+
+    if (cinput == "yes" || cinput == "Yes") 
+        {
+        yehnah = true;
+        } 
+
+    else if (cinput == "no" || cinput == "No")
+        {
+        yehnah = false;
+        } 
+    
+    else
+        {
+        cout<<"Invalid input!"<<endl;
+        }
+    
+        
+
+    while (yehnah == true)
+    {
+    string attcktype = "";
+    string defendingtype = "";
+    string defendingtypetwo = "";
+    float multi1 = 1.0;
+    float multi2 = 1.0;
+
+    cout<<"What is the Type of Attacker Pokemon (Example: Fire , Water , Grass , etc) "<<endl;
+    cin>>attcktype;
+
+    cout<<"What is the Type of Defender Pokemon (Example: Fire , Water , Grass , etc) "<<endl;
+    cin>>defendingtype;
+
+    cout<<"What is the Second Type of Defender Pokemon (Type NO(In full caps) if there is only 1 Type for Defending Pokemon)"<<endl;
+    cin>>defendingtypetwo;
+
+        if (defendingtypetwo == "NO")
+        {
+            cout<<attcktype<<" VS "<<defendingtype<<" Multiplier is: "<<typechart[attcktype][defendingtype]<<endl;
+        }
+
+        else
+        {
+            multi1 = typechart[attcktype][defendingtype];
+            multi2 =typechart[attcktype][defendingtypetwo];
+
+            cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
+        }
+
+        cout<<"Do you wish to look at more Type matchups on pokedex?(Yes or No)";
+        cin>>cinput;
+
+        if (cinput == "yes" || cinput == "Yes") 
+            {
+            yehnah = true;
+            } 
+
+        else if (cinput == "no" || cinput == "No")
+            {
+            yehnah = false;
+            } 
+        
+        else
+            {
+            cout<<"Invalid input!"<<endl;
+            }
+
+    }
+    
 
     return 0;
 };
