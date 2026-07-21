@@ -2,67 +2,272 @@
 #include <unordered_map>
 #include <string>
 #include <fstream>
+#include <sstream>
+#include <cctype>
 
 using namespace std;
 
 struct Pokemon {
 
+    int id;
     string name;
     string type;
+    string second_type;
+    int tot_stats;
     int health;
     int attack;
     int defense;
     int sp_attack;
     int sp_defense;
     int speed;
+    int gen;
+    bool legendary;
 
 
 };
 
-Pokemon createPokemon(string nameph , string typeph , int healthph , int attackph , int defenseph , int sp_attackph , int sp_defenseph , int speedph)
+Pokemon createPokemon( int idt , string namet , string typet , string second_typet ,int tot_statst , int healtht ,
+     int attackt , int defenset , int sp_attackt , int sp_defenset , int speedt , int gent , bool legendaryt)
     {
         Pokemon temp;
-        temp.name = nameph;
-        temp.type = typeph;      
-        temp.health = healthph;
-        temp.attack = attackph;
-        temp.defense = defenseph;
-        temp.sp_attack = sp_attackph;
-        temp.sp_defense = sp_defenseph;
-        temp.speed = speedph;
+        temp.id = idt;
+        temp.name = namet;
+        temp.type = typet;
+        temp.second_type = second_typet;
+        temp.tot_stats = tot_statst;      
+        temp.health = healtht;
+        temp.attack = attackt;
+        temp.defense = defenset;
+        temp.sp_attack = sp_attackt;
+        temp.sp_defense = sp_defenset;
+        temp.speed = speedt;
+        temp.gen = gent;
+        temp.legendary = legendaryt;
 
         return temp;
     };
 
+bool isInt(const string & str) 
+{
+ if (str.empty()) return false;
+
+    for (char c : str) {
+        if (!isdigit(c)) return false;
+    }
+
+    return true;
+};
+
 int main()
 {
-    unordered_map <string , Pokemon> Pokedex;
+    unordered_map <string , Pokemon> PokedexByname;
+    unordered_map <int , Pokemon> PokedexByid;
 
+    int i;
     string n;
     string t;
+    string st;
+    int ts;
     int h;
     int a;
     int d;
     int sa;
     int sd;
     int s;
-    int count = 1;
-    int l;
+    int g;
+    bool l;
 
-    // 1. Create the file reader object and target the file
+    string ainput;
+    bool booll;
+
+    string binput;
+    int searchid;
+    
     ifstream myFile("pokemon.csv");
 
-    // 2. Security check: Did it open successfully?
-    if (myFile.is_open()) {
-        cout << "File opened successfully!" << endl;
     
-    // We will put the reading logic here!
+    if (myFile.is_open()) 
+    {
+
+        cout<<"File opened successfully!"<<endl;
+
+
+        string line;
+
+        getline(myFile, line);
+
+        while (getline(myFile, line)) 
+        {
+        
+            stringstream ss(line);
+            string cell;
+
+
+            getline(ss, cell, ',');
+                i = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                n = cell;
+
+
+            getline(ss, cell, ',');
+                t = cell;
+
+
+            getline(ss, cell, ',');
+                st = cell;
+
+
+            getline(ss, cell, ',');
+                ts = stoi(cell);
+                
+                
+            getline(ss, cell, ',');
+                h = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                a = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                d = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                sa = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                sd = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                s = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                g = stoi(cell); 
+
+
+            getline(ss, cell, ',');
+                l = (cell == "True");
+                
+                
+
+
+            Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l);
+
+            PokedexByname[n] = p;
+            PokedexByid[i] = p;
+
+            
+            }
+        }
     
-    } 
-    else {
+
+    else 
+    {
+
         cout << "ERROR: Could not find or open the file." << endl;
+
     }
 
+
+    cout<<"Successfully loaded data into Pokedex!"<<endl;
+        cout<<"Do you wish to search up a Pokemon's stats? (Yes/No): ";
+        cin>>ainput;
+        
+        if (ainput == "yes" || ainput == "Yes") 
+        {
+            booll = true;  
+        } 
+    
+        else 
+        {
+            booll = false; 
+        }
+
+    
+    while (booll == true)
+    {
+
+        cout<<"Type The name or the pokedex number or / Name of the pokemon"<<endl;
+        cin>>binput;
+
+
+        if (isInt(binput))
+        {
+            searchid = stoi(binput);
+        
+            if (PokedexByid.count(searchid) > 0) 
+            {
+                cout<<"Found "<< PokedexByid[searchid].id<<"!"<<endl;
+                cout<<"Index: "<<PokedexByid[searchid].id<<endl;
+                cout<<"Name: "<<PokedexByid[searchid].name<<endl;
+                cout<<"Type: "<<PokedexByid[searchid].type<<endl;
+                cout<<"Second Type: "<<PokedexByid[searchid].second_type<<endl;
+                cout<<"Total Stats: "<<PokedexByid[searchid].tot_stats<<endl;
+                cout<<"Health: "<<PokedexByid[searchid].health<<endl;
+                cout<<"Attack: "<<PokedexByid[searchid].attack<<endl;
+                cout<<"Defense: "<<PokedexByid[searchid].defense<<endl;
+                cout<<"Special Attack: "<<PokedexByid[searchid].sp_attack<<endl;
+                cout<<"Special Defense: "<<PokedexByid[searchid].sp_defense<<endl;
+                cout<<"Speed: "<<PokedexByid[searchid].speed<<endl;
+                cout<<"Generation: "<<PokedexByid[searchid].gen<<endl;
+                cout<<"Legendary: "<<PokedexByid[searchid].legendary<<endl;
+            }
+
+        }
+
+        else
+        {
+        
+            if (PokedexByname.count(binput) > 0) 
+            {
+                cout<<"Found "<< PokedexByname[binput].id<<"!"<<endl;
+                cout<<"Index: "<<PokedexByname[binput].id<<endl;
+                cout<<"Name: "<<PokedexByname[binput].name<<endl;
+                cout<<"Type: "<<PokedexByname[binput].type<<endl;
+                cout<<"Second Type: "<<PokedexByname[binput].second_type<<endl;
+                cout<<"Total Stats: "<<PokedexByname[binput].tot_stats<<endl;
+                cout<<"Health: "<<PokedexByname[binput].health<<endl;
+                cout<<"Attack: "<<PokedexByname[binput].attack<<endl;
+                cout<<"Defense: "<<PokedexByname[binput].defense<<endl;
+                cout<<"Special Attack: "<<PokedexByname[binput].sp_attack<<endl;
+                cout<<"Special Defense: "<<PokedexByname[binput].sp_defense<<endl;
+                cout<<"Speed: "<<PokedexByname[binput].speed<<endl;
+                cout<<"Generation: "<<PokedexByname[binput].gen<<endl;
+                cout<<"Legendary: "<<PokedexByname[binput].legendary<<endl;
+            }
+
+
+            else
+            {
+                cout << "Error: Pokemon"<<binput<<" not found in database." << endl;
+            }
+
+        }
+
+            cout<<"Do you wish contiue to search up a Pokemon's stats on pokedex?(Yes or No)";
+            cin>>ainput;
+
+            if (ainput == "yes" || ainput == "Yes") 
+                {
+                booll = true;
+                } 
+
+            else if (ainput == "no" || ainput == "No")
+                {
+                booll = false;
+                } 
+            
+            else
+                {
+                cout<<"Invalid input!"<<endl;
+                }
+    }
 
     return 0;
 };
