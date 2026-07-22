@@ -8,6 +8,8 @@
 
 using namespace std;
 
+// Defining Pokemons
+
 struct Pokemon {
 
     int id;
@@ -24,34 +26,36 @@ struct Pokemon {
     int gen;
     bool legendary;
 
-
 };
+
+// A Factory function to create multiple pokemons using data
 
 Pokemon createPokemon( int idt , string namet , string typet , string second_typet ,int tot_statst , int healtht ,
      int attackt , int defenset , int sp_attackt , int sp_defenset , int speedt , int gent , bool legendaryt)
-    {
-        Pokemon temp;
-        temp.id = idt;
-        temp.name = namet;
-        temp.type = typet;
-        temp.second_type = second_typet;
-        temp.tot_stats = tot_statst;      
-        temp.health = healtht;
-        temp.attack = attackt;
-        temp.defense = defenset;
-        temp.sp_attack = sp_attackt;
-        temp.sp_defense = sp_defenset;
-        temp.speed = speedt;
-        temp.gen = gent;
-        temp.legendary = legendaryt;
+{
+    Pokemon temp;
+    temp.id = idt;
+    temp.name = namet;
+    temp.type = typet;
+    temp.second_type = second_typet;
+    temp.tot_stats = tot_statst;      
+    temp.health = healtht;
+    temp.attack = attackt;
+    temp.defense = defenset;
+    temp.sp_attack = sp_attackt;
+    temp.sp_defense = sp_defenset;
+    temp.speed = speedt;
+    temp.gen = gent;
+    temp.legendary = legendaryt;
 
-        return temp;
-    };
+    return temp;
+};
+
+// Helper Function to identify if a string is purely Integer or not
 
 bool isInt(const string & str) 
 {
- if (str.empty()) return false;
-
+    if (str.empty()) return false;
     for (char c : str) {
         if (!isdigit(c)) return false;
     }
@@ -59,200 +63,139 @@ bool isInt(const string & str)
     return true;
 };
 
-int main()
-{
+
+//  POKEDEX STRUCT Defined all the function here
+
+struct Pokedex {
+
     unordered_map <string , Pokemon> PokedexByname;
     unordered_map <int , Pokemon> PokedexByid;
-    unordered_map<string, unordered_map<string, float>> typechart;
 
+    unordered_map<string, unordered_map<string, float>> typechart;
     vector<string> deftype;
 
-    int i;
-    string n;
-    string t;
-    string st;
-    int ts;
-    int h;
-    int a;
-    int d;
-    int sa;
-    int sd;
-    int s;
-    int g;
-    bool l;
+    // 1. FILE LOADING LOGIC
+    bool loadData() {
 
-    string ainput;
-    bool booll;
+        int i;//-----------------> Index
+        string n;//--------------> name 
+        string t;//--------------> Type
+        string st;//-------------> second type
+        int ts;//----------------> total stats
+        int h;//-----------------> health
+        int a;//-----------------> attack
+        int d;//-----------------> defense
+        int sa;//----------------> special attack
+        int sd;//----------------> special defense
+        int s;//-----------------> speed
+        int g;//-----------------> generation
+        bool l;//----------------> Legendary
 
-    string binput;
-    int searchid;
-    
-    string attype;
+        string attype;// a helper variable for type calculation
 
-    string cinput;
-    bool yehnah;
+        // Loading Comma Seperated Value charts that contain pokemons and type matchup data
+        ifstream pokemons("pokemon.csv");
+        ifstream Chart ("Type_chart.csv");
 
-
-    ifstream pokemons("pokemon.csv");
-    ifstream Chart ("Type_chart.csv");
-
-    
-    if (pokemons.is_open()) 
-    {
-        cout<<"File opened successfully!"<<endl;
-
-
-        string line;
-        getline(pokemons, line);
-
-
-        while (getline(pokemons, line)) 
+        // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
+        if (pokemons.is_open()) 
         {
-        
-            stringstream ss(line);
-            string cell;
+            cout<<"File opened successfully!"<<endl;
+            string line;
+            getline(pokemons, line);
 
+            while (getline(pokemons, line)) 
+            {
+                stringstream ss(line);
+                string cell;
 
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 i = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 n = cell;
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 t = cell;
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 st = cell;
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 ts = stoi(cell);
-                
-                
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 h = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 a = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 d = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 sa = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 sd = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 s = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 g = stoi(cell); 
-
-
-            getline(ss, cell, ',');
+                getline(ss, cell, ','); 
                 l = (cell == "True");
-                
-                
 
 
-            Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l);
-
-            PokedexByname[n] = p;
-            PokedexByid[i] = p;
-
-            
+                Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l);
+                PokedexByname[n] = p;
+                PokedexByid[i] = p;
             }
         }
-    
-
-    else 
-    {
-
-        cout << "ERROR: Could not find or open the file." << endl;
-
-    }
-    
-
-    if (Chart.is_open())
-    {
-     
-        string line1;
-        string cell;
-        getline(Chart , line1);
-
-        stringstream ss(line1);
-        getline(ss, cell, ',');
-
-        while (getline(ss, cell , ','))
-        {
-            deftype.push_back(cell);
-        }
-        
-        while (getline(Chart , line1))
-        {
-            stringstream ss(line1);
-
-            getline(ss, cell , ',');
-            attype = cell ;
-
-            int attyIndex = 0;
-
-        while (getline(ss, cell ,','))
-        {
-            typechart[attype][deftype[attyIndex]] = stof(cell);
-
-            ++attyIndex;
-        }
-
-        }
 
 
-    }
-
-
-    cout<<"Successfully loaded data into Pokedex!"<<endl;
-    cout<<"Successfully loaded Pokemon Types into Pokedex!"<<endl;
-
-    cout<<"Do you wish to search up a Pokemon's stats? (Yes/No): ";
-    cin>>ainput;
-        
-        if (ainput == "yes" || ainput == "Yes") 
-        {
-            booll = true;  
-        } 
-    
         else 
         {
-            booll = false; 
+            cout << "ERROR: Could not find or open the file." << endl;
+            return false;
         }
 
-    
-    while (booll == true)
-    {
 
-        cout<<"Type The name or the pokedex number or / Name of the pokemon"<<endl;
-        cin>>binput;
+        if (Chart.is_open())
+        {
+            string line1;
+            string cell;
+            getline(Chart , line1);
 
+            stringstream ss(line1);
+            getline(ss, cell, ',');
 
+            while (getline(ss, cell , ','))
+            {
+                deftype.push_back(cell);
+            }
+            
+            while (getline(Chart , line1))
+            {
+                stringstream ss2(line1); // Renamed inner stream to ss2 to avoid confusion
+                getline(ss2, cell , ',');
+                attype = cell ;
+                int attyIndex = 0;
+
+                while (getline(ss2, cell ,','))
+                {
+                    typechart[attype][deftype[attyIndex]] = stof(cell);
+                    ++attyIndex;
+                }
+            }
+        }
+
+        cout<<"Successfully loaded data into Pokedex!"<<endl;
+        cout<<"Successfully loaded Pokemon Types into Pokedex!"<<endl;
+        return true;
+    }
+
+    // 2. SEARCH LOGIC
+    void searchPokemon(string binput) {
+        int searchid;
+        
         if (isInt(binput))
         {
             searchid = stoi(binput);
-        
+
             if (PokedexByid.count(searchid) > 0) 
             {
-                cout<<"Found "<< PokedexByid[searchid].id<<"!"<<endl;
+                cout<<"Found "<< PokedexByid[searchid].name<<"!"<<endl;
                 cout<<"Index: "<<PokedexByid[searchid].id<<endl;
                 cout<<"Name: "<<PokedexByid[searchid].name<<endl;
                 cout<<"Type: "<<PokedexByid[searchid].type<<endl;
@@ -272,11 +215,11 @@ int main()
             {
                 cout << "Error: Pokedex ID not found." << endl;
             }
+
         }
 
         else
         {
-        
             if (PokedexByname.count(binput) > 0) 
             {
                 cout<<"Found "<< PokedexByname[binput].id<<"!"<<endl;
@@ -295,71 +238,19 @@ int main()
                 cout<<"Legendary: "<<PokedexByname[binput].legendary<<endl;
             }
 
-
+            
             else
             {
-                cout << "Error: Pokemon"<<binput<<" not found in database." << endl;
+                cout << "Error: Pokemon "<<binput<<" not found in database." << endl;
             }
 
         }
 
-            cout<<"Do you wish contiue to search up a Pokemon's stats on pokedex?(Yes or No)";
-            cin>>ainput;
-
-            if (ainput == "yes" || ainput == "Yes") 
-                {
-                booll = true;
-                } 
-
-            else if (ainput == "no" || ainput == "No")
-                {
-                booll = false;
-                } 
-            
-            else
-                {
-                cout<<"Invalid input!"<<endl;
-                }
     }
-            
-    
-    cout<<"Do you wish to search up a Type matchups on pokedex?(Yes or No)";
-    cin>>cinput;
 
-    if (cinput == "yes" || cinput == "Yes") 
-        {
-        yehnah = true;
-        } 
+    // Type match calculator
 
-    else if (cinput == "no" || cinput == "No")
-        {
-        yehnah = false;
-        } 
-    
-    else
-        {
-        cout<<"Invalid input!"<<endl;
-        }
-    
-        
-
-    while (yehnah == true)
-    {
-    string attcktype = "";
-    string defendingtype = "";
-    string defendingtypetwo = "";
-    float multi1 = 1.0;
-    float multi2 = 1.0;
-
-    cout<<"What is the Type of Attacker Pokemon (Example: Fire , Water , Grass , etc) "<<endl;
-    cin>>attcktype;
-
-    cout<<"What is the Type of Defender Pokemon (Example: Fire , Water , Grass , etc) "<<endl;
-    cin>>defendingtype;
-
-    cout<<"What is the Second Type of Defender Pokemon (Type NO(In full caps) if there is only 1 Type for Defending Pokemon)"<<endl;
-    cin>>defendingtypetwo;
-
+    void calculateMatchup(string attcktype, string defendingtype, string defendingtypetwo) {
         if (defendingtypetwo == "NO")
         {
             cout<<attcktype<<" VS "<<defendingtype<<" Multiplier is: "<<typechart[attcktype][defendingtype]<<endl;
@@ -367,32 +258,28 @@ int main()
 
         else
         {
-            multi1 = typechart[attcktype][defendingtype];
-            multi2 =typechart[attcktype][defendingtypetwo];
-
+            float multi1 = typechart[attcktype][defendingtype];
+            float multi2 = typechart[attcktype][defendingtypetwo];
             cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
         }
-
-        cout<<"Do you wish to look at more Type matchups on pokedex?(Yes or No)";
-        cin>>cinput;
-
-        if (cinput == "yes" || cinput == "Yes") 
-            {
-            yehnah = true;
-            } 
-
-        else if (cinput == "no" || cinput == "No")
-            {
-            yehnah = false;
-            } 
-        
-        else
-            {
-            cout<<"Invalid input!"<<endl;
-            }
-
     }
+};
+
+
+int main()
+{
+    // Loading all the logic into Program
+    Pokedex myDex;
+    myDex.loadData();
+
+    bool isRunning = true;
+
     
+    while (isRunning)
+    {
+       
+        break; 
+    }
 
     return 0;
-};
+}
