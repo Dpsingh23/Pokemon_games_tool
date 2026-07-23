@@ -62,7 +62,8 @@ struct Moves {
     int power;
     int accuracy;
     int pp;
-    
+ 
+    void searchMove(string);
 };
 
 
@@ -104,11 +105,6 @@ struct Pokedex {
     unordered_map <string , Pokemon> PokedexByname;
     unordered_map <int , Pokemon> PokedexByid;
 
-    unordered_map<string, unordered_map<string, float>> typechart;
-    vector<string> deftype;
-
-    unordered_map <string , Moves> movesByname;
-    unordered_map <int , Moves> movesByid;
 
     // 1. FILE LOADING LOGIC
     bool loadData() {
@@ -127,20 +123,10 @@ struct Pokedex {
         int g;//-----------------> generation variable for pokemons
         bool l;//----------------> Legendary bool for pokemons
 
-        int mi;//-----------------> Index variable for moves
-        string mn;//--------------> name string for moves
-        string mt;//--------------> Type string for moves
-        string mc;//--------------> category string for moves
-        int ma;//-----------------> accuracy variable for moves
-        int mp;//-----------------> power variable for moves
-        int mpp;//----------------> PP variable for moves
-
-        string attype;// a helper variable for type calculation
 
         // Loading Comma Seperated Value charts that contain pokemons and type matchup data
         ifstream pokemons("pokemon.csv");
-        ifstream Chart ("Type_chart.csv");
-        ifstream moves ("moves.csv");
+
 
         // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
         if (pokemons.is_open()) 
@@ -195,80 +181,11 @@ struct Pokedex {
             return false;
         }
 
-        // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
-        if (moves.is_open()) 
-        {
-            cout<<"Moves File opened successfully!"<<endl;
-            string line;
-            getline(moves, line);
-
-            while (getline(moves, line)) 
-            {
-                stringstream ss(line);
-                string cell;
-
-                getline(ss, cell, ','); 
-                mi = stoi(cell); 
-                getline(ss, cell, ','); 
-                mn = cell;
-                getline(ss, cell, ','); 
-                mt = cell;
-                getline(ss, cell, ','); 
-                mc = cell;
-                getline(ss, cell, ','); 
-                mp = stoi(cell);
-                getline(ss, cell, ','); 
-                ma = stoi(cell); 
-                getline(ss, cell, ','); 
-                mpp = stoi(cell);
-
-
-                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp);
-                movesByname[mn] = m;
-                movesByid[mi] = m;
-            }
-        }
-
-
-        else 
-        {
-            cout << "ERROR: Could not find or open the moves.csv file." << endl;
-            return false;
-        }
-
-        if (Chart.is_open())
-        {
-            string line1;
-            string cell;
-            getline(Chart , line1);
-
-            stringstream ss(line1);
-            getline(ss, cell, ',');
-
-            while (getline(ss, cell , ','))
-            {
-                deftype.push_back(cell);
-            }
-            
-            while (getline(Chart , line1))
-            {
-                stringstream ss2(line1); // Renamed inner stream to ss2 to avoid confusion
-                getline(ss2, cell , ',');
-                attype = cell ;
-                int attyIndex = 0;
-
-                while (getline(ss2, cell ,','))
-                {
-                    typechart[attype][deftype[attyIndex]] = stof(cell);
-                    ++attyIndex;
-                }
-            }
-        }
-
-        cout<<"Successfully loaded data into Pokedex!"<<endl;
-        cout<<"Successfully loaded Pokemon Types into Pokedex!"<<endl;
         return true;
+
     }
+
+
 
     // 2. SEARCH LOGIC
     void searchPokemon(string ainput) {
@@ -334,8 +251,117 @@ struct Pokedex {
     }
 
 
-    void searchMove(string binput)
+};
+
+struct Pokeset {
+
+    unordered_map<string, unordered_map<string, float>> typechart;
+    vector<string> deftype;
+
+    unordered_map <string , Moves> movesByname;
+    unordered_map <int , Moves> movesByid;
+
+
+
+    bool LoadData()
     {
+
+        int mi;//-----------------> Index variable for moves
+        string mn;//--------------> name string for moves
+        string mt;//--------------> Type string for moves
+        string mc;//--------------> category string for moves
+        int ma;//-----------------> accuracy variable for moves
+        int mp;//-----------------> power variable for moves
+        int mpp;//----------------> PP variable for moves
+
+        string attype;// a helper variable for type calculation
+
+        ifstream Chart ("Type_chart.csv");
+        ifstream moves ("moves.csv");
+
+
+    // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
+
+        if (moves.is_open()) 
+        {
+            cout<<"Moves File opened successfully!"<<endl;
+            string line;
+            getline(moves, line);
+
+            while (getline(moves, line)) 
+            {
+                stringstream ss(line);
+                string cell;
+
+                getline(ss, cell, ','); 
+                mi = stoi(cell); 
+                getline(ss, cell, ','); 
+                mn = cell;
+                getline(ss, cell, ','); 
+                mt = cell;
+                getline(ss, cell, ','); 
+                mc = cell;
+                getline(ss, cell, ','); 
+                mp = stoi(cell);
+                getline(ss, cell, ','); 
+                ma = stoi(cell); 
+                getline(ss, cell, ','); 
+                mpp = stoi(cell);
+
+
+                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp);
+                movesByname[mn] = m;
+                movesByid[mi] = m;
+            }
+        }
+
+
+        else 
+        {
+            cout << "ERROR: Could not find or open the moves.csv file." << endl;
+            return false;
+        }
+
+
+        if (Chart.is_open())
+        {
+            string line1;
+            string cell;
+            getline(Chart , line1);
+
+            stringstream ss(line1);
+            getline(ss, cell, ',');
+
+            while (getline(ss, cell , ','))
+            {
+                deftype.push_back(cell);
+            }
+            
+            while (getline(Chart , line1))
+            {
+                stringstream ss2(line1); // Renamed inner stream to ss2 to avoid confusion
+                getline(ss2, cell , ',');
+                attype = cell ;
+                int attyIndex = 0;
+
+                while (getline(ss2, cell ,','))
+                {
+                    typechart[attype][deftype[attyIndex]] = stof(cell);
+                    ++attyIndex;
+                }
+            }
+
+        }
+
+        cout<<"Successfully loaded data into Pokedex!"<<endl;
+        cout<<"Successfully loaded Pokemon Types into Pokedex!"<<endl;
+
+        return true;
+        
+    }
+    
+
+    void searchMove(string binput){
 
         if (movesByname.count(binput) > 0) 
             {
@@ -356,14 +382,13 @@ struct Pokedex {
                 cout << "Error: Move "<<binput<<" not found in database." << endl;
             }
 
-
-
-
     }
 
-    // Type match calculator
 
-    void calculateMatchup(string attcktype, string defendingtype, string defendingtypetwo) {
+
+        // Type match calculator
+
+        void calculateMatchup(string attcktype, string defendingtype, string defendingtypetwo) {
         if (defendingtypetwo == "NO")
         {
             cout<<attcktype<<" VS "<<defendingtype<<" Multiplier is: "<<typechart[attcktype][defendingtype]<<endl;
@@ -376,7 +401,11 @@ struct Pokedex {
             cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
         }
     }
+        
+
 };
+    
+
 
 
 int main()
@@ -434,4 +463,4 @@ int main()
     // 4. Cleanup
     CloseWindow();
     return 0;
-}
+};
