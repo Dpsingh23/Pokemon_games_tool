@@ -5,6 +5,7 @@
 #include <sstream>
 #include <cctype>
 #include <vector>
+#include <raylib.h>
 
 using namespace std;
 
@@ -51,6 +52,38 @@ Pokemon createPokemon( int idt , string namet , string typet , string second_typ
     return temp;
 };
 
+
+struct Moves {
+
+    int id;
+    string name;
+    string type;
+    string category;
+    int power;
+    int accuracy;
+    int pp;
+    
+};
+
+
+Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte)
+{
+
+ Moves temp;
+
+    temp.id = idte;
+    temp.name = namete;
+    temp.type = typete;
+    temp.category = categoryte;      
+    temp.power = powerte;
+    temp.accuracy = accuracyte;
+    temp.pp = ppte;
+
+    return temp;
+
+};
+
+
 // Helper Function to identify if a string is purely Integer or not
 
 bool isInt(const string & str) 
@@ -74,33 +107,45 @@ struct Pokedex {
     unordered_map<string, unordered_map<string, float>> typechart;
     vector<string> deftype;
 
+    unordered_map <string , Moves> movesByname;
+    unordered_map <int , Moves> movesByid;
+
     // 1. FILE LOADING LOGIC
     bool loadData() {
 
-        int i;//-----------------> Index
-        string n;//--------------> name 
-        string t;//--------------> Type
-        string st;//-------------> second type
-        int ts;//----------------> total stats
-        int h;//-----------------> health
-        int a;//-----------------> attack
-        int d;//-----------------> defense
-        int sa;//----------------> special attack
-        int sd;//----------------> special defense
-        int s;//-----------------> speed
-        int g;//-----------------> generation
-        bool l;//----------------> Legendary
+        int i;//-----------------> Index variable for pokemons
+        string n;//--------------> name string for pokemons
+        string t;//--------------> Type string for pokemons
+        string st;//-------------> second string type for pokemons
+        int ts;//----------------> total variable stats for pokemons
+        int h;//-----------------> health variable for pokemons
+        int a;//-----------------> attack variable for pokemons
+        int d;//-----------------> defense variable for pokemons
+        int sa;//----------------> special variable attack for pokemons
+        int sd;//----------------> special variable defense for pokemons
+        int s;//-----------------> speed variable for pokemons
+        int g;//-----------------> generation variable for pokemons
+        bool l;//----------------> Legendary bool for pokemons
+
+        int mi;//-----------------> Index variable for moves
+        string mn;//--------------> name string for moves
+        string mt;//--------------> Type string for moves
+        string mc;//--------------> category string for moves
+        int ma;//-----------------> accuracy variable for moves
+        int mp;//-----------------> power variable for moves
+        int mpp;//----------------> PP variable for moves
 
         string attype;// a helper variable for type calculation
 
         // Loading Comma Seperated Value charts that contain pokemons and type matchup data
         ifstream pokemons("pokemon.csv");
         ifstream Chart ("Type_chart.csv");
+        ifstream moves ("moves.csv");
 
         // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
         if (pokemons.is_open()) 
         {
-            cout<<"File opened successfully!"<<endl;
+            cout<<"Pokemon File opened successfully!"<<endl;
             string line;
             getline(pokemons, line);
 
@@ -146,10 +191,50 @@ struct Pokedex {
 
         else 
         {
-            cout << "ERROR: Could not find or open the file." << endl;
+            cout << "ERROR: Could not find or open the Pokemon.csv file." << endl;
             return false;
         }
 
+        // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
+        if (moves.is_open()) 
+        {
+            cout<<"Moves File opened successfully!"<<endl;
+            string line;
+            getline(moves, line);
+
+            while (getline(moves, line)) 
+            {
+                stringstream ss(line);
+                string cell;
+
+                getline(ss, cell, ','); 
+                mi = stoi(cell); 
+                getline(ss, cell, ','); 
+                mn = cell;
+                getline(ss, cell, ','); 
+                mt = cell;
+                getline(ss, cell, ','); 
+                mc = cell;
+                getline(ss, cell, ','); 
+                mp = stoi(cell);
+                getline(ss, cell, ','); 
+                ma = stoi(cell); 
+                getline(ss, cell, ','); 
+                mpp = stoi(cell);
+
+
+                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp);
+                movesByname[mn] = m;
+                movesByid[mi] = m;
+            }
+        }
+
+
+        else 
+        {
+            cout << "ERROR: Could not find or open the moves.csv file." << endl;
+            return false;
+        }
 
         if (Chart.is_open())
         {
@@ -186,29 +271,29 @@ struct Pokedex {
     }
 
     // 2. SEARCH LOGIC
-    void searchPokemon(string binput) {
-        int searchid;
+    void searchPokemon(string ainput) {
+        int PMsearchid;
         
-        if (isInt(binput))
+        if (isInt(ainput))
         {
-            searchid = stoi(binput);
+            PMsearchid = stoi(ainput);
 
-            if (PokedexByid.count(searchid) > 0) 
+            if (PokedexByid.count(PMsearchid) > 0) 
             {
-                cout<<"Found "<< PokedexByid[searchid].name<<"!"<<endl;
-                cout<<"Index: "<<PokedexByid[searchid].id<<endl;
-                cout<<"Name: "<<PokedexByid[searchid].name<<endl;
-                cout<<"Type: "<<PokedexByid[searchid].type<<endl;
-                cout<<"Second Type: "<<PokedexByid[searchid].second_type<<endl;
-                cout<<"Total Stats: "<<PokedexByid[searchid].tot_stats<<endl;
-                cout<<"Health: "<<PokedexByid[searchid].health<<endl;
-                cout<<"Attack: "<<PokedexByid[searchid].attack<<endl;
-                cout<<"Defense: "<<PokedexByid[searchid].defense<<endl;
-                cout<<"Special Attack: "<<PokedexByid[searchid].sp_attack<<endl;
-                cout<<"Special Defense: "<<PokedexByid[searchid].sp_defense<<endl;
-                cout<<"Speed: "<<PokedexByid[searchid].speed<<endl;
-                cout<<"Generation: "<<PokedexByid[searchid].gen<<endl;
-                cout<<"Legendary: "<<PokedexByid[searchid].legendary<<endl;
+                cout<<"Found "<< PokedexByid[PMsearchid].name<<"!"<<endl;
+                cout<<"Index: "<<PokedexByid[PMsearchid].id<<endl;
+                cout<<"Name: "<<PokedexByid[PMsearchid].name<<endl;
+                cout<<"Type: "<<PokedexByid[PMsearchid].type<<endl;
+                cout<<"Second Type: "<<PokedexByid[PMsearchid].second_type<<endl;
+                cout<<"Total Stats: "<<PokedexByid[PMsearchid].tot_stats<<endl;
+                cout<<"Health: "<<PokedexByid[PMsearchid].health<<endl;
+                cout<<"Attack: "<<PokedexByid[PMsearchid].attack<<endl;
+                cout<<"Defense: "<<PokedexByid[PMsearchid].defense<<endl;
+                cout<<"Special Attack: "<<PokedexByid[PMsearchid].sp_attack<<endl;
+                cout<<"Special Defense: "<<PokedexByid[PMsearchid].sp_defense<<endl;
+                cout<<"Speed: "<<PokedexByid[PMsearchid].speed<<endl;
+                cout<<"Generation: "<<PokedexByid[PMsearchid].gen<<endl;
+                cout<<"Legendary: "<<PokedexByid[PMsearchid].legendary<<endl;
             }
 
             else
@@ -220,31 +305,59 @@ struct Pokedex {
 
         else
         {
-            if (PokedexByname.count(binput) > 0) 
+            if (PokedexByname.count(ainput) > 0) 
             {
-                cout<<"Found "<< PokedexByname[binput].id<<"!"<<endl;
-                cout<<"Index: "<<PokedexByname[binput].id<<endl;
-                cout<<"Name: "<<PokedexByname[binput].name<<endl;
-                cout<<"Type: "<<PokedexByname[binput].type<<endl;
-                cout<<"Second Type: "<<PokedexByname[binput].second_type<<endl;
-                cout<<"Total Stats: "<<PokedexByname[binput].tot_stats<<endl;
-                cout<<"Health: "<<PokedexByname[binput].health<<endl;
-                cout<<"Attack: "<<PokedexByname[binput].attack<<endl;
-                cout<<"Defense: "<<PokedexByname[binput].defense<<endl;
-                cout<<"Special Attack: "<<PokedexByname[binput].sp_attack<<endl;
-                cout<<"Special Defense: "<<PokedexByname[binput].sp_defense<<endl;
-                cout<<"Speed: "<<PokedexByname[binput].speed<<endl;
-                cout<<"Generation: "<<PokedexByname[binput].gen<<endl;
-                cout<<"Legendary: "<<PokedexByname[binput].legendary<<endl;
+                cout<<"Found "<< PokedexByname[ainput].id<<"!"<<endl;
+                cout<<"Index: "<<PokedexByname[ainput].id<<endl;
+                cout<<"Name: "<<PokedexByname[ainput].name<<endl;
+                cout<<"Type: "<<PokedexByname[ainput].type<<endl;
+                cout<<"Second Type: "<<PokedexByname[ainput].second_type<<endl;
+                cout<<"Total Stats: "<<PokedexByname[ainput].tot_stats<<endl;
+                cout<<"Health: "<<PokedexByname[ainput].health<<endl;
+                cout<<"Attack: "<<PokedexByname[ainput].attack<<endl;
+                cout<<"Defense: "<<PokedexByname[ainput].defense<<endl;
+                cout<<"Special Attack: "<<PokedexByname[ainput].sp_attack<<endl;
+                cout<<"Special Defense: "<<PokedexByname[ainput].sp_defense<<endl;
+                cout<<"Speed: "<<PokedexByname[ainput].speed<<endl;
+                cout<<"Generation: "<<PokedexByname[ainput].gen<<endl;
+                cout<<"Legendary: "<<PokedexByname[ainput].legendary<<endl;
             }
 
-            
+
             else
             {
-                cout << "Error: Pokemon "<<binput<<" not found in database." << endl;
+                cout << "Error: Pokemon "<<ainput<<" not found in database." << endl;
             }
 
         }
+
+    }
+
+
+    void searchMove(string binput)
+    {
+
+        if (movesByname.count(binput) > 0) 
+            {
+                cout<<"Found "<< movesByname[binput].id<<"!"<<endl;
+                cout<<"Index: "<<movesByname[binput].id<<endl;
+                cout<<"Name: "<<movesByname[binput].name<<endl;
+                cout<<"Type: "<<movesByname[binput].type<<endl;
+                cout<<"Category: "<<movesByname[binput].category<<endl;
+                cout<<"Power: "<<movesByname[binput].power<<endl;
+                cout<<"Accuracy: "<<movesByname[binput].accuracy<<endl;
+                cout<<"PP: "<<movesByname[binput].pp<<endl;
+
+            }
+
+
+            else
+            {
+                cout << "Error: Move "<<binput<<" not found in database." << endl;
+            }
+
+
+
 
     }
 
@@ -268,18 +381,57 @@ struct Pokedex {
 
 int main()
 {
-    // Loading all the logic into Program
+    // 1. Load data into your engine
     Pokedex myDex;
-    myDex.loadData();
-
-    bool isRunning = true;
-
-    
-    while (isRunning)
-    {
-       
-        break; 
+    if (!myDex.loadData()) {
+        return 1;
     }
 
+    // 2. Initialize Raylib 60 FPS Window (800x450 resolution)
+    InitWindow(800, 450, "SoulSilver Live Companion - Raylib Test");
+    SetTargetFPS(60);
+
+    // Fetch test Pokemon data once
+    Pokemon totodile = myDex.PokedexByid[158];
+
+    // 3. The 60 FPS Graphical Loop
+    while (!WindowShouldClose())
+    {
+        // --- DRAWING PHASE ---
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+
+            // Title
+            DrawText("SoulSilver Live Companion (Raylib 60 FPS)", 20, 20, 20, DARKGRAY);
+            DrawLine(20, 50, 780, 50, LIGHTGRAY);
+
+            // Pokemon Card Box
+            DrawRectangle(20, 70, 350, 320, LIGHTGRAY);
+            DrawRectangleLines(20, 70, 350, 320, DARKGRAY);
+
+            // Render Pokemon Stats onto Screen
+            DrawText(TextFormat("Name: %s (#%d)", totodile.name.c_str(), totodile.id), 40, 90, 20, BLACK);
+            DrawText(TextFormat("Type: %s / %s", totodile.type.c_str(), totodile.second_type.c_str()), 40, 120, 18, DARKBLUE);
+            DrawText(TextFormat("HP: %d", totodile.health), 40, 160, 18, RED);
+            DrawText(TextFormat("Attack: %d", totodile.attack), 40, 185, 18, ORANGE);
+            DrawText(TextFormat("Defense: %d", totodile.defense), 40, 210, 18, GOLD);
+            DrawText(TextFormat("Sp. Atk: %d", totodile.sp_attack), 40, 235, 18, BLUE);
+            DrawText(TextFormat("Sp. Def: %d", totodile.sp_defense), 40, 260, 18, GREEN);
+            DrawText(TextFormat("Speed: %d", totodile.speed), 40, 285, 18, PURPLE);
+
+            // Type Matchup Quick Test Box
+            DrawRectangle(400, 70, 370, 150, SKYBLUE);
+            DrawText("Type Matchup Calculator Test:", 410, 85, 18, DARKBLUE);
+            DrawText("Electric VS Water/Flying (Gyarados)", 410, 120, 16, BLACK);
+            DrawText("Multiplier: 4.0x (SUPER EFFECTIVE!)", 410, 150, 18, RED);
+
+            // Instructions
+            DrawText("Press ESC to close window", 20, 410, 16, GRAY);
+
+        EndDrawing();
+    }
+
+    // 4. Cleanup
+    CloseWindow();
     return 0;
 }
