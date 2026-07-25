@@ -263,7 +263,7 @@ struct Pokeset {
 
 
 
-    bool LoadData()
+    bool loadData()
     {
 
         int mi;//-----------------> Index variable for moves
@@ -357,11 +357,38 @@ struct Pokeset {
         cout<<"Successfully loaded Pokemon Types into Pokedex!"<<endl;
 
         return true;
-        
-    }
-    
 
-    void searchMove(string binput){
+    }
+
+ void searchMove(string binput){
+
+    int MVsearchid;
+
+    if(isInt(binput))
+    {
+
+        MVsearchid = stoi(binput);
+
+        if(movesByid.count(MVsearchid) > 0)
+        {
+         cout<<"Found "<< movesByid[MVsearchid].name<<"!"<<endl;
+         cout<<"Index: "<<movesByid[MVsearchid].id<<endl;
+         cout<<"Name: "<<movesByid[MVsearchid].name<<endl;
+         cout<<"Type: "<<movesByid[MVsearchid].type<<endl;
+         cout<<"Category: "<<movesByid[MVsearchid].category<<endl;
+         cout<<"Power: "<<movesByid[MVsearchid].power<<endl;
+         cout<<"Accuracy: "<<movesByid[MVsearchid].accuracy<<endl;
+         cout<<"PP: "<<movesByid[MVsearchid].pp<<endl;
+
+
+    }
+
+    else{
+        cout<<"Error: Move id : "<<MVsearchid<<" not found !"<<endl;
+    }
+}
+
+else{
 
         if (movesByname.count(binput) > 0) 
             {
@@ -383,7 +410,7 @@ struct Pokeset {
             }
 
     }
-
+}
 
 
         // Type match calculator
@@ -401,10 +428,9 @@ struct Pokeset {
             cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
         }
     }
-        
 
 };
-    
+
 
 
 
@@ -412,7 +438,10 @@ int main()
 {
     // 1. Load data into your engine
     Pokedex myDex;
-    if (!myDex.loadData()) {
+    Pokeset mySet;
+
+    
+    if (!myDex.loadData() || !mySet.loadData()) {
         return 1;
     }
 
