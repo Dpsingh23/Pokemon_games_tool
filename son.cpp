@@ -493,7 +493,7 @@ void searchMove(string binput){
         }
     }
 
-void searchmoveset(int searchPokeid)
+void searchmovesetByid(int searchPokeid)
 {
 
     if (movesetBypokeid.count(searchPokeid) > 0)
@@ -532,6 +532,45 @@ void searchmoveset(int searchPokeid)
 
 }
 
+
+void searchmovesetByname(string searchPokename)
+{
+
+    if (movesetBypokename.count(searchPokename) > 0)
+    {
+        cout<<"The moveset for the pokemon with Name: "<<searchPokename<<":"<<endl;
+    
+            for ( Movesets ms : movesetBypokename[searchPokename])
+        {
+            int MoveID = ms.mid;
+
+            if (movesByid.count(MoveID) > 0)
+            {
+                Moves aMove = movesByid[MoveID];
+
+                cout<<"The Pokemon with ID: "<<searchPokename<<" Can learn "<<aMove.name<<" at "<<ms.level<<" By "<<ms.learn_methord<<endl;
+                cout<<"Move Info :"<<endl;
+
+                cout<<"Name :"<<aMove.name<<endl;
+                cout<<"Move Type :"<<aMove.type<<endl;
+                cout<<"Move Category :"<<aMove.category<<endl;
+                cout<<"Move Power :"<<aMove.power<<endl;
+                cout<<"Move Accuracy :"<<aMove.accuracy<<endl;
+                cout<<"Move PP :"<<aMove.pp<<endl;
+            }
+            
+        }
+        
+    }
+    
+    else
+    {
+
+        cout<<"No moves found for Pokemon with ID "<<searchPokename<<endl;
+
+    }
+
+}
 };
 
 
