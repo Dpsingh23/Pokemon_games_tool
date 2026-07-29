@@ -85,6 +85,25 @@ Moves createmove(int idte , string namete , string typete , string categoryte , 
 };
 
 
+struct Movesets {
+
+    int pid;
+    int mid;
+    string learn_methord;
+    int level;
+
+};
+
+Movesets createmoveset(int pidt , int midt , string learn_methordt , int levelt)
+{
+    Movesets temp;
+
+    temp.pid = pidt;
+    temp.mid = midt;
+    temp.learn_methord = learn_methordt;
+    temp.level = levelt;
+};
+
 // Helper Function to identify if a string is purely Integer or not
 
 bool isInt(const string & str) 
@@ -187,7 +206,7 @@ struct Pokedex {
 
 
 
-    // 2. SEARCH LOGIC
+    //  SEARCH LOGIC
     void searchPokemon(string ainput) {
         int PMsearchid;
         
@@ -261,6 +280,9 @@ struct Pokeset {
     unordered_map <string , Moves> movesByname;
     unordered_map <int , Moves> movesByid;
 
+    unordered_map <string , vector<Movesets>> movesetBypokename;
+    unordered_map <int , vector<Movesets>> movesetBypokeid;
+
 
 
     bool loadData()
@@ -274,10 +296,16 @@ struct Pokeset {
         int mp;//-----------------> power variable for moves
         int mpp;//----------------> PP variable for moves
 
+        int pi;
+        int im;
+        string lm;
+        int le;
+
         string attype;// a helper variable for type calculation
 
         ifstream Chart ("Type_chart.csv");
         ifstream moves ("moves.csv");
+        ifstream moveset ("pokemon_movesets.csv");
 
 
     // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
@@ -353,14 +381,48 @@ struct Pokeset {
 
         }
 
+        if (moveset.is_open())
+        {
+            cout<<"Moveset file successfully opened"<<endl;
+
+            string line2;
+            getline(moveset , line2);
+            
+            while (getline(moveset , line2))
+            {
+                stringstream ss(line2);
+                string cell;
+
+                getline(ss, cell, ','); 
+                pi = stoi(cell); 
+
+                getline(ss, cell, ','); 
+                im = stoi(cell); 
+
+                getline(ss, cell, ','); 
+                lm = cell; 
+
+                getline(ss, cell, ','); 
+                le = stoi(cell); 
+
+                Movesets ms = createmoveset(pi , im , lm , le);
+                movesetBypokeid[pi].push_back(ms);
+            }
+            
+        }
+        
+
         cout<<"Successfully loaded data into Pokedex!"<<endl;
-        cout<<"Successfully loaded Pokemon Types into Pokedex!"<<endl;
+        cout<<"Successfully loaded Pokemon Types into Pokeset!"<<endl;
+        cout<<"Successfully loaded Pokemons Move into Pokeset!"<<endl;
+        cout<<"Successfully loaded Pokemon Movesets into Pokeset!"<<endl;
 
         return true;
 
     }
 
- void searchMove(string binput){
+// Move search function
+void searchMove(string binput){
 
     int MVsearchid;
 
@@ -386,9 +448,11 @@ struct Pokeset {
     else{
         cout<<"Error: Move id : "<<MVsearchid<<" not found !"<<endl;
     }
-}
 
-else{
+    }
+
+
+    else{
 
         if (movesByname.count(binput) > 0) 
             {
@@ -428,6 +492,45 @@ else{
             cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
         }
     }
+
+void searchmoveset(int searchPokeid)
+{
+
+    if (movesetBypokeid.count(searchPokeid) > 0)
+    {
+        cout<<"The moveset for the pokemon with ID: "<<searchPokeid<<":"<<endl;
+    
+            for ( Movesets ms : movesetBypokeid[searchPokeid])
+        {
+            int moveID = ms.mid;
+
+            if (movesByid.count(moveID) > 0)
+            {
+                Moves aMove = movesByid[moveID];
+
+                cout<<"The Pokemon with ID: "<<searchPokeid<<" Can learn "<<aMove.name<<" at "<<ms.level<<" By "<<ms.learn_methord<<endl;
+                cout<<"Move Info :"<<endl;
+
+                cout<<"Name :"<<aMove.name<<endl;
+                cout<<"Move Type :"<<aMove.type<<endl;
+                cout<<"Move Category :"<<aMove.category<<endl;
+                cout<<"Move Power :"<<aMove.power<<endl;
+                cout<<"Move Accuracy :"<<aMove.accuracy<<endl;
+                cout<<"Move PP :"<<aMove.pp<<endl;
+            }
+            
+        }
+        
+    }
+    
+    else
+    {
+
+        cout<<"No moves found for Pokemon with ID "<<searchPokeid<<endl;
+
+    }
+
+}
 
 };
 
