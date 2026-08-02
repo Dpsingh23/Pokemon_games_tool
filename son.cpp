@@ -6,6 +6,7 @@
 #include <cctype>
 #include <vector>
 #include <raylib.h>
+#include <algorithm>
 
 using namespace std;
 
@@ -62,13 +63,13 @@ struct Moves {
     int power;
     int accuracy;
     int pp;
-    int rating;
+    float rating;
  
     void searchMove(string);
 };
 
 
-Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte , int ratingte)
+Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte , float ratingte)
 {
 
  Moves temp;
@@ -104,6 +105,7 @@ Movesets createmoveset(int pidt , int midt , string learn_methordt , int levelt)
     temp.mid = midt;
     temp.learn_methord = learn_methordt;
     temp.level = levelt;
+    return temp;
 };
 
 // Helper Function to identify if a string is purely Integer or not
@@ -120,6 +122,7 @@ bool isInt(const string & str)
 
 
 //  POKEDEX STRUCT Defined all the function here
+
 
 struct Pokedex {
 
@@ -339,7 +342,7 @@ struct Pokeset {
                 getline(ss, cell, ','); 
                 mpp = stoi(cell);
                 getline(ss, cell, ','); 
-                mr = stoi(cell);
+                mr = stof(cell);
 
 
                 Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr);
@@ -500,14 +503,20 @@ void searchMove(string binput){
         }
     }
 
-void searchmovesetByid(int searchPokeid)
+
+void searchmoveset(string cinput)
 {
+    int searchPokeid;
+
+    if (isInt(cinput))
+    {
+        searchPokeid = stoi(cinput);
 
     if (movesetBypokeid.count(searchPokeid) > 0)
     {
         cout<<"The moveset for the pokemon with ID: "<<searchPokeid<<":"<<endl;
     
-            for ( Movesets ms : movesetBypokeid[searchPokeid])
+        for ( Movesets ms : movesetBypokeid[searchPokeid])
         {
             int moveID = ms.mid;
 
@@ -536,19 +545,17 @@ void searchmovesetByid(int searchPokeid)
 
         cout<<"No moves found for Pokemon with ID "<<searchPokeid<<endl;
 
+    } 
+
     }
 
-}
+    else{
 
-
-void searchmovesetByname(string searchPokename)
-{
-
-    if (movesetBypokename.count(searchPokename) > 0)
+    if (movesetBypokename.count(cinput) > 0)
     {
-        cout<<"The moveset for the pokemon with Name: "<<searchPokename<<":"<<endl;
+        cout<<"The moveset for the pokemon with Name: "<<cinput<<":"<<endl;
     
-            for ( Movesets ms : movesetBypokename[searchPokename])
+        for ( Movesets ms : movesetBypokename[cinput])
         {
             int MoveID = ms.mid;
 
@@ -556,7 +563,7 @@ void searchmovesetByname(string searchPokename)
             {
                 Moves aMove = movesByid[MoveID];
 
-                cout<<"The Pokemon with ID: "<<searchPokename<<" Can learn "<<aMove.name<<" at "<<ms.level<<" By "<<ms.learn_methord<<endl;
+                cout<<"The Pokemon with name: "<<cinput<<" Can learn "<<aMove.name<<" at "<<ms.level<<" By "<<ms.learn_methord<<endl;
                 cout<<"Move Info :"<<endl;
 
                 cout<<"Name :"<<aMove.name<<endl;
@@ -575,11 +582,179 @@ void searchmovesetByname(string searchPokename)
     else
     {
 
-        cout<<"No moves found for Pokemon with ID "<<searchPokename<<endl;
+        cout<<"No moves found for Pokemon with ID "<<cinput<<endl;
 
     }
 
 }
+
+}
+
+};
+
+
+struct Brain {
+
+    Pokedex dex;
+    Pokeset set;
+
+
+struct scoredmove {
+    float score;
+    Moves move;
+    int level_learned;
+};
+
+
+    bool init() {
+        return dex.loadData() && set.loadData();
+    }
+
+    void findbestmoveset(string dinput ,int lcap)
+    {
+    int pokeid;
+    string l = "Level";
+    vector<scoredmove> candidatePool;
+    string movename;
+    float rating;
+
+    if (isInt(dinput))
+    {
+        pokeid = stoi(dinput);
+    }
+
+    else {
+            if (dex.PokedexByname.count(dinput) > 0) {
+                pokeid = dex.PokedexByname[dinput].id; // It's a Name! Grab the ID!
+            }
+            else {
+                cout << "Pokemon " << dinput << " not found!" << endl;
+                return; // Stop here if spelled wrong
+            }
+
+    if (set.movesetBypokeid.count(pokeid) > 0  &&  dex.PokedexByid.count(pokeid) > 0)
+    {
+        for ( Movesets ms : set.movesetBypokeid[pokeid])
+        {
+            int moveID = ms.mid;
+
+            if (set.movesByid.count(moveID) > 0)
+            {
+                Moves aMove = set.movesByid[moveID];
+                Pokemon aPokemon = dex.PokedexByid[pokeid];
+
+                rating = aMove.rating;
+
+
+                if(ms.level <= lcap && ms.learn_methord == l)
+                {
+                    if ( aPokemon.type == aMove.type || aPokemon.second_type == aMove.type)
+                    {
+                        rating*=1.30;
+                    }
+
+                    if (aPokemon.attack > aPokemon.sp_attack)
+                    {
+                        if (aMove.category == "Physical" )
+                        {
+                            rating*=1.30;
+                        }
+    
+                    }
+
+                    else
+                    {
+                        if (aMove.category == "Special" )
+                        {
+                            rating*=1.30;
+                        }
+                    }
+                    
+                    candidatePool.push_back({rating , aMove, ms.level});
+
+                }
+            }
+
+        }
+
+    std::sort(candidatePool.begin(), candidatePool.end(), [](const scoredmove& a, const scoredmove& b) 
+    {
+    return a.score > b.score; // '>' sorts from highest to lowest
+    }
+
+);
+
+    cout<<"The moves that your pokemon with ID "<<pokeid<<" can learn till level "<<lcap<<" are :"<<endl;
+
+    for (int i = 0; i < candidatePool.size(); i++) {
+    cout<<"#"<<candidatePool[i].move.id<<"  "<<candidatePool[i].move.name<<" Type : "<<candidatePool[i].move.type
+    <<" leaned at level "<<candidatePool[i].level_learned<< " Rating of this move for this pokemon : "<<candidatePool[i].score<<endl;
+    }
+             
+
+vector<scoredmove> finalFour;
+vector<string> usedTypes;
+
+// --- PASS 1: Pick unique types first ---
+for (scoredmove sm : candidatePool) 
+{
+    if (finalFour.size() >= 4) break; // We got our 4 moves!
+
+    string moveType = sm.move.type;
+    bool typeAlreadyUsed = false;
+
+    // Check if we already picked a move of this type
+    for (string t : usedTypes) {
+        if (t == moveType) {
+            typeAlreadyUsed = true;
+            break;
+        }
+    }
+
+    // If it's a NEW type (or a Status move), pick it!
+    if (!typeAlreadyUsed || sm.move.category == "Status") {
+        finalFour.push_back(sm);
+        usedTypes.push_back(moveType);
+    }
+}
+
+// --- PASS 2: If we still don't have 4 moves, fill remaining slots with duplicate types ---
+if (finalFour.size() < 4) 
+{
+    for (scoredmove sm : candidatePool) 
+    {
+        if (finalFour.size() >= 4) break;
+
+        // Check if this move is already in our finalFour
+        bool alreadyInFinal = false;
+        for (scoredmove selected : finalFour) {
+            if (selected.move.id == sm.move.id) {
+                alreadyInFinal = true;
+                break;
+            }
+        }
+
+        // If not already picked, apply 50% duplicate type penalty and add it
+        if (!alreadyInFinal) {
+            sm.score *= 0.50; // Apply duplicate type penalty!
+            finalFour.push_back(sm);
+        }
+    }
+}
+    
+cout<<"The best Moveset for your pokemon with pokemon id "<<pokeid<<" with level cap "<<lcap<<" are:";
+
+for (int i = 0; i < finalFour.size(); i++)
+{
+    cout<<"#"<<finalFour[i].move.id<<"  "<<finalFour[i].move.name<<" Type : "<<finalFour[i].move.type
+    <<" leaned at level "<<finalFour[i].level_learned<< " Rating of this move for this pokemon : "<<finalFour[i].score<<endl;
+}
+            
+}
+
+}
+
+};
 
 };
 
@@ -589,6 +764,11 @@ int main()
     // 1. Load data into your engine
     Pokedex myDex;
     Pokeset mySet;
+    Brain app;
+    
+    if (!app.init()) {
+        return 1;
+    }
 
     
     if (!myDex.loadData() || !mySet.loadData()) {
