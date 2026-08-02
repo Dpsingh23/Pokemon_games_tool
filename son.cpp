@@ -62,12 +62,13 @@ struct Moves {
     int power;
     int accuracy;
     int pp;
+    int rating;
  
     void searchMove(string);
 };
 
 
-Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte)
+Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte , int ratingte)
 {
 
  Moves temp;
@@ -79,6 +80,7 @@ Moves createmove(int idte , string namete , string typete , string categoryte , 
     temp.power = powerte;
     temp.accuracy = accuracyte;
     temp.pp = ppte;
+    temp.rating = ratingte;
 
     return temp;
 
@@ -295,6 +297,7 @@ struct Pokeset {
         int ma;//-----------------> accuracy variable for moves
         int mp;//-----------------> power variable for moves
         int mpp;//----------------> PP variable for moves
+        int mr;//-----------------> Rating variable for moves
 
         int pi;
         int im;
@@ -335,9 +338,11 @@ struct Pokeset {
                 ma = stoi(cell); 
                 getline(ss, cell, ','); 
                 mpp = stoi(cell);
+                getline(ss, cell, ','); 
+                mr = stoi(cell);
 
 
-                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp);
+                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr);
                 movesByname[mn] = m;
                 movesByid[mi] = m;
             }
@@ -441,6 +446,7 @@ void searchMove(string binput){
          cout<<"Power: "<<movesByid[MVsearchid].power<<endl;
          cout<<"Accuracy: "<<movesByid[MVsearchid].accuracy<<endl;
          cout<<"PP: "<<movesByid[MVsearchid].pp<<endl;
+         cout<<"Rating: "<<movesByid[MVsearchid].rating<<endl;
 
 
     }
@@ -464,6 +470,7 @@ void searchMove(string binput){
                 cout<<"Power: "<<movesByname[binput].power<<endl;
                 cout<<"Accuracy: "<<movesByname[binput].accuracy<<endl;
                 cout<<"PP: "<<movesByname[binput].pp<<endl;
+                cout<<"Rating: "<<movesByname[binput].rating<<endl;
 
             }
 
@@ -517,6 +524,7 @@ void searchmovesetByid(int searchPokeid)
                 cout<<"Move Power :"<<aMove.power<<endl;
                 cout<<"Move Accuracy :"<<aMove.accuracy<<endl;
                 cout<<"Move PP :"<<aMove.pp<<endl;
+                cout<<"Move Rating : "<<aMove.rating<<endl;
             }
             
         }
@@ -557,6 +565,7 @@ void searchmovesetByname(string searchPokename)
                 cout<<"Move Power :"<<aMove.power<<endl;
                 cout<<"Move Accuracy :"<<aMove.accuracy<<endl;
                 cout<<"Move PP :"<<aMove.pp<<endl;
+                cout<<"Move Rating : "<<aMove.rating<<endl;
             }
             
         }
@@ -571,9 +580,8 @@ void searchmovesetByname(string searchPokename)
     }
 
 }
+
 };
-
-
 
 
 int main()
