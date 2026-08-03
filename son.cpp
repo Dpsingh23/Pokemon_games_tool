@@ -614,7 +614,9 @@ struct scoredmove {
     {
     int pokeid;
     string l = "Level";
+    string t = "TM/HM";
     vector<scoredmove> candidatePool;
+    vector<scoredmove> tm_hm_reco;
     string movename;
     float rating;
 
@@ -646,7 +648,7 @@ struct scoredmove {
                 rating = aMove.rating;
 
 
-                if(ms.level <= lcap && ms.learn_methord == l)
+                if(ms.level <= lcap && (ms.learn_methord == l || ms.learn_methord == t))
                 {
                     if ( aPokemon.type == aMove.type || aPokemon.second_type == aMove.type)
                     {
@@ -670,7 +672,16 @@ struct scoredmove {
                         }
                     }
                     
-                    candidatePool.push_back({rating , aMove, ms.level});
+                    if (ms.learn_methord == l)
+                    {
+                     candidatePool.push_back({rating , aMove, ms.level});
+                    }
+                    
+                    else
+                    {
+                     tm_hm_reco.push_back({rating , aMove , ms.level});
+                    }
+                    
 
                 }
             }
@@ -748,6 +759,14 @@ for (int i = 0; i < finalFour.size(); i++)
 {
     cout<<"#"<<finalFour[i].move.id<<"  "<<finalFour[i].move.name<<" Type : "<<finalFour[i].move.type
     <<" leaned at level "<<finalFour[i].level_learned<< " Rating of this move for this pokemon : "<<finalFour[i].score<<endl;
+}
+
+cout<<"Some TM and HM recomendations for your pokemon with ID"<<pokeid<<" are ";
+
+for (int i = 0; i < tm_hm_reco.size(); i++)
+{
+    cout<<"#"<<tm_hm_reco[i].move.id<<"  "<<tm_hm_reco[i].move.name<<" Type : "<<tm_hm_reco[i].move.type
+    <<" leaned at level "<<tm_hm_reco[i].level_learned<< " Rating of this move for this pokemon : "<<tm_hm_reco[i].score<<endl;
 }
             
 }
