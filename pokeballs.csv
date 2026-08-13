@@ -1,0 +1,24 @@
+id,name,effect_type,base_multiplier,conditional_multiplier,condition_description
+1,Poke Ball,multiplier,1.0,1.0,None
+2,Great Ball,multiplier,1.5,1.5,None
+3,Ultra Ball,multiplier,2.0,2.0,None
+4,Master Ball,multiplier,255.0,255.0,Guaranteed Catch
+5,Safari Ball,multiplier,1.5,1.5,Safari Zone only
+6,Sport Ball,multiplier,1.5,1.5,Bug Catching Contest only
+7,Premier Ball,multiplier,1.0,1.0,None
+8,Repeat Ball,multiplier,1.0,3.0,Species already registered in Pokedex
+9,Timer Ball,multiplier,1.0,4.0,Increases by 0.3x per turn (Max 4.0x)
+10,Nest Ball,multiplier,1.0,3.0,Target level < 30 (Multiplier scales down)
+11,Net Ball,multiplier,1.0,3.0,Target is Water or Bug type
+12,Dive Ball,multiplier,1.0,3.5,Surfing or Fishing
+13,Luxury Ball,multiplier,1.0,1.0,Increases friendship gain rate
+14,Heal Ball,multiplier,1.0,1.0,Fully heals caught Pokemon
+15,Quick Ball,multiplier,1.0,4.0,Used on Turn 1
+16,Dusk Ball,multiplier,1.0,3.5,Night time (18:00 to 03:59) or inside a cave
+17,Fast Ball,multiplier,1.0,4.0,Target base speed >= 100
+18,Level Ball,multiplier,1.0,8.0,Player level > Target level (1x / 2x / 4x / 8x)
+19,Lure Ball,multiplier,1.0,3.0,Fishing
+20,Heavy Ball,flat_bonus,0.0,40.0,Adds flat +20 to +40 based on weight. Subtracts 20 if light.
+21,Love Ball,multiplier,1.0,8.0,Same species AND opposite gender
+22,Friend Ball,multiplier,1.0,1.0,Sets base friendship to 200
+23,Moon Ball,multiplier,1.0,4.0,Target evolves with a Moon Stone
