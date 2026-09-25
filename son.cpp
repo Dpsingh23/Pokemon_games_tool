@@ -7,6 +7,7 @@
 #include <vector>
 #include <raylib.h>
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
@@ -748,7 +749,7 @@ struct scoredmove {
 
     else {
             if (dex.PokedexByname.count(dinput) > 0) {
-                pokeid = dex.PokedexByname[dinput].id; // It's a Name! Grab the ID!
+                pokeid = dex.PokedexByname[dinput].id; // geting the id from the name!
             }
             else {
                 cout << "Pokemon " << dinput << " not found!" << endl;
@@ -812,9 +813,8 @@ struct scoredmove {
     std::sort(candidatePool.begin(), candidatePool.end(), [](const scoredmove& a, const scoredmove& b) 
     {
     return a.score > b.score; // '>' sorts from highest to lowest
-    }
+    });
 
-);
 
     cout<<"The moves that your pokemon with ID "<<pokeid<<" can learn till level "<<lcap<<" are :"<<endl;
 
@@ -830,7 +830,7 @@ vector<string> usedTypes;
 // --- PASS 1: Pick unique types first ---
 for (scoredmove sm : candidatePool) 
 {
-    if (finalFour.size() >= 4) break; // We got our 4 moves!
+    if (finalFour.size() >= 4) break; // We got our 4 moves
 
     string moveType = sm.move.type;
     bool typeAlreadyUsed = false;
@@ -850,7 +850,7 @@ for (scoredmove sm : candidatePool)
     }
 }
 
-// --- PASS 2: If we still don't have 4 moves, fill remaining slots with duplicate types ---
+// --- stage 2: If we still don't have 4 moves, fill remaining slots with duplicate types ---
 if (finalFour.size() < 4) 
 {
     for (scoredmove sm : candidatePool) 
@@ -896,8 +896,279 @@ for (int i = 0; i < tm_hm_reco.size(); i++)
 
 };
 
+struct best_ball{
+    string ball_name;
+    float multi;
+    string reason;
 };
 
+
+void best_pkball_calc (int pmid , int pkweight , bool caught , vector<Pokeballs> Pinventory, int taret_level 
+    , int self_level , int turns , bool night)
+{
+    string pkspec;
+    string pktype;
+    string pktype2;
+    int pkspeed;
+    bool pklegendary;
+
+    string bestball;
+    float cbestmulti;
+
+    vector<best_ball> candidatepool2;
+    vector<best_ball> topthree;
+    vector<string> usedballs;
+
+    if (dex.PokedexByid.count(pmid) > 0)
+    {
+        pkspec = dex.PokedexByid[pmid].name;
+        pktype = dex.PokedexByid[pmid].type;
+        pktype2 = dex.PokedexByid[pmid].second_type;
+        pkspeed = dex.PokedexByid[pmid].speed;
+        pklegendary = dex.PokedexByid[pmid].legendary;
+    }
+
+    
+    if (Pinventory.size() <= 0)
+    {
+        cout<<"You are broke. Good luck defeating that pokemon"<<endl;
+    }
+
+    else
+    {
+        for (Pokeballs pb : Pinventory)
+        {
+            string cball = pb.ball_name;
+            string condition = pb.condition;
+            
+            // 1. Start by assuming we just get the base multiplier (e.g. 1.0x)
+            float current_multi = pb.base_multi; 
+
+            // 2. Check conditions to see if we earn the conditional multiplier!
+            if (cball == "Master Ball" && pklegendary == true) 
+            {
+                current_multi = pb.conditional_multi;
+            }
+            else if (cball == "Repeat Ball" && caught == true) 
+            {
+                current_multi = pb.conditional_multi;
+            }
+            else if (cball == "Net Ball") 
+            {
+                // Explicitly check each variable to avoid C++ string truth traps
+                if (pktype == "Bug" || pktype == "Water" || pktype2 == "Bug" || pktype2 == "Water") {
+                    current_multi = pb.conditional_multi; 
+                }
+            }
+            else if (cball == "Quick Ball" && turns == 1) 
+            {
+                current_multi = pb.conditional_multi;
+            }
+            else if (cball == "Dusk Ball" && night == true) 
+            {
+                current_multi = pb.conditional_multi;
+            }
+            else if (cball == "Fast Ball" && pkspeed >= 100) 
+            {
+                current_multi = pb.conditional_multi;
+            }
+            else if (cball == "Timer Ball") 
+            {
+                float timer_calc = (turns + 10) / 10.0f;
+                if (timer_calc > 4.0f) timer_calc = 4.0f;
+                current_multi = timer_calc;
+            }
+            else if (cball == "Level Ball") 
+            {
+                if (self_level > taret_level * 4) current_multi = 8.0f;
+                else if (self_level > taret_level * 2) current_multi = 4.0f;
+                else if (self_level > taret_level) current_multi = 2.0f;
+                else current_multi = 1.0f;
+            }
+         
+    }
+
+    }
+
+std::sort(candidatepool2.begin(), candidatepool2.end(), [](const best_ball& a, const best_ball& b)
+{
+return a.multi > b.multi; // '>' sorts from highest to lowest
+});
+
+
+for (best_ball bb : candidatepool2) 
+{
+
+if (topthree.size() >= 3) break; // We got our 3 balls
+
+bool alreadypicked = false;
+
+for (string b : usedballs) {
+        if (b == bestball) {
+            alreadypicked = true;
+            break;
+        }
+    }
+
+if (alreadypicked == false)
+{
+    topthree.push_back(bb);
+}
+
+};
+
+cout<<"The best Pokeballs to catch this Pokemon :"<<pkspec<<" are:"<<endl;
+
+for (int i = 0; i < topthree.size(); i++)
+{
+    cout<<topthree[i].ball_name<<endl;
+    cout<<"With a multiplier of :"<<topthree[i].multi<<endl;
+    cout<<"Because of :"<<topthree[i].reason<<endl;
+}
+
+};
+
+
+
+void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id , string st_condition , int taret_level 
+    , int self_level , int turns , bool night , int pmid , int pkweight , bool caught)
+{
+    string pktype;
+    string pktype2;
+    int pkspeed;
+    float pkbase_catch_rate;
+    bool pklegendary;
+
+    string pokeball;
+    float multi;
+    float cmulti;
+
+    string bestball;
+    float cbestmulti;
+    float final_ball_multi;
+    
+    if (dex.PokedexByid.count(pokeid) > 0)
+    {
+        pktype = dex.PokedexByid[pokeid].type;
+        pktype2 = dex.PokedexByid[pokeid].second_type;
+        pkspeed = dex.PokedexByid[pokeid].speed;
+        pkbase_catch_rate = dex.PokedexByid[pokeid].catch_rate;
+    }
+
+   if (set.pokeballsByid.count(pokeball_id) > 0)
+    {
+        pokeball = set.pokeballsByid[pokeball_id].ball_name;
+        multi = set.pokeballsByid[pokeball_id].base_multi;
+        cmulti = set.pokeballsByid[pokeball_id].conditional_multi;
+
+        // Start with base multiplier
+        final_ball_multi = multi;
+
+        // Clean conditional logic check
+        if (pokeball == "Master Ball" && pklegendary == true) {
+            final_ball_multi = cmulti;
+        }
+        else if (pokeball == "Repeat Ball" && caught == true) {
+            final_ball_multi = cmulti;
+        }
+        else if (pokeball == "Net Ball") {
+            if (pktype == "Bug" || pktype == "Water" || pktype2 == "Bug" || pktype2 == "Water") {
+                final_ball_multi = cmulti;
+            }
+        }
+        else if (pokeball == "Quick Ball" && turns == 1) {
+            final_ball_multi = cmulti;
+        }
+        else if (pokeball == "Dusk Ball" && night == true) {
+            final_ball_multi = cmulti;
+        }
+        else if (pokeball == "Fast Ball" && pkspeed >= 100) {
+            final_ball_multi = cmulti;
+        }
+        else if (pokeball == "Timer Ball") {
+            float timer_calc = (turns + 10) / 10.0f;
+            if (timer_calc > 4.0f) timer_calc = 4.0f;
+            final_ball_multi = timer_calc;
+        }
+        else if (pokeball == "Level Ball") {
+            if (self_level > taret_level * 4) final_ball_multi = 8.0f;
+            else if (self_level > taret_level * 2) final_ball_multi = 4.0f;
+            else if (self_level > taret_level) final_ball_multi = 2.0f;
+            else final_ball_multi = 1.0f;
+        }
+    
+
+    int catch_rate_multi;
+    int max_hp_multi = 3*max_hp;
+    int current_hp_multi = 2*current_hp;
+
+    if (bestball == pokeball && cbestmulti == cmulti)
+    {
+        catch_rate_multi = cbestmulti;
+    }
+         
+    if (st_condition == "Sleep" || st_condition == "Freeze")
+    {
+        catch_rate_multi = catch_rate_multi*2;
+    }
+
+    if (st_condition == "Poision" || st_condition == "Burn" || st_condition == "Paralysis")
+    {
+        catch_rate_multi = catch_rate_multi*1.5;
+    }
+
+    else
+    {
+        catch_rate_multi = catch_rate_multi*1;
+    }
+    
+    
+    {
+        float a;
+        double b;
+
+        a = ((max_hp_multi-current_hp_multi)*pkbase_catch_rate*catch_rate_multi) / (float)max_hp_multi;
+
+        if (a >= 255)
+        {
+            cout<<"100% catch rate"<<endl;
+        }
+        
+        else
+        {
+            b = 65536*sqrt(sqrt(a/255));
+            double chance_of_shake = b/65536;
+            double catch_percentage = pow(b/65536 , 4)*100;
+                   
+            cout<<"The chance of ball shaking is "<<chance_of_shake<<endl;
+            cout<<"The percentage of catching this pokemon is "<<catch_percentage<<endl;
+        }
+    }
+    
+
+};
+
+// void best_pokemon_calc(vector<Pokemon> Pparty , string permanent_member1 , string permanent_member2 , string permanent_member3 ,
+// string permanent_member4 , string permanent_member5 , int level_cap )
+// {
+//     int pkid;
+//     int pkid1;
+//     int pkid2;
+//     int pkid3;
+//     int pkid4;
+//     int pkid5;
+    
+//     for (int i = 1; Pokemon pk : Pparty; i++)
+//     {
+//         int pkid[i] = pk.id;
+//     }
+
+// }
+
+
+};
+
+};
 
 int main()
 {
