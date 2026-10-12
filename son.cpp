@@ -29,13 +29,17 @@ struct Pokemon {
     int gen;
     bool legendary;
     int catch_rate;
+    string ability;
+    string second_ability;
+    int baserating;
 
 };
 
 // A Factory function to create multiple pokemons using data
 
-Pokemon createPokemon( int idt , string namet , string typet , string second_typet ,int tot_statst , int healtht ,
-     int attackt , int defenset , int sp_attackt , int sp_defenset , int speedt , int gent , bool legendaryt , int catch_ratet)
+Pokemon createPokemon( int idt , string namet , string typet , string second_typet ,int tot_statst , int healtht 
+    ,int attackt , int defenset , int sp_attackt , int sp_defenset , int speedt , int gent , bool legendaryt , int catch_ratet , string abilityt
+    ,string second_abilityt , int baseratingt)
 {
     Pokemon temp;
     temp.id = idt;
@@ -52,6 +56,9 @@ Pokemon createPokemon( int idt , string namet , string typet , string second_typ
     temp.gen = gent;
     temp.legendary = legendaryt;
     temp.catch_rate = catch_ratet;
+    temp.ability = abilityt;
+    temp.second_ability = second_abilityt;
+    temp.baserating = baseratingt;
 
     return temp;
 };
@@ -176,6 +183,9 @@ struct Pokedex {
         int g;//-----------------> generation variable for pokemons
         bool l;//----------------> Legendary bool for pokemons
         int c;//-----------------> catch rate variable for pokemons
+        string ab;//-------------> ability string for pokemons
+        string sab;//------------> second ability string for pokemons
+        int br;//----------------> base rating variable for pokemons
 
         // Loading Comma Seperated Value charts that contain pokemons and type matchup data
         ifstream pokemons("pokemon.csv");
@@ -221,9 +231,15 @@ struct Pokedex {
                 l = (cell == "True");
                 getline(ss, cell, ','); 
                 c = stoi(cell); 
+                getline(ss, cell, ','); 
+                ab = cell; 
+                getline(ss, cell, ','); 
+                sab = cell; 
+                getline(ss, cell, ','); 
+                br = stoi(cell); 
 
 
-                Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , c);
+                Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , c , ab , sab , br);
                 PokedexByname[n] = p;
                 PokedexByid[i] = p;
             }
@@ -561,21 +577,22 @@ void searchMove(string binput){
 }
 
 
-        // Type match calculator
+// Type match calculator this is absolute dogshit ai sloppy toppy trash i will not even delete this shit just because it is so bad and useless
 
-        void calculateMatchup(string attcktype, string defendingtype, string defendingtypetwo) {
-        if (defendingtypetwo == "NO")
-        {
-            cout<<attcktype<<" VS "<<defendingtype<<" Multiplier is: "<<typechart[attcktype][defendingtype]<<endl;
-        }
+    //     void calculateMatchup(string attcktype, string defendingtype, string defendingtypetwo) {
+    //     if (defendingtypetwo == "NO")
+    //     {
+    //         cout<<attcktype<<" VS "<<defendingtype<<" Multiplier is: "<<typechart[attcktype][defendingtype]<<endl;
+    //     }
 
-        else
-        {
-            float multi1 = typechart[attcktype][defendingtype];
-            float multi2 = typechart[attcktype][defendingtypetwo];
-            cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
-        }
-    }
+    //     else
+    //     {
+    //         float multi1 = typechart[attcktype][defendingtype];
+    //         float multi2 = typechart[attcktype][defendingtypetwo];
+    //         cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
+    //     }
+    // }
+    // better and improved virsion in the brain struct
 
 
 void searchmoveset(string cinput)
@@ -727,6 +744,85 @@ struct scoredmove {
     int level_learned;
 };
 
+unordered_map<string , float> pokemon_typematchup_calc(string pokename)
+{
+  int pokid;
+  string ty1;
+  string ty2;
+  string ab1;
+  string ab2;
+  unordered_map<string, float> results;
+
+
+  // getting the types of the pokemon user put in
+  if (isInt(pokename))
+  {
+    pokid = stoi(pokename);
+    if (dex.PokedexByid.count(pokid) > 0)
+    {
+        ty1 = dex.PokedexByid[pokid].type;
+        ty2 = dex.PokedexByid[pokid].second_type;
+        ab1= dex.PokedexByid[pokid].ability;
+        ab2= dex.PokedexByid[pokid].second_ability;
+    }
+    
+  }
+
+  else
+  {
+    if (dex.PokedexByname.count(pokename) > 0) {
+                ty1 = dex.PokedexByname[pokename].type;
+                ty2 = dex.PokedexByname[pokename].second_type;
+                ab1= dex.PokedexByname[pokename].ability;
+                ab2= dex.PokedexByname[pokename].second_ability;
+            }
+            else {
+                cout << "Pokemon " << pokename << " not found!" << endl;
+                return; // Stop here if spelled wrong
+            }
+
+  }
+  
+  for (string atk_type : set.deftype)
+  {
+   float m1 = set.typechart[atk_type][ty1];
+   float m2 = 1.0f;
+
+   if (ty2 != "None" && !ty2.empty()) {
+    m2 = set.typechart[atk_type][ty2];
+   }
+
+   float poke_multi = m1*m2;
+
+   if (ab1 == "Levitate" || ab2 == "Levitate" && atk_type == "Ground")
+   {
+    poke_multi= poke_multi*0;
+   }
+
+   else if (ab1 == "Water Absorb" || ab2 == "Water Absorb" || ab1 == "Dry Skin" || ab2 == "Dry Skin" && atk_type == "Water")
+   {
+    poke_multi= poke_multi*0;
+   }
+
+   else if (ab1 == "Volt Absorb" || ab2 == "Volt Absorb" || ab1 == "Motor Drive" || ab2 == "Motor Drive" && atk_type == "Water")
+   {
+    poke_multi= poke_multi*0;
+   }
+   
+   else if (ab1 == "Flash Fire" || ab2 == "Flash Fire" && atk_type == "Fire")
+   {
+    poke_multi= poke_multi*0;
+   }
+
+   results[atk_type] = poke_multi;
+
+   return results;
+
+  }
+
+  
+  
+};
 
     bool init() {
         return dex.loadData() && set.loadData();
@@ -1043,8 +1139,7 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
     float multi;
     float cmulti;
 
-    string bestball;
-    float cbestmulti;
+
     float final_ball_multi;
     
     if (dex.PokedexByid.count(pokeid) > 0)
@@ -1098,14 +1193,10 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
         }
     
 
-    int catch_rate_multi;
+    float catch_rate_multi;
     int max_hp_multi = 3*max_hp;
     int current_hp_multi = 2*current_hp;
 
-    if (bestball == pokeball && cbestmulti == cmulti)
-    {
-        catch_rate_multi = cbestmulti;
-    }
          
     if (st_condition == "Sleep" || st_condition == "Freeze")
     {
@@ -1148,25 +1239,36 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
 
 };
 
+};
+
+
+
 // void best_pokemon_calc(vector<Pokemon> Pparty , string permanent_member1 , string permanent_member2 , string permanent_member3 ,
-// string permanent_member4 , string permanent_member5 , int level_cap )
+// string permanent_member4 , string permanent_member5 , int level_cap)
 // {
-//     int pkid;
 //     int pkid1;
 //     int pkid2;
 //     int pkid3;
 //     int pkid4;
 //     int pkid5;
+//     int pkid6;
+
+//     vector<partytypes> currenttypes;
+//     string type11;
+//     string type12;
+
     
-//     for (int i = 1; Pokemon pk : Pparty; i++)
+//     for ( Pokemon pk : Pparty )
 //     {
-//         int pkid[i] = pk.id;
+//         type11 = pk.type;
+//         type12 = pk.second_type;
+        
+
 //     }
+    
 
 // }
 
-
-};
 
 };
 
@@ -1178,11 +1280,6 @@ int main()
     Brain app;
     
     if (!app.init()) {
-        return 1;
-    }
-
-    
-    if (!myDex.loadData() || !mySet.loadData()) {
         return 1;
     }
 
