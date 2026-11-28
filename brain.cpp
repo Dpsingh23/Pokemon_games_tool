@@ -8,6 +8,7 @@
 #include <raylib.h>
 #include <algorithm>
 #include <cmath>
+#include <tuple>
 
 using namespace std;
 
@@ -32,14 +33,14 @@ struct Pokemon {
     string ability;
     string second_ability;
     int baserating;
-
+    int evo_level;
 };
 
 // A Factory function to create multiple pokemons using data
 
 Pokemon createPokemon( int idt , string namet , string typet , string second_typet ,int tot_statst , int healtht 
     ,int attackt , int defenset , int sp_attackt , int sp_defenset , int speedt , int gent , bool legendaryt , int catch_ratet , string abilityt
-    ,string second_abilityt , int baseratingt)
+    ,string second_abilityt , int baseratingt , int evo_levelt)
 {
     Pokemon temp;
     temp.id = idt;
@@ -59,6 +60,7 @@ Pokemon createPokemon( int idt , string namet , string typet , string second_typ
     temp.ability = abilityt;
     temp.second_ability = second_abilityt;
     temp.baserating = baseratingt;
+    temp.evo_level = evo_levelt;
 
     return temp;
 };
@@ -74,12 +76,14 @@ struct Moves {
     int accuracy;
     int pp;
     float rating;
+    int priority;
  
     void searchMove(string);
 };
 
 
-Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte , float ratingte)
+Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte , float ratingte ,
+     int priorityte)
 {
 
  Moves temp;
@@ -92,6 +96,7 @@ Moves createmove(int idte , string namete , string typete , string categoryte , 
     temp.accuracy = accuracyte;
     temp.pp = ppte;
     temp.rating = ratingte;
+    temp.priority = priorityte;
 
     return temp;
 
@@ -162,8 +167,9 @@ bool isInt(const string & str)
 
 struct Pokedex {
 
-    unordered_map <string , Pokemon> PokedexByname;
     unordered_map <int , Pokemon> PokedexByid;
+    unordered_map <string , Pokemon> PokedexByname;
+    unordered_map<string ,vector<int>> PokedexBytype;
 
 
     // 1. FILE LOADING LOGIC
@@ -186,6 +192,7 @@ struct Pokedex {
         string ab;//-------------> ability string for pokemons
         string sab;//------------> second ability string for pokemons
         int br;//----------------> base rating variable for pokemons
+        int el;//----------------> evolution level variable for pokemons
 
         // Loading Comma Seperated Value charts that contain pokemons and type matchup data
         ifstream pokemons("pokemon.csv");
@@ -236,35 +243,64 @@ struct Pokedex {
                 getline(ss, cell, ','); 
                 sab = cell; 
                 getline(ss, cell, ','); 
-                br = stoi(cell); 
+                br = stof(cell); 
+                getline(ss, cell, ','); 
+                el = stof(cell); 
 
 
-                Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , c , ab , sab , br);
+                Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , c , ab , sab , br , el);
                 PokedexByname[n] = p;
                 PokedexByid[i] = p;
+                PokedexBytype[t].push_back(i);
+
+                if (!st.empty() && st != "None")
+                {
+                    PokedexBytype[st].push_back(i);
+                }
             }
         }
-
-
         else 
         {
             cout << "ERROR: Could not find or open the Pokemon.csv file." << endl;
             return false;
         }
-
         return true;
-
     }
 
 
-
     //  SEARCH LOGIC
-    void searchPokemon(string ainput) {
+    vector<int> searchPokemon(string ainput) 
+    {
         int PMsearchid;
+        vector<int> pkids;
         
         if (isInt(ainput))
         {
             PMsearchid = stoi(ainput);
+        }
+
+        else
+        {
+            if (PokedexByname.count(ainput) > 0)
+            {
+                PMsearchid = PokedexByname[ainput].id;
+            }
+            
+            else
+            {
+                if (PokedexBytype.count(ainput) > 0)
+                {
+                    return PokedexBytype[ainput];
+                }
+                
+                else
+                {
+                cout<<"Pokemon with name "<<ainput<<" not found!"<<endl;
+                return pkids;
+                }
+            }
+        }
+        
 
             if (PokedexByid.count(PMsearchid) > 0) 
             {
@@ -282,6 +318,15 @@ struct Pokedex {
                 cout<<"Speed: "<<PokedexByid[PMsearchid].speed<<endl;
                 cout<<"Generation: "<<PokedexByid[PMsearchid].gen<<endl;
                 cout<<"Legendary: "<<PokedexByid[PMsearchid].legendary<<endl;
+                cout<<"Catch Rate: "<<PokedexByid[PMsearchid].catch_rate<<endl;
+                cout<<"Ability: "<<PokedexByid[PMsearchid].ability<<endl;
+                cout<<"Second Ability: "<<PokedexByid[PMsearchid].second_ability<<endl;
+                if(PokedexByid[PMsearchid].evo_level != 0){
+                cout<<"Evolution: "<<PokedexByid[PMsearchid].evo_level<<endl;
+                }
+                else{
+                cout<<"Evolution: None"<<endl;
+                }
             }
 
             else
@@ -289,38 +334,8 @@ struct Pokedex {
                 cout << "Error: Pokedex ID not found." << endl;
             }
 
-        }
-
-        else
-        {
-            if (PokedexByname.count(ainput) > 0) 
-            {
-                cout<<"Found "<< PokedexByname[ainput].id<<"!"<<endl;
-                cout<<"Index: "<<PokedexByname[ainput].id<<endl;
-                cout<<"Name: "<<PokedexByname[ainput].name<<endl;
-                cout<<"Type: "<<PokedexByname[ainput].type<<endl;
-                cout<<"Second Type: "<<PokedexByname[ainput].second_type<<endl;
-                cout<<"Total Stats: "<<PokedexByname[ainput].tot_stats<<endl;
-                cout<<"Health: "<<PokedexByname[ainput].health<<endl;
-                cout<<"Attack: "<<PokedexByname[ainput].attack<<endl;
-                cout<<"Defense: "<<PokedexByname[ainput].defense<<endl;
-                cout<<"Special Attack: "<<PokedexByname[ainput].sp_attack<<endl;
-                cout<<"Special Defense: "<<PokedexByname[ainput].sp_defense<<endl;
-                cout<<"Speed: "<<PokedexByname[ainput].speed<<endl;
-                cout<<"Generation: "<<PokedexByname[ainput].gen<<endl;
-                cout<<"Legendary: "<<PokedexByname[ainput].legendary<<endl;
-            }
-
-
-            else
-            {
-                cout << "Error: Pokemon "<<ainput<<" not found in database." << endl;
-            }
-
-        }
-
+    return pkids;
     }
-
 
 };
 
@@ -349,6 +364,7 @@ struct Pokeset {
         int mp;//-----------------> power variable for moves
         int mpp;//----------------> PP variable for moves
         int mr;//-----------------> Rating variable for moves
+        int pr;
 
         int pi;//-----------------> pokemonIndex variable for movesets
         int im;//-----------------> Index variable for moves in movesets
@@ -399,9 +415,10 @@ struct Pokeset {
                 mpp = stoi(cell);
                 getline(ss, cell, ','); 
                 mr = stof(cell);
+                getline(ss, cell, ','); 
+                pr = stoi(cell);
 
-
-                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr);
+                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr , pr);
                 movesByname[mn] = m;
                 movesByid[mi] = m;
             }
@@ -431,7 +448,7 @@ struct Pokeset {
             
             while (getline(Chart , line1))
             {
-                stringstream ss2(line1); // Renamed inner stream to ss2 to avoid confusion
+                stringstream ss2(line1); // renamed inner stream to ss2 to avoid confusion
                 getline(ss2, cell , ',');
                 attype = cell ;
                 int attyIndex = 0;
@@ -526,57 +543,42 @@ void searchMove(string binput){
 
     if(isInt(binput))
     {
-
         MVsearchid = stoi(binput);
-
-        if(movesByid.count(MVsearchid) > 0)
-        {
-         cout<<"Found "<< movesByid[MVsearchid].name<<"!"<<endl;
-         cout<<"Index: "<<movesByid[MVsearchid].id<<endl;
-         cout<<"Name: "<<movesByid[MVsearchid].name<<endl;
-         cout<<"Type: "<<movesByid[MVsearchid].type<<endl;
-         cout<<"Category: "<<movesByid[MVsearchid].category<<endl;
-         cout<<"Power: "<<movesByid[MVsearchid].power<<endl;
-         cout<<"Accuracy: "<<movesByid[MVsearchid].accuracy<<endl;
-         cout<<"PP: "<<movesByid[MVsearchid].pp<<endl;
-         cout<<"Rating: "<<movesByid[MVsearchid].rating<<endl;
-
-
     }
 
-    else{
+    else
+    {
+        if (movesByname.count(binput) > 0)
+        {
+            MVsearchid = movesByname[binput].id;
+        }
+        
+        else
+        {
+            cout<<"move with name "<<binput<<" not found!"<<endl;
+            return;
+        }
+    }
+
+    if(movesByid.count(MVsearchid) > 0)
+    {
+     cout<<"Found "<< movesByid[MVsearchid].name<<"!"<<endl;
+     cout<<"Index: "<<movesByid[MVsearchid].id<<endl;
+     cout<<"Name: "<<movesByid[MVsearchid].name<<endl;
+     cout<<"Type: "<<movesByid[MVsearchid].type<<endl;
+     cout<<"Category: "<<movesByid[MVsearchid].category<<endl;
+     cout<<"Power: "<<movesByid[MVsearchid].power<<endl;
+     cout<<"Accuracy: "<<movesByid[MVsearchid].accuracy<<endl;
+     cout<<"PP: "<<movesByid[MVsearchid].pp<<endl;
+     cout<<"Rating: "<<movesByid[MVsearchid].rating<<endl;
+    }
+
+    else
+    {
         cout<<"Error: Move id : "<<MVsearchid<<" not found !"<<endl;
     }
 
-    }
-
-
-    else{
-
-        if (movesByname.count(binput) > 0) 
-            {
-                cout<<"Found "<< movesByname[binput].id<<"!"<<endl;
-                cout<<"Index: "<<movesByname[binput].id<<endl;
-                cout<<"Name: "<<movesByname[binput].name<<endl;
-                cout<<"Type: "<<movesByname[binput].type<<endl;
-                cout<<"Category: "<<movesByname[binput].category<<endl;
-                cout<<"Power: "<<movesByname[binput].power<<endl;
-                cout<<"Accuracy: "<<movesByname[binput].accuracy<<endl;
-                cout<<"PP: "<<movesByname[binput].pp<<endl;
-                cout<<"Rating: "<<movesByname[binput].rating<<endl;
-
-            }
-
-
-            else
-            {
-                cout << "Error: Move "<<binput<<" not found in database." << endl;
-            }
-
-    }
 }
-
-
 // Type match calculator this is absolute dogshit ai sloppy toppy trash i will not even delete this shit just because it is so bad and useless
 
     //     void calculateMatchup(string attcktype, string defendingtype, string defendingtypetwo) {
@@ -593,27 +595,101 @@ void searchMove(string binput){
     //     }
     // }
     // better and improved virsion in the brain struct
+void searchball(string finput)
+{
+    int searchballID;
+
+    if (isInt(finput))
+    {
+        searchballID = stoi(finput);
+    }
+
+    else
+    {
+        if (pokeballsByname.count(finput) > 0)
+        {
+            searchballID = pokeballsByname[finput].ball_id;
+        }
+        
+        else
+        {
+            cout<<"Pokemon with name "<<finput<<" not found!"<<endl;
+            return;
+        }
+    }
+
+    if (pokeballsByid.count(searchballID) > 0)
+    {
+        cout<<"Found :"<<searchballID<<"!"<<endl;
+        cout<<"Ball ID :"<<pokeballsByid[searchballID].ball_id<<endl;
+        cout<<"Ball Name :"<<pokeballsByid[searchballID].ball_name<<endl;
+        cout<<"Effect Type :"<<pokeballsByid[searchballID].effect_type<<endl;
+        cout<<"Ball Multiplyer :"<<pokeballsByid[searchballID].base_multi<<endl;
+        cout<<"Ball Conditional Multiplyer :"<<pokeballsByid[searchballID].conditional_multi<<endl;
+        cout<<"Ball Condition :"<<pokeballsByid[searchballID].condition<<endl;
+
+    }
+
+    else
+    {
+        cout<<"Pokeball with ID: "<<searchballID<<" not found!"<<endl;
+    }
+  };
+};
 
 
-void searchmoveset(string cinput)
+struct Brain {
+
+    Pokedex dex;
+    Pokeset set;
+
+    bool init() {
+    return dex.loadData() && set.loadData();
+    }
+
+
+struct scoredmove 
+{
+    float score;
+    Moves move;
+    int level_learned;
+};
+
+
+void printmoveset(string cinput)
 {
     int searchPokeid;
 
     if (isInt(cinput))
     {
         searchPokeid = stoi(cinput);
+    }
 
-    if (movesetBypokeid.count(searchPokeid) > 0)
+    else
+    {
+        if (dex.PokedexByname.count(cinput) > 0)
+        {
+            searchPokeid = dex.PokedexByname[cinput].id;
+        }
+        
+        else
+        {
+            cout<<"Pokemon with name "<<cinput<<" not found!"<<endl;
+            return;
+        }
+    }
+
+    if (set.movesetBypokeid.count(searchPokeid) > 0)
     {
         cout<<"The moveset for the pokemon with ID: "<<searchPokeid<<":"<<endl;
     
-        for ( Movesets ms : movesetBypokeid[searchPokeid])
+        for ( Movesets ms : set.movesetBypokeid[searchPokeid])
         {
             int moveID = ms.mid;
 
-            if (movesByid.count(moveID) > 0)
+            if (set.movesByid.count(moveID) > 0)
             {
-                Moves aMove = movesByid[moveID];
+                Moves aMove = set.movesByid[moveID];
 
                 cout<<"The Pokemon with ID: "<<searchPokeid<<" Can learn "<<aMove.name<<" at "<<ms.level<<" By "<<ms.learn_methord<<endl;
                 cout<<"Move Info :"<<endl;
@@ -633,131 +709,54 @@ void searchmoveset(string cinput)
     
     else
     {
-
         cout<<"No moves found for Pokemon with ID "<<searchPokeid<<endl;
-
-    } 
-
     }
-
-    else{
-
-    if (movesetBypokename.count(cinput) > 0)
-    {
-        cout<<"The moveset for the pokemon with Name: "<<cinput<<":"<<endl;
-    
-        for ( Movesets ms : movesetBypokename[cinput])
-        {
-            int MoveID = ms.mid;
-
-            if (movesByid.count(MoveID) > 0)
-            {
-                Moves aMove = movesByid[MoveID];
-
-                cout<<"The Pokemon with name: "<<cinput<<" Can learn "<<aMove.name<<" at "<<ms.level<<" By "<<ms.learn_methord<<endl;
-                cout<<"Move Info :"<<endl;
-
-                cout<<"Name :"<<aMove.name<<endl;
-                cout<<"Move Type :"<<aMove.type<<endl;
-                cout<<"Move Category :"<<aMove.category<<endl;
-                cout<<"Move Power :"<<aMove.power<<endl;
-                cout<<"Move Accuracy :"<<aMove.accuracy<<endl;
-                cout<<"Move PP :"<<aMove.pp<<endl;
-                cout<<"Move Rating : "<<aMove.rating<<endl;
-            }
-            
-        }
-        
-    }
-    
-    else
-    {
-
-        cout<<"No moves found for Pokemon with ID "<<cinput<<endl;
-
-    }
-
-}
-
-}
-
-void searchball(string finput)
-{
-    int searchballID;
-
-    if (isInt(finput))
-    {
-        searchballID = stoi(finput);
-
-    if (pokeballsByid.count(searchballID) > 0)
-    {
-        cout<<"Found :"<<searchballID<<"!"<<endl;
-        cout<<"Ball ID :"<<pokeballsByid[searchballID].ball_id<<endl;
-        cout<<"Ball Name :"<<pokeballsByid[searchballID].ball_name<<endl;
-        cout<<"Effect Type :"<<pokeballsByid[searchballID].effect_type<<endl;
-        cout<<"Ball Multiplyer :"<<pokeballsByid[searchballID].base_multi<<endl;
-        cout<<"Ball Conditional Multiplyer :"<<pokeballsByid[searchballID].conditional_multi<<endl;
-        cout<<"Ball Condition :"<<pokeballsByid[searchballID].condition<<endl;
-
-    }
-    else
-    {
-        cout<<"Pokeball with ID: "<<searchballID<<" not found!"<<endl;
-    }
-
-    }
-
-
-    else
-    {
-      if (pokeballsByname.count(finput) > 0)
-    {
-        cout<<"Found :"<<finput<<"!"<<endl;
-        cout<<"Ball ID :"<<pokeballsByname[finput].ball_id<<endl;
-        cout<<"Ball Name :"<<pokeballsByname[finput].ball_name<<endl;
-        cout<<"Effect Type :"<<pokeballsByname[finput].effect_type<<endl;
-        cout<<"Ball Multiplyer :"<<pokeballsByname[finput].base_multi<<endl;
-        cout<<"Ball Conditional Multiplyer :"<<pokeballsByname[finput].conditional_multi<<endl;
-        cout<<"Ball Condition :"<<pokeballsByname[finput].condition<<endl;
-
-    }
-    else{
-        cout<<"Pokeball with name: "<<finput<<" not found!"<<endl;
-    }       
-    }
-
-
-}
-
 };
 
-
-struct Brain {
-
-    Pokedex dex;
-    Pokeset set;
-
-
-struct scoredmove {
-    float score;
-    Moves move;
-    int level_learned;
-};
 
 unordered_map<string , float> pokemon_typematchup_calc(string pokename)
 {
-  int pokid;
+  int pokid = -1;
+  bool found_type = false;
   string ty1;
   string ty2;
   string ab1;
   string ab2;
   unordered_map<string, float> results;
 
-
+  
   // getting the types of the pokemon user put in
   if (isInt(pokename))
   {
     pokid = stoi(pokename);
+  }
+
+  else
+  {
+    if (dex.PokedexByname.count(pokename) > 0)
+    {
+      pokid = dex.PokedexByname[pokename].id;
+    }
+    
+    else
+    {
+      for (string atk_type : set.deftype)
+      {
+        if (pokename == atk_type)
+        {
+            ty1 = pokename;
+            found_type = true;
+        }
+      }
+
+      if(found_type == false)
+      {
+      cout<<"Pokemon with name "<<pokename<<" not found!"<<endl;
+      return results;
+      }
+    }
+  }
+
     if (dex.PokedexByid.count(pokid) > 0)
     {
         ty1 = dex.PokedexByid[pokid].type;
@@ -765,79 +764,178 @@ unordered_map<string , float> pokemon_typematchup_calc(string pokename)
         ab1= dex.PokedexByid[pokid].ability;
         ab2= dex.PokedexByid[pokid].second_ability;
     }
-    
-  }
 
-  else
-  {
-    if (dex.PokedexByname.count(pokename) > 0) {
-                ty1 = dex.PokedexByname[pokename].type;
-                ty2 = dex.PokedexByname[pokename].second_type;
-                ab1= dex.PokedexByname[pokename].ability;
-                ab2= dex.PokedexByname[pokename].second_ability;
-            }
-            else {
-                cout << "Pokemon " << pokename << " not found!" << endl;
-                return; // Stop here if spelled wrong
-            }
-
-  }
   
-  for (string atk_type : set.deftype)
-  {
-   float m1 = set.typechart[atk_type][ty1];
-   float m2 = 1.0f;
+for (string atk_type : set.deftype)
+{
+  float m1 = set.typechart[atk_type][ty1];
+  float m2 = 1.0f;
 
-   if (ty2 != "None" && !ty2.empty()) {
-    m2 = set.typechart[atk_type][ty2];
-   }
+    if (ty2 != "None" && !ty2.empty()) 
+    {
+      m2 = set.typechart[atk_type][ty2];
+    }
 
-   float poke_multi = m1*m2;
+  float poke_multi = m1*m2;
 
-   if (ab1 == "Levitate" || ab2 == "Levitate" && atk_type == "Ground")
+if (!ab1.empty())
+{
+   if (ab1 == "Levitate" && atk_type == "Ground" || ab2 == "Levitate" && atk_type == "Ground")
    {
     poke_multi= poke_multi*0;
    }
 
-   else if (ab1 == "Water Absorb" || ab2 == "Water Absorb" || ab1 == "Dry Skin" || ab2 == "Dry Skin" && atk_type == "Water")
+   else if (ab1 == "Water Absorb" && atk_type == "Water"|| ab2 == "Water Absorb" && atk_type == "Water"||
+     ab1 == "Dry Skin" && atk_type == "Water"|| ab2 == "Dry Skin" && atk_type == "Water")
    {
     poke_multi= poke_multi*0;
    }
 
-   else if (ab1 == "Volt Absorb" || ab2 == "Volt Absorb" || ab1 == "Motor Drive" || ab2 == "Motor Drive" && atk_type == "Water")
+   else if (ab1 == "Volt Absorb" && atk_type == "Electric" || ab2 == "Volt Absorb" && atk_type == "Electric" 
+    || ab1 == "Motor Drive" && atk_type == "Electric" || ab2 == "Motor Drive" && atk_type == "Electric")
    {
     poke_multi= poke_multi*0;
    }
    
-   else if (ab1 == "Flash Fire" || ab2 == "Flash Fire" && atk_type == "Fire")
+   else if (ab1 == "Flash Fire" && atk_type == "Fire" || ab2 == "Flash Fire" && atk_type == "Fire")
    {
     poke_multi= poke_multi*0;
    }
+}
 
    results[atk_type] = poke_multi;
+}
 
-   return results;
 
-  }
-
-  
+return results;
   
 };
 
-    bool init() {
-        return dex.loadData() && set.loadData();
+ void print_pokematchup(string pokname){
+
+    string attack_type;
+    float multi;
+    unordered_map<string , float> result;
+    vector<string> quad_weak; //💀
+    vector<string> weak; //😨
+    vector<string> resist;//🛡️
+    vector<string> quad_resist;//💪
+    vector<string> immune;//🗿
+
+    result = pokemon_typematchup_calc(pokname); // loading the result of the matchup calc in new useable map
+
+    for (auto const& pair : result)
+    {
+        attack_type = pair.first;
+        multi = pair.second;
+
+        if (multi == 0.0f)
+        {
+         immune.push_back(attack_type);
+        }
+        
+        else if (multi <= 0.26f)
+        {
+         quad_resist.push_back(attack_type);
+        }
+
+        else if (multi <= 0.6f)
+        {
+         resist.push_back(attack_type);
+        }
+     
+        else if (multi >= 3.9f)
+        {
+        quad_weak.push_back(attack_type);
+        }
+
+        else if (multi >= 1.9f)
+        {
+         weak.push_back(attack_type);
+        }
+
+    }
+    
+    if (!quad_weak.empty())
+   {
+    cout << "Quad Weaknesses 💀(4x): ";
+
+    for (string t : quad_weak)
+    {
+        cout<<t<<endl;
     }
 
-    void findbestmoveset(string dinput ,int lcap)
+    cout<<endl;
+   }
+
+   if (!weak.empty())
+   {
+    cout << "Weaknesses 😨(2x): ";
+
+    for (string t : weak)
     {
+        cout<<t<<endl;
+    }
+
+    cout<<endl;
+   }
+
+   if (!resist.empty())
+   {
+    cout << "resistant 🛡️(0.5x): ";
+
+    for (string t : resist)
+    {
+        cout<<t<<endl;
+    }
+
+    cout<<endl;
+   }
+
+   if (!quad_resist.empty())
+   {
+    cout << "Quad resistant 💪(0.25x): ";
+
+    for (string t : quad_resist)
+    {
+        cout<<t<<endl;
+    }
+
+    cout<<endl;
+   }
+
+   if (!immune.empty())
+   {
+    cout << "Immune 🗿(0x): ";
+
+    for (string t : immune)
+    {
+        cout<<t<<endl;
+    }
+
+    cout<<endl;
+   }
+
+  };
+
+
+
+tuple<vector<scoredmove> ,vector<scoredmove> ,vector<scoredmove>>  findbestmoveset(string dinput ,int lcap)
+{
     int pokeid;
     string l = "Level";
     string t = "TM/HM";
     vector<scoredmove> candidatePool;
+    vector<scoredmove> finalFour;
     vector<scoredmove> tm_hm_reco;
     string movename;
     float rating;
 
+    if (lcap == 0)
+    {
+        lcap = 100;
+    }
+    
     if (isInt(dinput))
     {
         pokeid = stoi(dinput);
@@ -849,8 +947,9 @@ unordered_map<string , float> pokemon_typematchup_calc(string pokename)
             }
             else {
                 cout << "Pokemon " << dinput << " not found!" << endl;
-                return; // Stop here if spelled wrong
+                return make_tuple(candidatePool, finalFour , tm_hm_reco);
             }
+        }
 
     if (set.movesetBypokeid.count(pokeid) > 0  &&  dex.PokedexByid.count(pokeid) > 0)
     {
@@ -870,66 +969,67 @@ unordered_map<string , float> pokemon_typematchup_calc(string pokename)
                 {
                     if ( aPokemon.type == aMove.type || aPokemon.second_type == aMove.type)
                     {
-                        rating*=1.30;
+                        rating+=30;
                     }
 
                     if (aPokemon.attack > aPokemon.sp_attack)
                     {
                         if (aMove.category == "Physical" )
                         {
-                            rating*=1.30;
+                            rating+=30;
                         }
-    
                     }
 
                     else
                     {
                         if (aMove.category == "Special" )
                         {
-                            rating*=1.30;
+                            rating+=30;
                         }
                     }
+              
+                    if (aMove.category == "Status" && aMove.priority > 0)
+                    {
+                        rating+=30;
+                    }
+                    
+                    if (aPokemon.defense+aPokemon.sp_defense >= aPokemon.attack+aPokemon.sp_attack)
+                    {
+                        if (aMove.power == 0 && aMove.rating > 80)
+                        {
+                            rating+=30;
+                        }
+                    }
+                    
                     
                     if (ms.learn_methord == l)
                     {
                      candidatePool.push_back({rating , aMove, ms.level});
                     }
-                    
+
                     else
                     {
                      tm_hm_reco.push_back({rating , aMove , ms.level});
                     }
-                    
-
                 }
             }
-
         }
-
-    std::sort(candidatePool.begin(), candidatePool.end(), [](const scoredmove& a, const scoredmove& b) 
+        
+    sort(candidatePool.begin(), candidatePool.end(), [](const scoredmove& a, const scoredmove& b) 
     {
     return a.score > b.score; // '>' sorts from highest to lowest
-    });
-
-
-    cout<<"The moves that your pokemon with ID "<<pokeid<<" can learn till level "<<lcap<<" are :"<<endl;
-
-    for (int i = 0; i < candidatePool.size(); i++) {
-    cout<<"#"<<candidatePool[i].move.id<<"  "<<candidatePool[i].move.name<<" Type : "<<candidatePool[i].move.type
-    <<" leaned at level "<<candidatePool[i].level_learned<< " Rating of this move for this pokemon : "<<candidatePool[i].score<<endl;
     }
-             
+   );
 
-vector<scoredmove> finalFour;
 vector<string> usedTypes;
 
 // --- PASS 1: Pick unique types first ---
 for (scoredmove sm : candidatePool) 
 {
-    if (finalFour.size() >= 4) break; // We got our 4 moves
-
     string moveType = sm.move.type;
     bool typeAlreadyUsed = false;
+
+    if (finalFour.size() >= 4) break;
 
     // Check if we already picked a move of this type
     for (string t : usedTypes) {
@@ -944,16 +1044,15 @@ for (scoredmove sm : candidatePool)
         finalFour.push_back(sm);
         usedTypes.push_back(moveType);
     }
-}
+} 
 
-// --- stage 2: If we still don't have 4 moves, fill remaining slots with duplicate types ---
 if (finalFour.size() < 4) 
 {
     for (scoredmove sm : candidatePool) 
     {
         if (finalFour.size() >= 4) break;
 
-        // Check if this move is already in our finalFour
+        // check if this move is already in our finalFour
         bool alreadyInFinal = false;
         for (scoredmove selected : finalFour) {
             if (selected.move.id == sm.move.id) {
@@ -961,35 +1060,69 @@ if (finalFour.size() < 4)
                 break;
             }
         }
-
-        // If not already picked, apply 50% duplicate type penalty and add it
+        // if not already picked apply dupe type penalty and add it
         if (!alreadyInFinal) {
-            sm.score *= 0.50; // Apply duplicate type penalty!
+            sm.score-=20; // Apply duplicate type penalty!
             finalFour.push_back(sm);
         }
-    }
-}
+       }
+      }           
+     }
     
-cout<<"The best Moveset for your pokemon with pokemon id "<<pokeid<<" with level cap "<<lcap<<" are:";
+return make_tuple(candidatePool ,tm_hm_reco ,finalFour);
+};
 
-for (int i = 0; i < finalFour.size(); i++)
+void printbestmovest(string pname,int levcap)
 {
-    cout<<"#"<<finalFour[i].move.id<<"  "<<finalFour[i].move.name<<" Type : "<<finalFour[i].move.type
-    <<" leaned at level "<<finalFour[i].level_learned<< " Rating of this move for this pokemon : "<<finalFour[i].score<<endl;
-}
+    int pid;
 
-cout<<"Some TM and HM recomendations for your pokemon with ID"<<pokeid<<" are ";
+    auto [candipool, tm_reco, final_four] = findbestmoveset(pname, levcap);
 
-for (int i = 0; i < tm_hm_reco.size(); i++)
-{
-    cout<<"#"<<tm_hm_reco[i].move.id<<"  "<<tm_hm_reco[i].move.name<<" Type : "<<tm_hm_reco[i].move.type
-    <<" leaned at level "<<tm_hm_reco[i].level_learned<< " Rating of this move for this pokemon : "<<tm_hm_reco[i].score<<endl;
-}
-            
-}
+    if (isInt(pname))
+    {
+      pid = stoi(pname);
+    }
 
-}
+    else
+    {
+        if (dex.PokedexByname.count(pname) > 0)
+        {
+            pid = dex.PokedexByname[pname].id;
+        }
+        
+        else
+        {
+            cout<<"Pokemon with name "<<pname<<" not found!"<<endl;
+            return;
+        }
+     
+    }
 
+    cout<<"The moves that your pokemon with ID "<<pid<<" can learn till level "<<levcap<<" are :"<<endl;
+
+    for (int i = 0; i < candipool.size(); i++) 
+    {
+    cout<<"#"<<candipool[i].move.id<<"  "<<candipool[i].move.name<<" Type : "<<candipool[i].move.type
+    <<" leaned at level "<<candipool[i].level_learned<< " Rating of this move for this pokemon : "<<candipool[i].score<<endl;
+    }
+
+
+    cout<<"The some moves that your pokemon with ID "<<pid<<" can learn with tm/hm are :"<<endl;
+
+    for (int i = 0; i < tm_reco.size(); i++)
+    {
+    cout<<"#"<<tm_reco[i].move.id<<"  "<<tm_reco[i].move.name<<" Type : "<<tm_reco[i].move.type
+    <<" leaned at level "<<tm_reco[i].level_learned<< " Rating of this move for this pokemon : "<<tm_reco[i].score<<endl;
+    }
+
+    
+    cout<<"The best movest for your pokemon with ID "<<pid<<" till level cap "<<levcap<<"are :"<<endl;
+
+    for (int i = 0; i < final_four.size(); i++)
+    {
+    cout<<"#"<<final_four[i].move.id<<"  "<<final_four[i].move.name<<" Type : "<<final_four[i].move.type
+    <<" leaned at level "<<final_four[i].level_learned<< " Rating of this move for this pokemon : "<<final_four[i].score<<endl;
+    }    
 };
 
 struct best_ball{
@@ -1196,6 +1329,7 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
     float catch_rate_multi;
     int max_hp_multi = 3*max_hp;
     int current_hp_multi = 2*current_hp;
+    catch_rate_multi = final_ball_multi;
 
          
     if (st_condition == "Sleep" || st_condition == "Freeze")
@@ -1214,69 +1348,458 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
     }
     
     
+    float a;
+    double b;
+
+    a = ((max_hp_multi-current_hp_multi)*pkbase_catch_rate*catch_rate_multi) / (float)max_hp_multi;
+
+    if (a >= 255)
     {
-        float a;
-        double b;
-
-        a = ((max_hp_multi-current_hp_multi)*pkbase_catch_rate*catch_rate_multi) / (float)max_hp_multi;
-
-        if (a >= 255)
-        {
-            cout<<"100% catch rate"<<endl;
-        }
-        
-        else
-        {
-            b = 65536*sqrt(sqrt(a/255));
-            double chance_of_shake = b/65536;
-            double catch_percentage = pow(b/65536 , 4)*100;
-                   
-            cout<<"The chance of ball shaking is "<<chance_of_shake<<endl;
-            cout<<"The percentage of catching this pokemon is "<<catch_percentage<<endl;
-        }
+        cout<<"100% catch rate"<<endl;
     }
     
-
+    else
+    {
+        b = 65536*sqrt(sqrt(a/255));
+        double chance_of_shake = b/65536;
+        double catch_percentage = pow(b/65536 , 4)*100;
+               
+        cout<<"The chance of ball shaking is "<<chance_of_shake<<endl;
+        cout<<"The percentage of catching this pokemon is "<<catch_percentage<<endl;
+    }
+    
+};
 };
 
+struct pokescored{
+    int pkid;
+    float score;
+};
+struct typefilter{
+    string type;
+    int score;
 };
 
+void party_builder(vector<Pokemon> Pparty , string permanent_member1 , string permanent_member2 , string permanent_member3 ,
+string permanent_member4 , string permanent_member5 , int level_cap , int gen_cap , string preffered_stats)
+{
+    int idk = 0;
+    float teammulti;
+    string teamtype;
+    string pkname;
+    vector<string> eightormore_weak;//gg
+    vector<string> six_weak;//☠️
+    vector<string> four_weak; //💀
+    vector<string> two_weak; //😨
+    vector<string> resist;//🛡️
+    vector<pokescored> pkcandidatepool;
+    vector<pokescored> standing15;
+    vector<pokescored> final5;
+    vector<typefilter> e8x_map;
+    unordered_map<string , float> the_map;
+    
 
+    for (string types : set.deftype)
+    {
+        the_map[types] = 1.0f;
 
-// void best_pokemon_calc(vector<Pokemon> Pparty , string permanent_member1 , string permanent_member2 , string permanent_member3 ,
-// string permanent_member4 , string permanent_member5 , int level_cap)
-// {
-//     int pkid1;
-//     int pkid2;
-//     int pkid3;
-//     int pkid4;
-//     int pkid5;
-//     int pkid6;
+        if (types == "Steel" || types == "Dragon")
+        {
+            e8x_map.push_back({types , 1});
+        }
 
-//     vector<partytypes> currenttypes;
-//     string type11;
-//     string type12;
+        else
+        {
+            e8x_map.push_back({types , 0});
+        }
+    }
 
     
-//     for ( Pokemon pk : Pparty )
-//     {
-//         type11 = pk.type;
-//         type12 = pk.second_type;
+    for (Pokemon pk : Pparty)
+    {
+        float currentmulti;
+        string currenttype;
+        unordered_map<string , float> temp_map;
+
+
+        pkname = pk.name;
+
+        temp_map = pokemon_typematchup_calc(pkname);
+
+        for (auto const&pair : temp_map)
+        {
+            currenttype = pair.first;
+            currentmulti = pair.second;
+
+            if (currentmulti == 0.0f)
+            {
+             currentmulti = 0.125f;
+            }
+
+            the_map[currenttype] *= currentmulti;
+        }
+    }
+        for (auto const&pair : the_map)
+        {
+            teamtype = pair.first;
+            teammulti = pair.second;
+
+            if (teammulti < 1.0f)
+            {
+             resist.push_back(teamtype);
+            }
+            
+            else if (teammulti >= 7.9f)
+            {
+             eightormore_weak.push_back(teamtype);
+            }
+
+            else if (teammulti >= 5.9f)
+            {
+             six_weak.push_back(teamtype);
+            }
+     
+            else if (teammulti >= 3.9f)
+            {
+             four_weak.push_back(teamtype);
+            }
+
+            else if (teammulti >= 1.9f)
+            {
+             two_weak.push_back(teamtype);
+            }
+    }
+
+
+if (!eightormore_weak.empty())
+{
+    cout<<"Absolutly Cooked ☢️ your party it has 8x or more weakness to:"<<endl;
+    for (string t : eightormore_weak)
+    {
+        float multi;
+        string type;
+        unordered_map<string , float> tempmap;
         
+        tempmap = set.typechart[t];
 
-//     }
-    
+        for (auto const&pair : tempmap)
+        {
+            type = pair.first;
+            multi = pair.second;
+            
+            if (multi == 0.0f)
+            {
+                for(typefilter &tf : e8x_map)
+                {
+                    if (tf.type == type)
+                    {
+                        tf.score += 16;
+                    }
+                    
+                }
+            }
+            
+            else if (multi <= 0.6f)
+            {
+                for(typefilter &tf : e8x_map)
+                {
+                    if (tf.type == type)
+                    {
+                        tf.score += 8;
+                    }
+                    
+                }
+            }
+        }
+        cout<<t<<endl;
+    }
+}
 
-// }
+
+else if (!six_weak.empty())
+{
+    cout<<"Critical danger ☣️ your party it has 6x weakness to:"<<endl;
+    for (string t : six_weak)
+    {
+        float multi;
+        string type;
+        unordered_map<string , float> tempmap;
+        
+        tempmap = set.typechart[t];
+        
+        for (auto const&pair : tempmap)
+        {
+            type = pair.first;
+            multi = pair.second;
+            
+            if (multi == 0.0f)
+            {
+                for(typefilter &tf : e8x_map)
+                {
+                    if (tf.type == type)
+                    {
+                        tf.score += 12;
+                    }
+                    
+                }
+            }
+            
+            if (multi <= 0.6f)
+            {
+                for(typefilter &tf : e8x_map)
+                {
+                    if (tf.type == type)
+                    {
+                        tf.score += 6;
+                    }
+                    
+                }
+            }
+        }
+        cout<<t<<endl;
+    }
+}
+
+else if (!four_weak.empty())
+{
+    cout<<"High danger ⚠️ your party it has 4x weakness to:"<<endl;
+    for (string t : four_weak)
+    {
+        float multi;
+        string type;
+        unordered_map<string , float> tempmap;
+        
+        tempmap = set.typechart[t];
+        
+        for (auto const&pair : tempmap)
+        {
+            type = pair.first;
+            multi = pair.second;
+            
+            if (multi == 0.0f)
+            {
+                for(typefilter &tf : e8x_map)
+                {
+                    if (tf.type == type)
+                    {
+                        tf.score += 8;
+                    }
+                    
+                }
+            }
+            
+            if (multi <= 0.6f)
+            {
+                for(typefilter &tf : e8x_map)
+                {
+                    if (tf.type == type)
+                    {
+                        tf.score += 4;
+                    }
+                    
+                }
+            }
+        }
+        cout<<t<<endl;
+    }
+}
+
+sort(e8x_map.begin(), e8x_map.end(), [](const typefilter& a, const typefilter& b)
+{
+return a.score > b.score; // '>' sorts from highest to lowest
+});
 
 
+if (!two_weak.empty())
+{
+    cout<<"Slight danger your party it has 2x weakness to:"<<endl;
+    for (string t : two_weak)
+    {
+        cout<<t<<endl;
+    } 
+}
+
+
+if (!eightormore_weak.empty() || !six_weak.empty() || !four_weak.empty())
+{
+    vector<int> pkids;
+    vector<int> tempid_map;
+
+       
+    for (int i = 0; i < 3; i++)
+    {
+        if (e8x_map[i].score > 0)
+        {
+            tempid_map = dex.searchPokemon(e8x_map[i].type);
+        }
+
+        else
+        {
+            tempid_map = dex.searchPokemon(e8x_map[i].type);
+        }
+
+        for (int k : tempid_map)
+        {
+            pkids.push_back(k);
+        }
+    }
+
+
+    for (int l : pkids)
+    {
+        int gen;
+        int level;
+        int a = dex.PokedexByid[l].attack;
+        int d = dex.PokedexByid[l].defense;
+        int h = dex.PokedexByid[l].health;
+        int sa = dex.PokedexByid[l].sp_attack;
+        int sd = dex.PokedexByid[l].sp_defense;
+        int s = dex.PokedexByid[l].speed;
+        float score = dex.PokedexByid[l].baserating;
+        bool alreadyinparty = false;
+
+        level = dex.PokedexByid[l].evo_level;
+        gen = dex.PokedexByid[l].gen;
+
+        for (Pokemon p : Pparty)
+        {
+            if (l == p.id) {
+                alreadyinparty = true;
+            }
+        }
+
+        for(pokescored k : pkcandidatepool)
+        {
+            if(k.pkid == l)
+            {
+                alreadyinparty = true;
+            }
+        }
+
+        if (level_cap <= 60 && dex.PokedexByid[l].legendary == true || alreadyinparty == true)
+        {
+            continue;
+        }
+        
+        // Filters
+        if (level_cap != 0 && level <= level_cap) score += 60;
+        if (gen_cap != 0 && gen == gen_cap) score += 60;
+        if (!preffered_stats.empty())
+        {
+        if (preffered_stats == "Attack" && a>d && a>h && a>s && a>sa && a>sd)
+        {
+            score += 60;
+        }
+                 
+        else if (preffered_stats == "Deffense" && d>a && d>h && d>s && d>sa && d>sd)
+        {
+            score += 60;
+        }
+                     
+        else if (preffered_stats == "Health" && h>a && h>d && h>s && h>sa && h>sd)
+        {
+            score += 60;
+        }
+             
+        else if (preffered_stats == "Speed" && s>a && s>d && s>h && s>sa && s>sd)
+        {
+            score += 60;
+        }
+                  
+        else if (preffered_stats == "Sp_Attack" && sa>a && sa>d && sa>h && sa>s && sa>sd)
+        {
+            score += 60;
+        }
+                   
+        else if (preffered_stats == "Sp_Defense" && sd>a && sd>d && sd>h && sd>s && sd>sa)
+        {
+            score += 60;
+        }
+      }   
+
+    pkcandidatepool.push_back({l, score}); 
+    }
+
+    sort(pkcandidatepool.begin(), pkcandidatepool.end(), [](const pokescored& a, const pokescored& b) 
+    {
+    return a.score > b.score; // '>' sorts from highest to lowest
+    }
+    );
+}
+
+
+else{
+    cout<<"You are chilling your party only got 2x weaknesses"<<endl;
+}
+       
+for(pokescored pk : pkcandidatepool)
+{
+    if(standing15.size() >= 15) break;
+               
+    else{
+        standing15.push_back(pk);
+    }
+}
+          
+for(pokescored &pk : standing15)
+{
+    string pkmonid;
+    vector<scoredmove> pkmoves;
+          
+    pkmonid = to_string(pk.pkid);
+                   
+    tie(ignore, ignore, pkmoves) = findbestmoveset(pkmonid, level_cap);
+             
+    for(scoredmove sm : pkmoves)
+    {
+    pk.score += sm.score/2;
+    }
+}
+
+sort(standing15.begin(), standing15.end(), [](const pokescored& a, const pokescored& b) 
+{
+return a.score > b.score; // '>' sorts from highest to lowest
+}
+);
+              
+for(pokescored pk : standing15)
+{
+    if(final5.size() >= 5) break;
+             
+    else{
+        final5.push_back(pk);
+    }
+}
+     
+cout<<"The best pokemons to fill the gaps in your party as pre your preffrence are:"<<endl;
+        
+int i = 1;
+                        
+for(pokescored pk : final5)
+{
+    int pkeid;
+    float rating;
+           
+    pkeid = pk.pkid;
+    rating = pk.score;
+                 
+    cout<<"Candidate "<<i<<endl<<endl;
+      
+    cout<<"POKEMON: "<<dex.PokedexByid[pkeid].name<<endl;
+    cout<<"POKEMON ID: "<<dex.PokedexByid[pkeid].id<<endl;
+    cout<<"POKEMON First Type: "<<dex.PokedexByid[pkeid].type<<endl;
+    cout<<"POKEMON Second Type: "<<dex.PokedexByid[pkeid].second_type<<endl;
+    cout<<"POKEMON Catch Rate: "<<dex.PokedexByid[pkeid].catch_rate<<endl;
+    cout<<"POKEMON RATING(according to your preferance if any): "<<rating<<endl;
+             
+    i++;
+}
+};
 };
 
 int main()
 {
-    // 1. Load data into your engine
-    Pokedex myDex;
-    Pokeset mySet;
+    // 1. Load data into your app
     Brain app;
     
     if (!app.init()) {
@@ -1288,7 +1811,7 @@ int main()
     SetTargetFPS(60);
 
     // Fetch test Pokemon data once
-    Pokemon totodile = myDex.PokedexByid[158];
+    Pokemon totodile = app.dex.PokedexByid[158];
 
     // 3. The 60 FPS Graphical Loop
     while (!WindowShouldClose())

@@ -1,9 +1,5 @@
-*.pub
-*.pem
-id_ed25519
-id_rsa
-Git-shit
-only_for_genius.cpp
 tempCodeRunnerFile
 tempCodeRunnerFile.cpp
-backup
+assets
+build
+CMakeLists.txt

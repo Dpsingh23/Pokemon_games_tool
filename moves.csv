@@ -1,468 +1,468 @@
-id,name,type,category,power,accuracy,pp,rating
-1,Pound,Normal,Physical,40,100,35,40.0
-2,Karate Chop,Fighting,Physical,50,100,25,50.0
-3,Double Slap,Normal,Physical,15,85,10,12.75
-4,Comet Punch,Normal,Physical,18,85,15,15.3
-5,Mega Punch,Normal,Physical,80,85,20,68.0
-6,Pay Day,Normal,Physical,40,100,20,40.0
-7,Fire Punch,Fire,Physical,75,100,15,81.0
-8,Ice Punch,Ice,Physical,75,100,15,83.5
-9,Thunder Punch,Electric,Physical,75,100,15,81.0
-10,Scratch,Normal,Physical,40,100,35,40.0
-11,Vice Grip,Normal,Physical,55,100,30,55.0
-12,Guillotine,Normal,Physical,0,30,5,10.0
-13,Razor Wind,Normal,Special,80,100,10,80.0
-14,Swords Dance,Normal,Status,0,100,20,40.0
-15,Cut,Normal,Physical,50,95,30,47.5
-16,Gust,Flying,Special,40,100,35,40.0
-17,Wing Attack,Flying,Physical,60,100,35,60.0
-18,Whirlwind,Normal,Status,0,100,20,10.0
-19,Fly,Flying,Physical,90,95,15,42.75
-20,Bind,Normal,Physical,15,85,20,46.75
-21,Slam,Normal,Physical,80,75,20,60.0
-22,Vine Whip,Grass,Physical,45,100,25,45.0
-23,Stomp,Normal,Physical,65,100,20,77.0
-24,Double Kick,Fighting,Physical,30,100,30,30.0
-25,Mega Kick,Normal,Physical,120,75,5,90.0
-26,Jump Kick,Fighting,Physical,100,95,10,95.0
-27,Rolling Kick,Fighting,Physical,60,85,15,61.2
-28,Sand Attack,Ground,Status,0,100,15,20.0
-29,Headbutt,Normal,Physical,70,100,15,82.0
-30,Horn Attack,Normal,Physical,65,100,25,65.0
-31,Fury Attack,Normal,Physical,15,85,20,12.75
-32,Horn Drill,Normal,Physical,0,30,5,10.0
-33,Tackle,Normal,Physical,40,100,35,40.0
-34,Body Slam,Normal,Physical,85,100,15,103.0
-35,Wrap,Normal,Physical,15,90,20,49.5
-36,Take Down,Normal,Physical,90,85,20,76.5
-37,Thrash,Normal,Physical,120,100,10,120.0
-38,Double Edge,Normal,Physical,120,100,15,120.0
-39,Tail Whip,Normal,Status,0,100,30,20.0
-40,Poison Sting,Poison,Physical,15,100,35,30.0
-41,Twineedle,Bug,Physical,25,100,20,35.0
-42,Pin Missile,Bug,Physical,25,95,20,23.75
-43,Leer,Normal,Status,0,100,30,20.0
-44,Bite,Dark,Physical,60,100,25,72.0
-45,Growl,Normal,Status,0,100,40,20.0
-46,Roar,Normal,Status,0,100,20,10.0
-47,Sing,Normal,Status,0,55,15,46.75
-48,Supersonic,Normal,Status,0,55,20,27.5
-49,Sonic Boom,Normal,Special,0,90,20,10.0
-50,Disable,Normal,Status,0,100,20,10.0
-51,Acid,Poison,Special,40,100,30,60.0
-52,Ember,Fire,Special,40,100,25,46.0
-53,Flamethrower,Fire,Special,90,100,15,96.0
-54,Mist,Ice,Status,0,100,30,10.0
-55,Water Gun,Water,Special,40,100,25,40.0
-56,Hydro Pump,Water,Special,110,80,5,88.0
-57,Surf,Water,Special,90,100,15,90.0
-58,Ice Beam,Ice,Special,90,100,10,98.5
-59,Blizzard,Ice,Special,110,70,5,82.95
-60,Psybeam,Psychic,Special,65,100,20,70.0
-61,Bubble Beam,Water,Special,65,100,20,85.0
-62,Aurora Beam,Ice,Special,65,100,20,85.0
-63,Hyper Beam,Normal,Special,150,90,5,67.5
-64,Peck,Flying,Physical,35,100,35,35.0
-65,Drill Peck,Flying,Physical,80,100,20,80.0
-66,Submission,Fighting,Physical,80,80,20,64.0
-67,Low Kick,Fighting,Physical,0,100,20,10.0
-68,Counter,Fighting,Physical,0,100,20,10.0
-69,Seismic Toss,Fighting,Physical,0,100,20,10.0
-70,Strength,Normal,Physical,80,100,15,80.0
-71,Absorb,Grass,Special,20,100,25,40.0
-72,Mega Drain,Grass,Special,40,100,15,60.0
-73,Leech Seed,Grass,Status,0,90,10,54.0
-74,Growth,Normal,Status,0,100,20,40.0
-75,Razor Leaf,Grass,Physical,55,95,25,52.25
-76,Solar Beam,Grass,Special,120,100,10,60.0
-77,Poison Powder,Poison,Status,0,75,35,37.5
-78,Stun Spore,Grass,Status,0,75,30,45.0
-79,Sleep Powder,Grass,Status,0,75,15,63.75
-80,Petal Dance,Grass,Special,120,100,10,120.0
-81,String Shot,Bug,Status,0,95,40,38.0
-82,Dragon Rage,Dragon,Special,0,100,10,10.0
-83,Fire Spin,Fire,Special,35,85,15,63.75
-84,Thunder Shock,Electric,Special,40,100,30,46.0
-85,Thunderbolt,Electric,Special,90,100,15,96.0
-86,Thunder Wave,Electric,Status,0,90,20,54.0
-87,Thunder,Electric,Special,110,70,10,89.6
-88,Rock Throw,Rock,Physical,50,90,15,45.0
-89,Earthquake,Ground,Physical,100,100,10,100.0
-90,Fissure,Ground,Physical,0,30,5,10.0
-91,Dig,Ground,Physical,80,100,10,40.0
-92,Toxic,Poison,Status,0,90,10,45.0
-93,Confusion,Psychic,Special,50,100,25,55.0
-94,Psychic,Psychic,Special,90,100,10,110.0
-95,Hypnosis,Psychic,Status,0,60,20,51.0
-96,Meditate,Psychic,Status,0,100,40,20.0
-97,Agility,Psychic,Status,0,100,30,40.0
-98,Quick Attack,Normal,Physical,40,100,30,40.0
-99,Rage,Normal,Physical,20,100,20,20.0
-100,Teleport,Psychic,Status,0,100,20,10.0
-101,Night Shade,Ghost,Special,0,100,15,10.0
-102,Mimic,Normal,Status,0,100,10,10.0
-103,Screech,Normal,Status,0,85,40,34.0
-104,Double Team,Normal,Status,0,100,15,20.0
-105,Recover,Normal,Status,0,100,5,75.0
-106,Harden,Normal,Status,0,100,30,20.0
-107,Minimize,Normal,Status,0,100,10,40.0
-108,Smokescreen,Normal,Status,0,100,20,20.0
-109,Confuse Ray,Ghost,Status,0,100,10,50.0
-110,Withdraw,Water,Status,0,100,40,20.0
-111,Defense Curl,Normal,Status,0,100,40,20.0
-112,Barrier,Psychic,Status,0,100,20,40.0
-113,Light Screen,Psychic,Status,0,100,30,10.0
-114,Haze,Ice,Status,0,100,30,10.0
-115,Reflect,Psychic,Status,0,100,20,10.0
-116,Focus Energy,Normal,Status,0,100,30,10.0
-117,Bide,Normal,Physical,0,100,10,10.0
-118,Metronome,Normal,Status,0,100,10,10.0
-119,Mirror Move,Flying,Status,0,100,20,10.0
-120,Self Destruct,Normal,Physical,200,100,5,200.0
-121,Egg Bomb,Normal,Physical,100,75,10,75.0
-122,Lick,Ghost,Physical,30,100,30,48.0
-123,Smog,Poison,Special,30,70,20,35.0
-124,Sludge,Poison,Special,65,100,20,80.0
-125,Bone Club,Ground,Physical,65,85,20,58.65
-126,Fire Blast,Fire,Special,110,85,5,98.6
-127,Waterfall,Water,Physical,80,100,15,88.0
-128,Clamp,Water,Physical,35,85,15,63.75
-129,Swift,Normal,Special,60,100,20,60.0
-130,Skull Bash,Normal,Physical,130,100,10,130.0
-131,Spike Cannon,Normal,Physical,20,100,15,20.0
-132,Constrict,Normal,Physical,10,100,35,30.0
-133,Amnesia,Psychic,Status,0,100,20,40.0
-134,Kinesis,Psychic,Status,0,80,15,16.0
-135,Soft Boiled,Normal,Status,0,100,5,75.0
-136,High Jump Kick,Fighting,Physical,130,90,10,117.0
-137,Glare,Normal,Status,0,100,30,60.0
-138,Dream Eater,Psychic,Special,100,100,15,30.0
-139,Poison Gas,Poison,Status,0,90,40,45.0
-140,Barrage,Normal,Physical,15,85,20,12.75
-141,Leech Life,Bug,Physical,80,100,10,100.0
-142,Lovely Kiss,Normal,Status,0,75,10,63.75
-143,Sky Attack,Flying,Physical,140,90,5,68.4
-144,Transform,Normal,Status,0,100,10,10.0
-145,Bubble,Water,Special,40,100,30,60.0
-146,Dizzy Punch,Normal,Physical,70,100,10,80.0
-147,Spore,Grass,Status,0,100,15,85.0
-148,Flash,Normal,Status,0,100,20,20.0
-149,Psywave,Psychic,Special,0,100,15,10.0
-150,Splash,Normal,Status,0,100,40,10.0
-151,Acid Armor,Poison,Status,0,100,20,40.0
-152,Crabhammer,Water,Physical,100,90,10,90.0
-153,Explosion,Normal,Physical,250,100,5,250.0
-154,Fury Swipes,Normal,Physical,18,80,15,14.4
-155,Bonemerang,Ground,Physical,50,90,10,45.0
-156,Rest,Psychic,Status,0,100,5,55.0
-157,Rock Slide,Rock,Physical,75,90,10,78.3
-158,Hyper Fang,Normal,Physical,80,90,15,75.6
-159,Sharpen,Normal,Status,0,100,30,20.0
-160,Conversion,Normal,Status,0,100,30,10.0
-161,Tri Attack,Normal,Special,80,100,10,80.0
-162,Super Fang,Normal,Physical,0,90,10,10.0
-163,Slash,Normal,Physical,70,100,20,70.0
-164,Substitute,Normal,Status,0,100,10,10.0
-165,Struggle,Normal,Physical,50,100,1,50.0
-166,Sketch,Normal,Status,0,100,1,10.0
-167,Triple Kick,Fighting,Physical,10,90,10,9.0
-168,Thief,Dark,Physical,60,100,25,60.0
-169,Spider Web,Bug,Status,0,100,10,10.0
-170,Mind Reader,Normal,Status,0,100,5,10.0
-171,Nightmare,Ghost,Status,0,100,15,10.0
-172,Flame Wheel,Fire,Physical,60,100,25,66.0
-173,Snore,Normal,Special,50,100,15,20.0
-174,Curse,Ghost,Status,0,100,10,10.0
-175,Flail,Normal,Physical,0,100,15,10.0
-176,Conversion 2,Normal,Status,0,100,30,10.0
-177,Aeroblast,Flying,Special,100,95,5,95.0
-178,Cotton Spore,Grass,Status,0,100,40,40.0
-179,Reversal,Fighting,Physical,0,100,15,10.0
-180,Spite,Ghost,Status,0,100,10,10.0
-181,Powder Snow,Ice,Special,40,100,25,48.5
-182,Protect,Normal,Status,0,100,10,10.0
-183,Mach Punch,Fighting,Physical,40,100,30,40.0
-184,Scary Face,Normal,Status,0,100,10,40.0
-185,Feint Attack,Dark,Physical,60,100,20,60.0
-186,Sweet Kiss,Fairy,Status,0,75,10,37.5
-187,Belly Drum,Normal,Status,0,100,10,10.0
-188,Sludge Bomb,Poison,Special,90,100,10,105.0
-189,Mud Slap,Ground,Special,20,100,10,40.0
-190,Octazooka,Water,Special,65,85,10,72.25
-191,Spikes,Ground,Status,0,100,20,10.0
-192,Zap Cannon,Electric,Special,120,50,5,90.0
-193,Foresight,Normal,Status,0,100,40,10.0
-194,Destiny Bond,Ghost,Status,0,100,5,10.0
-195,Perish Song,Normal,Status,0,100,5,10.0
-196,Icy Wind,Ice,Special,55,95,15,71.25
-197,Detect,Fighting,Status,0,100,5,10.0
-198,Bone Rush,Ground,Physical,25,90,10,22.5
-199,Lock On,Normal,Status,0,100,5,10.0
-200,Outrage,Dragon,Physical,120,100,10,120.0
-201,Sandstorm,Rock,Status,0,100,10,10.0
-202,Giga Drain,Grass,Special,75,100,10,95.0
-203,Endure,Normal,Status,0,100,10,10.0
-204,Charm,Fairy,Status,0,100,20,40.0
-205,Rollout,Rock,Physical,30,90,20,27.0
-206,False Swipe,Normal,Physical,40,100,40,40.0
-207,Swagger,Normal,Status,0,85,15,76.5
-208,Milk Drink,Normal,Status,0,100,5,75.0
-209,Spark,Electric,Physical,65,100,20,83.0
-210,Fury Cutter,Bug,Physical,40,95,20,38.0
-211,Steel Wing,Steel,Physical,70,90,25,81.0
-212,Mean Look,Normal,Status,0,100,5,10.0
-213,Attract,Normal,Status,0,100,15,10.0
-214,Sleep Talk,Normal,Status,0,100,10,10.0
-215,Heal Bell,Normal,Status,0,100,5,60.0
-216,Return,Normal,Physical,0,100,20,10.0
-217,Present,Normal,Physical,0,90,15,10.0
-218,Frustration,Normal,Physical,0,100,20,10.0
-219,Safeguard,Normal,Status,0,100,25,10.0
-220,Pain Split,Normal,Status,0,100,20,10.0
-221,Sacred Fire,Fire,Physical,100,95,5,123.5
-222,Magnitude,Ground,Physical,0,100,30,10.0
-223,Dynamic Punch,Fighting,Physical,100,50,5,75.0
-224,Megahorn,Bug,Physical,120,85,10,102.0
-225,Dragon Breath,Dragon,Special,60,100,20,78.0
-226,Baton Pass,Normal,Status,0,100,40,10.0
-227,Encore,Normal,Status,0,100,5,10.0
-228,Pursuit,Dark,Physical,40,100,20,40.0
-229,Rapid Spin,Normal,Physical,50,100,40,70.0
-230,Sweet Scent,Normal,Status,0,100,20,40.0
-231,Iron Tail,Steel,Physical,100,75,15,90.0
-232,Metal Claw,Steel,Physical,50,95,35,66.5
-233,Vital Throw,Fighting,Physical,70,100,10,70.0
-234,Morning Sun,Normal,Status,0,100,5,75.0
-235,Synthesis,Grass,Status,0,100,5,75.0
-236,Moonlight,Fairy,Status,0,100,5,75.0
-237,Hidden Power,Normal,Special,60,100,15,60.0
-238,Cross Chop,Fighting,Physical,100,80,5,80.0
-239,Twister,Dragon,Special,40,100,20,48.0
-240,Rain Dance,Water,Status,0,100,5,10.0
-241,Sunny Day,Fire,Status,0,100,5,10.0
-242,Crunch,Dark,Physical,80,100,15,100.0
-243,Mirror Coat,Psychic,Special,0,100,20,10.0
-244,Psych Up,Normal,Status,0,100,10,10.0
-245,Extreme Speed,Normal,Physical,80,100,5,80.0
-246,Ancient Power,Rock,Special,60,100,5,160.0
-247,Shadow Ball,Ghost,Special,80,100,15,100.0
-248,Future Sight,Psychic,Special,120,100,10,50.0
-249,Rock Smash,Fighting,Physical,40,100,15,60.0
-250,Whirlpool,Water,Special,35,85,15,63.75
-251,Beat Up,Dark,Physical,0,100,10,10.0
-252,Fake Out,Normal,Physical,40,100,10,80.0
-253,Uproar,Normal,Special,90,100,10,90.0
-254,Stockpile,Normal,Status,0,100,20,40.0
-255,Spit Up,Normal,Special,0,100,10,10.0
-256,Swallow,Normal,Status,0,100,10,10.0
-257,Heat Wave,Fire,Special,95,90,10,90.9
-258,Hail,Ice,Status,0,100,10,10.0
-259,Torment,Dark,Status,0,100,15,10.0
-260,Flatter,Dark,Status,0,100,15,70.0
-261,Will O Wisp,Fire,Status,0,85,15,51.0
-262,Memento,Dark,Status,0,100,10,80.0
-263,Facade,Normal,Physical,70,100,20,70.0
-264,Focus Punch,Fighting,Physical,150,100,20,45.0
-265,Smelling Salts,Normal,Physical,70,100,10,70.0
-266,Follow Me,Normal,Status,0,100,20,10.0
-267,Nature Power,Normal,Status,0,100,20,10.0
-268,Charge,Electric,Status,0,100,20,20.0
-269,Taunt,Dark,Status,0,100,20,10.0
-270,Helping Hand,Normal,Status,0,100,20,10.0
-271,Trick,Psychic,Status,0,100,10,10.0
-272,Role Play,Psychic,Status,0,100,10,10.0
-273,Wish,Normal,Status,0,100,10,65.0
-274,Assist,Normal,Status,0,100,20,10.0
-275,Ingrain,Grass,Status,0,100,20,10.0
-276,Superpower,Fighting,Physical,120,100,5,128.0
-277,Magic Coat,Psychic,Status,0,100,15,10.0
-278,Recycle,Normal,Status,0,100,10,10.0
-279,Revenge,Fighting,Physical,60,100,10,60.0
-280,Brick Break,Fighting,Physical,75,100,15,75.0
-281,Yawn,Normal,Status,0,100,10,10.0
-282,Knock Off,Dark,Physical,65,100,20,65.0
-283,Endeavor,Normal,Physical,0,100,5,10.0
-284,Eruption,Fire,Special,150,100,5,150.0
-285,Skill Swap,Psychic,Status,0,100,10,10.0
-286,Imprison,Psychic,Status,0,100,10,10.0
-287,Refresh,Normal,Status,0,100,20,10.0
-288,Grudge,Ghost,Status,0,100,5,10.0
-289,Snatch,Dark,Status,0,100,10,10.0
-290,Secret Power,Normal,Physical,70,100,20,70.0
-291,Dive,Water,Physical,80,100,10,80.0
-292,Arm Thrust,Fighting,Physical,15,100,20,15.0
-293,Camouflage,Normal,Status,0,100,20,10.0
-294,Tail Glow,Bug,Status,0,100,20,60.0
-295,Luster Purge,Psychic,Special,95,100,5,115.0
-296,Mist Ball,Psychic,Special,95,100,5,115.0
-297,Feather Dance,Flying,Status,0,100,15,40.0
-298,Teeter Dance,Normal,Status,0,100,20,50.0
-299,Blaze Kick,Fire,Physical,85,90,10,81.9
-300,Mud Sport,Ground,Status,0,100,15,10.0
-301,Ice Ball,Ice,Physical,30,90,20,27.0
-302,Needle Arm,Grass,Physical,60,100,15,72.0
-303,Slack Off,Normal,Status,0,100,5,75.0
-304,Hyper Voice,Normal,Special,90,100,10,90.0
-305,Poison Fang,Poison,Physical,50,100,15,75.0
-306,Crush Claw,Normal,Physical,75,95,10,90.25
-307,Blast Burn,Fire,Special,150,90,5,67.5
-308,Hydro Cannon,Water,Special,150,90,5,67.5
-309,Meteor Mash,Steel,Physical,90,90,10,99.0
-310,Astonish,Ghost,Physical,30,100,15,42.0
-311,Weather Ball,Normal,Special,50,100,10,50.0
-312,Aromatherapy,Grass,Status,0,100,5,60.0
-313,Fake Tears,Dark,Status,0,100,20,40.0
-314,Air Cutter,Flying,Special,60,95,25,57.0
-315,Overheat,Fire,Special,130,90,5,122.4
-316,Odor Sleuth,Normal,Status,0,100,40,10.0
-317,Rock Tomb,Rock,Physical,60,95,15,76.0
-318,Silver Wind,Bug,Special,60,100,5,160.0
-319,Metal Sound,Steel,Status,0,85,40,34.0
-320,Grass Whistle,Grass,Status,0,55,15,46.75
-321,Tickle,Normal,Status,0,100,20,40.0
-322,Cosmic Power,Psychic,Status,0,100,20,40.0
-323,Water Spout,Water,Special,150,100,5,150.0
-324,Signal Beam,Bug,Special,75,100,15,80.0
-325,Shadow Punch,Ghost,Physical,60,100,20,60.0
-326,Extrasensory,Psychic,Special,80,100,20,84.0
-327,Sky Uppercut,Fighting,Physical,85,90,15,76.5
-328,Sand Tomb,Ground,Physical,35,85,15,63.75
-329,Sheer Cold,Ice,Special,0,30,5,10.0
-330,Muddy Water,Water,Special,90,85,10,93.5
-331,Bullet Seed,Grass,Physical,25,100,30,25.0
-332,Aerial Ace,Flying,Physical,60,100,20,60.0
-333,Icicle Spear,Ice,Physical,25,100,30,25.0
-334,Iron Defense,Steel,Status,0,100,15,40.0
-335,Block,Normal,Status,0,100,5,10.0
-336,Howl,Normal,Status,0,100,40,20.0
-337,Dragon Claw,Dragon,Physical,80,100,15,80.0
-338,Frenzy Plant,Grass,Special,150,90,5,67.5
-339,Bulk Up,Fighting,Status,0,100,20,40.0
-340,Bounce,Flying,Physical,85,85,5,43.77
-341,Mud Shot,Ground,Special,55,95,15,71.25
-342,Poison Tail,Poison,Physical,50,100,25,55.0
-343,Covet,Normal,Physical,60,100,25,60.0
-344,Volt Tackle,Electric,Physical,120,100,15,126.0
-345,Magical Leaf,Grass,Special,60,100,20,60.0
-346,Water Sport,Water,Status,0,100,15,10.0
-347,Calm Mind,Psychic,Status,0,100,20,40.0
-348,Leaf Blade,Grass,Physical,90,100,15,90.0
-349,Dragon Dance,Dragon,Status,0,100,20,40.0
-350,Rock Blast,Rock,Physical,25,90,10,22.5
-351,Shock Wave,Electric,Special,60,100,20,60.0
-352,Water Pulse,Water,Special,60,100,20,70.0
-353,Doom Desire,Steel,Special,140,100,5,55.0
-354,Psycho Boost,Psychic,Special,140,90,5,129.6
-355,Roost,Flying,Status,0,100,5,75.0
-356,Gravity,Psychic,Status,0,100,5,10.0
-357,Miracle Eye,Psychic,Status,0,100,40,10.0
-358,Wake Up Slap,Fighting,Physical,70,100,10,70.0
-359,Hammer Arm,Fighting,Physical,100,90,10,86.4
-360,Gyro Ball,Steel,Physical,0,100,5,10.0
-361,Healing Wish,Psychic,Status,0,100,10,70.0
-362,Brine,Water,Special,65,100,10,65.0
-363,Natural Gift,Normal,Physical,0,100,15,10.0
-364,Feint,Normal,Physical,30,100,10,30.0
-365,Pluck,Flying,Physical,60,100,20,60.0
-366,Tailwind,Flying,Status,0,100,15,10.0
-367,Acupressure,Normal,Status,0,100,30,10.0
-368,Metal Burst,Steel,Physical,0,100,10,10.0
-369,U Turn,Bug,Physical,70,100,20,70.0
-370,Close Combat,Fighting,Physical,120,100,5,128.0
-371,Payback,Dark,Physical,50,100,10,50.0
-372,Assurance,Dark,Physical,60,100,10,60.0
-373,Embargo,Dark,Status,0,100,15,10.0
-374,Fling,Dark,Physical,0,100,10,10.0
-375,Psycho Shift,Psychic,Status,0,100,10,10.0
-376,Trump Card,Normal,Special,0,100,5,10.0
-377,Heal Block,Psychic,Status,0,100,15,10.0
-378,Wring Out,Normal,Special,0,100,5,10.0
-379,Power Trick,Psychic,Status,0,100,10,10.0
-380,Gastro Acid,Poison,Status,0,100,10,10.0
-381,Lucky Chant,Normal,Status,0,100,30,10.0
-382,Me First,Normal,Status,0,100,20,10.0
-383,Copycat,Normal,Status,0,100,20,10.0
-384,Power Swap,Psychic,Status,0,100,10,10.0
-385,Guard Swap,Psychic,Status,0,100,10,10.0
-386,Punishment,Dark,Physical,0,100,5,10.0
-387,Last Resort,Normal,Physical,140,100,5,35.0
-388,Worry Seed,Grass,Status,0,100,10,10.0
-389,Sucker Punch,Dark,Physical,70,100,5,70.0
-390,Toxic Spikes,Poison,Status,0,100,20,10.0
-391,Heart Swap,Psychic,Status,0,100,10,10.0
-392,Aqua Ring,Water,Status,0,100,20,10.0
-393,Magnet Rise,Electric,Status,0,100,10,10.0
-394,Flare Blitz,Fire,Physical,120,100,15,126.0
-395,Force Palm,Fighting,Physical,60,100,10,78.0
-396,Aura Sphere,Fighting,Special,80,100,20,80.0
-397,Rock Polish,Rock,Status,0,100,20,40.0
-398,Poison Jab,Poison,Physical,80,100,20,95.0
-399,Dark Pulse,Dark,Special,80,100,15,88.0
-400,Night Slash,Dark,Physical,70,100,15,70.0
-401,Aqua Tail,Water,Physical,90,90,10,81.0
-402,Seed Bomb,Grass,Physical,80,100,15,80.0
-403,Air Slash,Flying,Special,75,95,15,82.65
-404,X Scissor,Bug,Physical,80,100,15,80.0
-405,Bug Buzz,Bug,Special,90,100,10,110.0
-406,Dragon Pulse,Dragon,Special,85,100,10,85.0
-407,Dragon Rush,Dragon,Physical,100,75,10,81.0
-408,Power Gem,Rock,Special,80,100,20,80.0
-409,Drain Punch,Fighting,Physical,75,100,10,95.0
-410,Vacuum Wave,Fighting,Special,40,100,30,40.0
-411,Focus Blast,Fighting,Special,120,70,5,98.0
-412,Energy Ball,Grass,Special,90,100,10,110.0
-413,Brave Bird,Flying,Physical,120,100,15,120.0
-414,Earth Power,Ground,Special,90,100,10,110.0
-415,Switcheroo,Dark,Status,0,100,10,10.0
-416,Giga Impact,Normal,Physical,150,90,5,67.5
-417,Nasty Plot,Dark,Status,0,100,20,40.0
-418,Bullet Punch,Steel,Physical,40,100,30,40.0
-419,Avalanche,Ice,Physical,60,100,10,60.0
-420,Ice Shard,Ice,Physical,40,100,30,40.0
-421,Shadow Claw,Ghost,Physical,70,100,15,70.0
-422,Thunder Fang,Electric,Physical,65,95,15,71.25
-423,Ice Fang,Ice,Physical,65,95,15,73.62
-424,Fire Fang,Fire,Physical,65,95,15,71.25
-425,Shadow Sneak,Ghost,Physical,40,100,30,40.0
-426,Mud Bomb,Ground,Special,65,85,10,72.25
-427,Psycho Cut,Psychic,Physical,70,100,20,70.0
-428,Zen Headbutt,Psychic,Physical,80,90,15,79.2
-429,Mirror Shot,Steel,Special,65,85,10,72.25
-430,Flash Cannon,Steel,Special,80,100,10,100.0
-431,Rock Climb,Normal,Physical,90,85,20,85.0
-432,Defog,Flying,Status,0,100,15,20.0
-433,Trick Room,Psychic,Status,0,100,5,10.0
-434,Draco Meteor,Dragon,Special,130,90,5,122.4
-435,Discharge,Electric,Special,80,100,15,98.0
-436,Lava Plume,Fire,Special,80,100,15,98.0
-437,Leaf Storm,Grass,Special,130,90,5,122.4
-438,Power Whip,Grass,Physical,120,85,10,102.0
-439,Rock Wrecker,Rock,Physical,150,90,5,67.5
-440,Cross Poison,Poison,Physical,70,100,20,75.0
-441,Gunk Shot,Poison,Physical,120,80,5,108.0
-442,Iron Head,Steel,Physical,80,100,15,92.0
-443,Magnet Bomb,Steel,Physical,60,100,20,60.0
-444,Stone Edge,Rock,Physical,100,80,5,80.0
-445,Captivate,Normal,Status,0,100,20,40.0
-446,Stealth Rock,Rock,Status,0,100,20,10.0
-447,Grass Knot,Grass,Special,0,100,20,10.0
-448,Chatter,Flying,Special,65,100,20,115.0
-449,Judgment,Normal,Special,100,100,10,100.0
-450,Bug Bite,Bug,Physical,60,100,20,60.0
-451,Charge Beam,Electric,Special,50,90,10,63.0
-452,Wood Hammer,Grass,Physical,120,100,15,120.0
-453,Aqua Jet,Water,Physical,40,100,20,40.0
-454,Attack Order,Bug,Physical,90,100,15,90.0
-455,Defend Order,Bug,Status,0,100,10,40.0
-456,Heal Order,Bug,Status,0,100,10,10.0
-457,Head Smash,Rock,Physical,150,80,5,120.0
-458,Double Hit,Normal,Physical,35,90,10,31.5
-459,Roar Of Time,Dragon,Special,150,90,5,67.5
-460,Spacial Rend,Dragon,Special,100,95,5,95.0
-461,Lunar Dance,Psychic,Status,0,100,10,70.0
-462,Crush Grip,Normal,Physical,0,100,5,10.0
-463,Magma Storm,Fire,Special,100,75,5,105.0
-464,Dark Void,Dark,Status,0,50,10,42.5
-465,Seed Flare,Grass,Special,120,85,5,136.0
-466,Ominous Wind,Ghost,Special,60,100,5,160.0
-467,Shadow Force,Ghost,Physical,120,100,5,120.0
+﻿id,name,type,category,power,accuracy,pp,rating,priority
+1,Pound,Normal,Physical,40,100,35,40.8,0
+2,Karate Chop,Fighting,Physical,50,100,25,57.0,0
+3,Double Slap,Normal,Physical,15,85,10,25.8,0
+4,Comet Punch,Normal,Physical,18,85,15,30.3,0
+5,Mega Punch,Normal,Physical,80,85,20,68.0,0
+6,Pay Day,Normal,Physical,40,100,20,40.8,0
+7,Fire Punch,Fire,Physical,75,100,15,85.5,0
+8,Ice Punch,Ice,Physical,75,100,15,85.5,0
+9,Thunder Punch,Electric,Physical,75,100,15,85.5,0
+10,Scratch,Normal,Physical,40,100,35,40.8,0
+11,Vice Grip,Normal,Physical,55,100,30,66.1,0
+12,Guillotine,Normal,Physical,0,30,5,65.0,0
+13,Razor Wind,Normal,Special,80,100,10,50.5,0
+14,Swords Dance,Normal,Status,0,100,20,120.0,0
+15,Cut,Normal,Physical,50,95,30,47.5,0
+16,Gust,Flying,Special,40,100,35,40.8,0
+17,Wing Attack,Flying,Physical,60,100,35,61.2,0
+18,Whirlwind,Normal,Status,0,100,20,85.0,-6
+19,Fly,Flying,Physical,90,95,15,95.5,0
+20,Bind,Normal,Physical,15,85,20,41.8,0
+21,Slam,Normal,Physical,80,75,20,60.0,0
+22,Vine Whip,Grass,Physical,45,100,25,45.9,0
+23,Stomp,Normal,Physical,65,100,20,70.3,0
+24,Double Kick,Fighting,Physical,30,100,30,60.6,0
+25,Mega Kick,Normal,Physical,120,75,5,90.0,0
+26,Jump Kick,Fighting,Physical,100,95,10,80.0,0
+27,Rolling Kick,Fighting,Physical,60,85,15,51.0,0
+28,Sand Attack,Ground,Status,0,100,15,40.0,0
+29,Headbutt,Normal,Physical,70,100,15,75.4,0
+30,Horn Attack,Normal,Physical,65,100,25,66.3,0
+31,Fury Attack,Normal,Physical,15,85,20,40.8,0
+32,Horn Drill,Normal,Physical,0,30,5,65.0,0
+33,Tackle,Normal,Physical,40,100,35,40.8,0
+34,Body Slam,Normal,Physical,85,100,15,115.5,0
+35,Wrap,Normal,Physical,15,90,20,35.5,0
+36,Take Down,Normal,Physical,90,85,20,68.5,0
+37,Thrash,Normal,Physical,120,100,10,95.5,0
+38,Double Edge,Normal,Physical,120,100,15,105.4,0
+39,Tail Whip,Normal,Status,0,100,30,15.0,0
+40,Poison Sting,Poison,Physical,15,100,35,25.3,0
+41,Twineedle,Bug,Physical,25,100,20,35.5,0
+42,Pin Missile,Bug,Physical,25,95,20,50.8,0
+43,Leer,Normal,Status,0,100,30,15.0,0
+44,Bite,Dark,Physical,60,100,25,67.2,0
+45,Growl,Normal,Status,0,100,40,15.0,0
+46,Roar,Normal,Status,0,100,20,85.0,-6
+47,Sing,Normal,Status,0,55,15,60.0,0
+48,Supersonic,Normal,Status,0,55,20,45.0,0
+49,Sonic Boom,Normal,Special,0,90,20,45.5,0
+50,Disable,Normal,Status,0,100,20,55.0,0
+51,Acid,Poison,Special,40,100,30,50.8,0
+52,Ember,Fire,Special,40,100,25,45.8,0
+53,Flamethrower,Fire,Special,90,100,15,110.5,0
+54,Mist,Ice,Status,0,100,30,50.0,0
+55,Water Gun,Water,Special,40,100,25,40.0,0
+56,Hydro Pump,Water,Special,110,80,5,100.0,0
+57,Surf,Water,Special,90,100,15,100.0,0
+58,Ice Beam,Ice,Special,90,100,10,108.0,0
+59,Blizzard,Ice,Special,110,70,5,95.0,0
+60,Psybeam,Psychic,Special,65,100,20,70.5,0
+61,Bubble Beam,Water,Special,65,100,20,75.5,0
+62,Aurora Beam,Ice,Special,65,100,20,75.5,0
+63,Hyper Beam,Normal,Special,150,90,5,65.0,0
+64,Peck,Flying,Physical,35,100,35,35.7,0
+65,Drill Peck,Flying,Physical,80,100,20,81.6,0
+66,Submission,Fighting,Physical,80,80,20,60.0,0
+67,Low Kick,Fighting,Physical,0,100,20,60.0,0
+68,Counter,Fighting,Physical,0,100,20,90.5,-5
+69,Seismic Toss,Fighting,Physical,0,100,20,85.5,0
+70,Strength,Normal,Physical,80,100,15,81.6,0
+71,Absorb,Grass,Special,20,100,25,30.4,0
+72,Mega Drain,Grass,Special,40,100,15,60.8,0
+73,Leech Seed,Grass,Status,0,90,10,90.0,0
+74,Growth,Normal,Status,0,100,20,55.0,0
+75,Razor Leaf,Grass,Physical,55,95,25,55.5,0
+76,Solar Beam,Grass,Special,120,100,10,65.0,0
+77,Poison Powder,Poison,Status,0,75,35,70.0,0
+78,Stun Spore,Grass,Status,0,75,30,70.0,0
+79,Sleep Powder,Grass,Status,0,75,15,90.0,0
+80,Petal Dance,Grass,Special,120,100,10,105.5,0
+81,String Shot,Bug,Status,0,95,40,25.0,0
+82,Dragon Rage,Dragon,Special,0,100,10,60.0,0
+83,Fire Spin,Fire,Special,35,85,15,50.0,0
+84,Thunder Shock,Electric,Special,40,100,30,55.0,0
+85,Thunderbolt,Electric,Special,90,100,15,110.5,0
+86,Thunder Wave,Electric,Status,0,90,20,60.0,0
+87,Thunder,Electric,Special,110,70,10,94.0,0
+88,Rock Throw,Rock,Physical,50,90,15,45.0,0
+89,Earthquake,Ground,Physical,100,100,10,115.5,0
+90,Fissure,Ground,Physical,0,30,5,65.0,0
+91,Dig,Ground,Physical,80,100,10,85.5,0
+92,Toxic,Poison,Status,0,90,10,80.0,0
+93,Confusion,Psychic,Special,50,100,25,55.0,0
+94,Psychic,Psychic,Special,90,100,10,105.0,0
+95,Hypnosis,Psychic,Status,0,60,20,75.0,0
+96,Meditate,Psychic,Status,0,100,40,60.0,0
+97,Agility,Psychic,Status,0,100,30,90.0,0
+98,Quick Attack,Normal,Physical,40,100,30,70.0,1
+99,Rage,Normal,Physical,20,100,20,55.0,0
+100,Teleport,Psychic,Status,0,100,20,10.0,0
+101,Night Shade,Ghost,Special,0,100,15,85.0,0
+102,Mimic,Normal,Status,0,100,10,75.0,0
+103,Screech,Normal,Status,0,85,40,65.0,0
+104,Double Team,Normal,Status,0,100,15,60.0,0
+105,Recover,Normal,Status,0,100,5,90.0,0
+106,Harden,Normal,Status,0,100,30,35.0,0
+107,Minimize,Normal,Status,0,100,10,60.0,0
+108,Smokescreen,Normal,Status,0,100,20,35.0,0
+109,Confuse Ray,Ghost,Status,0,100,10,70.0,0
+110,Withdraw,Water,Status,0,100,40,35.0,0
+111,Defense Curl,Normal,Status,0,100,40,35.0,0
+112,Barrier,Psychic,Status,0,100,20,105.0,0
+113,Light Screen,Psychic,Status,0,100,30,75.0,0
+114,Haze,Ice,Status,0,100,30,70.0,0
+115,Reflect,Psychic,Status,0,100,20,75.0,0
+116,Focus Energy,Normal,Status,0,100,30,55.0,0
+117,Bide,Normal,Physical,0,100,10,55.0,1
+118,Metronome,Normal,Status,0,100,10,35.0,0
+119,Mirror Move,Flying,Status,0,100,20,96.0,0
+120,Self Destruct,Normal,Physical,200,100,5,90.0,0
+121,Egg Bomb,Normal,Physical,100,75,10,75.0,0
+122,Lick,Ghost,Physical,30,100,30,40.5,0
+123,Smog,Poison,Special,30,70,20,25.0,0
+124,Sludge,Poison,Special,65,100,20,68.0,0
+125,Bone Club,Ground,Physical,65,85,20,60.0,0
+126,Fire Blast,Fire,Special,110,85,5,95.5,0
+127,Waterfall,Water,Physical,80,100,15,90.5,0
+128,Clamp,Water,Physical,35,85,15,50.0,0
+129,Swift,Normal,Special,60,100,20,65.0,0
+130,Skull Bash,Normal,Physical,130,100,10,95.0,0
+131,Spike Cannon,Normal,Physical,20,100,15,45.0,0
+132,Constrict,Normal,Physical,10,100,35,30.5,0
+133,Amnesia,Psychic,Status,0,100,20,100.0,0
+134,Kinesis,Psychic,Status,0,80,15,45.0,0
+135,Soft Boiled,Normal,Status,0,100,5,90.0,0
+136,High Jump Kick,Fighting,Physical,130,90,10,105.5,0
+137,Glare,Normal,Status,0,100,30,85.0,0
+138,Dream Eater,Psychic,Special,100,100,15,85.5,0
+139,Poison Gas,Poison,Status,0,90,40,45.0,0
+140,Barrage,Normal,Physical,15,85,20,25.5,0
+141,Leech Life,Bug,Physical,80,100,10,90.5,0
+142,Lovely Kiss,Normal,Status,0,75,10,65.0,0
+143,Sky Attack,Flying,Physical,140,90,5,75.5,0
+144,Transform,Normal,Status,0,100,10,55.0,0
+145,Bubble,Water,Special,40,100,30,50.5,0
+146,Dizzy Punch,Normal,Physical,70,100,10,75.5,0
+147,Spore,Grass,Status,0,100,15,105.0,0
+148,Flash,Normal,Status,0,100,20,20.0,0
+149,Psywave,Psychic,Special,0,100,15,55.0,0
+150,Splash,Normal,Status,0,100,40,0.0,0
+151,Acid Armor,Poison,Status,0,100,20,100.0,0
+152,Crabhammer,Water,Physical,100,90,10,100.5,0
+153,Explosion,Normal,Physical,250,100,5,90.0,0
+154,Fury Swipes,Normal,Physical,18,80,15,40.5,0
+155,Bonemerang,Ground,Physical,50,90,10,90.0,0
+156,Rest,Psychic,Status,0,100,5,85.0,0
+157,Rock Slide,Rock,Physical,75,90,10,85.5,0
+158,Hyper Fang,Normal,Physical,80,90,15,75.5,0
+159,Sharpen,Normal,Status,0,100,30,55.0,0
+160,Conversion,Normal,Status,0,100,30,45.0,0
+161,Tri Attack,Normal,Special,80,100,10,85.5,0
+162,Super Fang,Normal,Physical,0,90,10,95.0,0
+163,Slash,Normal,Physical,70,100,20,75.5,0
+164,Substitute,Normal,Status,0,100,10,90.0,0
+165,Struggle,Normal,Physical,50,100,1,50.0,0
+166,Sketch,Normal,Status,0,100,1,45.0,0
+167,Triple Kick,Fighting,Physical,10,90,10,9.0,0
+168,Thief,Dark,Physical,60,100,25,61.2,0
+169,Spider Web,Bug,Status,0,100,10,45.0,0
+170,Mind Reader,Normal,Status,0,100,5,45.0,0
+171,Nightmare,Ghost,Status,0,100,15,45.0,0
+172,Flame Wheel,Fire,Physical,60,100,25,61.2,0
+173,Snore,Normal,Special,50,100,15,51.0,0
+174,Curse,Ghost,Status,0,100,10,85.0,0
+175,Flail,Normal,Physical,0,100,15,45.0,0
+176,Conversion 2,Normal,Status,0,100,30,45.0,0
+177,Aeroblast,Flying,Special,100,95,5,95.0,0
+178,Cotton Spore,Grass,Status,0,100,40,45.0,0
+179,Reversal,Fighting,Physical,0,100,15,45.0,0
+180,Spite,Ghost,Status,0,100,10,45.0,0
+181,Powder Snow,Ice,Special,40,100,25,40.8,0
+182,Protect,Normal,Status,0,100,10,80.0,4
+183,Mach Punch,Fighting,Physical,40,100,30,75.8,1
+184,Scary Face,Normal,Status,0,100,10,50.0,0
+185,Feint Attack,Dark,Physical,60,100,20,61.2,0
+186,Sweet Kiss,Fairy,Status,0,75,10,45.0,0
+187,Belly Drum,Normal,Status,0,100,10,95.0,0
+188,Sludge Bomb,Poison,Special,90,100,10,103.8,0
+189,Mud Slap,Ground,Special,20,100,10,20.4,0
+190,Octazooka,Water,Special,65,85,10,55.2,0
+191,Spikes,Ground,Status,0,100,20,85.0,0
+192,Zap Cannon,Electric,Special,120,50,5,60.0,0
+193,Foresight,Normal,Status,0,100,40,45.0,0
+194,Destiny Bond,Ghost,Status,0,100,5,78.0,0
+195,Perish Song,Normal,Status,0,100,5,70.0,0
+196,Icy Wind,Ice,Special,55,95,15,52.2,0
+197,Detect,Fighting,Status,0,100,5,78.0,4
+198,Bone Rush,Ground,Physical,25,90,10,22.5,0
+199,Lock On,Normal,Status,0,100,5,45.0,0
+200,Outrage,Dragon,Physical,120,100,10,134.4,0
+201,Sandstorm,Rock,Status,0,100,10,70.0,0
+202,Giga Drain,Grass,Special,75,100,10,76.5,0
+203,Endure,Normal,Status,0,100,10,45.0,4
+204,Charm,Fairy,Status,0,100,20,55.0,0
+205,Rollout,Rock,Physical,30,90,20,27.0,0
+206,False Swipe,Normal,Physical,40,100,40,40.8,0
+207,Swagger,Normal,Status,0,85,15,60.0,0
+208,Milk Drink,Normal,Status,0,100,5,92.0,0
+209,Spark,Electric,Physical,65,100,20,66.3,0
+210,Fury Cutter,Bug,Physical,40,95,20,38.0,0
+211,Steel Wing,Steel,Physical,70,90,25,63.0,0
+212,Mean Look,Normal,Status,0,100,5,45.0,0
+213,Attract,Normal,Status,0,100,15,55.0,0
+214,Sleep Talk,Normal,Status,0,100,10,45.0,0
+215,Heal Bell,Normal,Status,0,100,5,80.0,0
+216,Return,Normal,Physical,0,100,20,45.0,0
+217,Present,Normal,Physical,0,90,15,45.0,0
+218,Frustration,Normal,Physical,0,100,20,45.0,0
+219,Safeguard,Normal,Status,0,100,25,55.0,0
+220,Pain Split,Normal,Status,0,100,20,75.0,0
+221,Sacred Fire,Fire,Physical,100,95,5,95.0,0
+222,Magnitude,Ground,Physical,0,100,30,45.0,0
+223,Dynamic Punch,Fighting,Physical,100,50,5,50.0,0
+224,Megahorn,Bug,Physical,120,85,10,102.0,0
+225,Dragon Breath,Dragon,Special,60,100,20,61.2,0
+226,Baton Pass,Normal,Status,0,100,40,85.0,0
+227,Encore,Normal,Status,0,100,5,85.0,0
+228,Pursuit,Dark,Physical,40,100,20,40.8,0
+229,Rapid Spin,Normal,Physical,50,100,40,51.0,0
+230,Sweet Scent,Normal,Status,0,100,20,15.0,0
+231,Iron Tail,Steel,Physical,100,75,15,75.0,0
+232,Metal Claw,Steel,Physical,50,95,35,47.5,0
+233,Vital Throw,Fighting,Physical,70,100,10,71.4,-1
+234,Morning Sun,Normal,Status,0,100,5,80.0,0
+235,Synthesis,Grass,Status,0,100,5,80.0,0
+236,Moonlight,Fairy,Status,0,100,5,80.0,0
+237,Hidden Power,Normal,Special,60,100,15,61.2,0
+238,Cross Chop,Fighting,Physical,100,80,5,80.0,0
+239,Twister,Dragon,Special,40,100,20,40.8,0
+240,Rain Dance,Water,Status,0,100,5,75.0,0
+241,Sunny Day,Fire,Status,0,100,5,75.0,0
+242,Crunch,Dark,Physical,80,100,15,93.6,0
+243,Mirror Coat,Psychic,Special,0,100,20,45.0,-5
+244,Psych Up,Normal,Status,0,100,10,45.0,0
+245,Extreme Speed,Normal,Physical,80,100,5,126.6,2
+246,Ancient Power,Rock,Special,60,100,5,61.2,0
+247,Shadow Ball,Ghost,Special,80,100,15,93.6,0
+248,Future Sight,Psychic,Special,120,100,10,122.4,0
+249,Rock Smash,Fighting,Physical,40,100,15,40.8,0
+250,Whirlpool,Water,Special,35,85,15,29.8,0
+251,Beat Up,Dark,Physical,0,100,10,45.0,0
+252,Fake Out,Normal,Physical,40,100,10,85.8,3
+253,Uproar,Normal,Special,90,100,10,91.8,0
+254,Stockpile,Normal,Status,0,100,20,60.0,0
+255,Spit Up,Normal,Special,0,100,10,45.0,0
+256,Swallow,Normal,Status,0,100,10,45.0,0
+257,Heat Wave,Fire,Special,95,90,10,85.5,0
+258,Hail,Ice,Status,0,100,10,65.0,0
+259,Torment,Dark,Status,0,100,15,45.0,0
+260,Flatter,Dark,Status,0,100,15,45.0,0
+261,Will O Wisp,Fire,Status,0,85,15,90.0,0
+262,Memento,Dark,Status,0,100,10,45.0,0
+263,Facade,Normal,Physical,70,100,20,71.4,0
+264,Focus Punch,Fighting,Physical,150,100,20,138.0,-3
+265,Smelling Salts,Normal,Physical,70,100,10,71.4,0
+266,Follow Me,Normal,Status,0,100,20,45.0,3
+267,Nature Power,Normal,Status,0,100,20,45.0,0
+268,Charge,Electric,Status,0,100,20,45.0,0
+269,Taunt,Dark,Status,0,100,20,82.0,0
+270,Helping Hand,Normal,Status,0,100,20,45.0,5
+271,Trick,Psychic,Status,0,100,10,75.0,0
+272,Role Play,Psychic,Status,0,100,10,45.0,0
+273,Wish,Normal,Status,0,100,10,90.0,0
+274,Assist,Normal,Status,0,100,20,45.0,0
+275,Ingrain,Grass,Status,0,100,20,50.0,0
+276,Superpower,Fighting,Physical,120,100,5,122.4,0
+277,Magic Coat,Psychic,Status,0,100,15,45.0,4
+278,Recycle,Normal,Status,0,100,10,45.0,0
+279,Revenge,Fighting,Physical,60,100,10,46.2,-4
+280,Brick Break,Fighting,Physical,75,100,15,76.5,0
+281,Yawn,Normal,Status,0,100,10,85.0,0
+282,Knock Off,Dark,Physical,65,100,20,66.3,0
+283,Endeavor,Normal,Physical,0,100,5,45.0,0
+284,Eruption,Fire,Special,150,100,5,153.0,0
+285,Skill Swap,Psychic,Status,0,100,10,45.0,0
+286,Imprison,Psychic,Status,0,100,10,45.0,0
+287,Refresh,Normal,Status,0,100,20,45.0,0
+288,Grudge,Ghost,Status,0,100,5,45.0,0
+289,Snatch,Dark,Status,0,100,10,45.0,4
+290,Secret Power,Normal,Physical,70,100,20,71.4,0
+291,Dive,Water,Physical,80,100,10,81.6,0
+292,Arm Thrust,Fighting,Physical,15,100,20,15.3,0
+293,Camouflage,Normal,Status,0,100,20,45.0,0
+294,Tail Glow,Bug,Status,0,100,20,100.0,0
+295,Luster Purge,Psychic,Special,95,100,5,96.9,0
+296,Mist Ball,Psychic,Special,95,100,5,96.9,0
+297,Feather Dance,Flying,Status,0,100,15,55.0,0
+298,Teeter Dance,Normal,Status,0,100,20,45.0,0
+299,Blaze Kick,Fire,Physical,85,90,10,76.5,0
+300,Mud Sport,Ground,Status,0,100,15,45.0,0
+301,Ice Ball,Ice,Physical,30,90,20,27.0,0
+302,Needle Arm,Grass,Physical,60,100,15,61.2,0
+303,Slack Off,Normal,Status,0,100,5,92.0,0
+304,Hyper Voice,Normal,Special,90,100,10,91.8,0
+305,Poison Fang,Poison,Physical,50,100,15,51.0,0
+306,Crush Claw,Normal,Physical,75,95,10,71.2,0
+307,Blast Burn,Fire,Special,150,90,5,87.8,0
+308,Hydro Cannon,Water,Special,150,90,5,87.8,0
+309,Meteor Mash,Steel,Physical,90,90,10,81.0,0
+310,Astonish,Ghost,Physical,30,100,15,30.6,0
+311,Weather Ball,Normal,Special,50,100,10,51.0,0
+312,Aromatherapy,Grass,Status,0,100,5,80.0,0
+313,Fake Tears,Dark,Status,0,100,20,55.0,0
+314,Air Cutter,Flying,Special,60,95,25,57.0,0
+315,Overheat,Fire,Special,130,90,5,117.0,0
+316,Odor Sleuth,Normal,Status,0,100,40,45.0,0
+317,Rock Tomb,Rock,Physical,60,95,15,57.0,0
+318,Silver Wind,Bug,Special,60,100,5,61.2,0
+319,Metal Sound,Steel,Status,0,85,40,55.0,0
+320,Grass Whistle,Grass,Status,0,55,15,60.0,0
+321,Tickle,Normal,Status,0,100,20,45.0,0
+322,Cosmic Power,Psychic,Status,0,100,20,65.0,0
+323,Water Spout,Water,Special,150,100,5,153.0,0
+324,Signal Beam,Bug,Special,75,100,15,76.5,0
+325,Shadow Punch,Ghost,Physical,60,100,20,61.2,0
+326,Extrasensory,Psychic,Special,80,100,20,81.6,0
+327,Sky Uppercut,Fighting,Physical,85,90,15,76.5,0
+328,Sand Tomb,Ground,Physical,35,85,15,29.8,0
+329,Sheer Cold,Ice,Special,0,30,5,45.0,0
+330,Muddy Water,Water,Special,90,85,10,76.5,0
+331,Bullet Seed,Grass,Physical,25,100,30,25.5,0
+332,Aerial Ace,Flying,Physical,60,100,20,61.2,0
+333,Icicle Spear,Ice,Physical,25,100,30,25.5,0
+334,Iron Defense,Steel,Status,0,100,15,60.0,0
+335,Block,Normal,Status,0,100,5,45.0,0
+336,Howl,Normal,Status,0,100,40,45.0,0
+337,Dragon Claw,Dragon,Physical,80,100,15,93.6,0
+338,Frenzy Plant,Grass,Special,150,90,5,87.8,0
+339,Bulk Up,Fighting,Status,0,100,20,90.0,0
+340,Bounce,Flying,Physical,85,85,5,72.2,0
+341,Mud Shot,Ground,Special,55,95,15,52.2,0
+342,Poison Tail,Poison,Physical,50,100,25,51.0,0
+343,Covet,Normal,Physical,60,100,25,61.2,0
+344,Volt Tackle,Electric,Physical,120,100,15,122.4,0
+345,Magical Leaf,Grass,Special,60,100,20,61.2,0
+346,Water Sport,Water,Status,0,100,15,45.0,0
+347,Calm Mind,Psychic,Status,0,100,20,95.0,0
+348,Leaf Blade,Grass,Physical,90,100,15,91.8,0
+349,Dragon Dance,Dragon,Status,0,100,20,105.0,0
+350,Rock Blast,Rock,Physical,25,90,10,22.5,0
+351,Shock Wave,Electric,Special,60,100,20,61.2,0
+352,Water Pulse,Water,Special,60,100,20,61.2,0
+353,Doom Desire,Steel,Special,140,100,5,142.8,0
+354,Psycho Boost,Psychic,Special,140,90,5,126.0,0
+355,Roost,Flying,Status,0,100,5,92.0,0
+356,Gravity,Psychic,Status,0,100,5,45.0,0
+357,Miracle Eye,Psychic,Status,0,100,40,45.0,0
+358,Wake Up Slap,Fighting,Physical,70,100,10,71.4,0
+359,Hammer Arm,Fighting,Physical,100,90,10,90.0,0
+360,Gyro Ball,Steel,Physical,0,100,5,45.0,0
+361,Healing Wish,Psychic,Status,0,100,10,45.0,0
+362,Brine,Water,Special,65,100,10,66.3,0
+363,Natural Gift,Normal,Physical,0,100,15,45.0,0
+364,Feint,Normal,Physical,30,100,10,75.6,2
+365,Pluck,Flying,Physical,60,100,20,61.2,0
+366,Tailwind,Flying,Status,0,100,15,75.0,0
+367,Acupressure,Normal,Status,0,100,30,45.0,0
+368,Metal Burst,Steel,Physical,0,100,10,45.0,0
+369,U Turn,Bug,Physical,70,100,20,83.4,0
+370,Close Combat,Fighting,Physical,120,100,5,134.4,0
+371,Payback,Dark,Physical,50,100,10,51.0,0
+372,Assurance,Dark,Physical,60,100,10,61.2,0
+373,Embargo,Dark,Status,0,100,15,45.0,0
+374,Fling,Dark,Physical,0,100,10,45.0,0
+375,Psycho Shift,Psychic,Status,0,100,10,45.0,0
+376,Trump Card,Normal,Special,0,100,5,45.0,0
+377,Heal Block,Psychic,Status,0,100,15,45.0,0
+378,Wring Out,Normal,Special,0,100,5,45.0,0
+379,Power Trick,Psychic,Status,0,100,10,45.0,0
+380,Gastro Acid,Poison,Status,0,100,10,45.0,0
+381,Lucky Chant,Normal,Status,0,100,30,45.0,0
+382,Me First,Normal,Status,0,100,20,45.0,0
+383,Copycat,Normal,Status,0,100,20,45.0,0
+384,Power Swap,Psychic,Status,0,100,10,45.0,0
+385,Guard Swap,Psychic,Status,0,100,10,45.0,0
+386,Punishment,Dark,Physical,0,100,5,45.0,0
+387,Last Resort,Normal,Physical,140,100,5,142.8,0
+388,Worry Seed,Grass,Status,0,100,10,45.0,0
+389,Sucker Punch,Dark,Physical,70,100,5,106.4,1
+390,Toxic Spikes,Poison,Status,0,100,20,80.0,0
+391,Heart Swap,Psychic,Status,0,100,10,45.0,0
+392,Aqua Ring,Water,Status,0,100,20,55.0,0
+393,Magnet Rise,Electric,Status,0,100,10,55.0,0
+394,Flare Blitz,Fire,Physical,120,100,15,134.4,0
+395,Force Palm,Fighting,Physical,60,100,10,61.2,0
+396,Aura Sphere,Fighting,Special,80,100,20,81.6,0
+397,Rock Polish,Rock,Status,0,100,20,85.0,0
+398,Poison Jab,Poison,Physical,80,100,20,81.6,0
+399,Dark Pulse,Dark,Special,80,100,15,93.6,0
+400,Night Slash,Dark,Physical,70,100,15,71.4,0
+401,Aqua Tail,Water,Physical,90,90,10,81.0,0
+402,Seed Bomb,Grass,Physical,80,100,15,81.6,0
+403,Air Slash,Flying,Special,75,95,15,83.2,0
+404,X Scissor,Bug,Physical,80,100,15,81.6,0
+405,Bug Buzz,Bug,Special,90,100,10,91.8,0
+406,Dragon Pulse,Dragon,Special,85,100,10,86.7,0
+407,Dragon Rush,Dragon,Physical,100,75,10,75.0,0
+408,Power Gem,Rock,Special,80,100,20,81.6,0
+409,Drain Punch,Fighting,Physical,75,100,10,76.5,0
+410,Vacuum Wave,Fighting,Special,40,100,30,75.8,1
+411,Focus Blast,Fighting,Special,120,70,5,84.0,0
+412,Energy Ball,Grass,Special,90,100,10,103.8,0
+413,Brave Bird,Flying,Physical,120,100,15,134.4,0
+414,Earth Power,Ground,Special,90,100,10,91.8,0
+415,Switcheroo,Dark,Status,0,100,10,75.0,0
+416,Giga Impact,Normal,Physical,150,90,5,87.8,0
+417,Nasty Plot,Dark,Status,0,100,20,100.0,0
+418,Bullet Punch,Steel,Physical,40,100,30,75.8,1
+419,Avalanche,Ice,Physical,60,100,10,46.2,-4
+420,Ice Shard,Ice,Physical,40,100,30,75.8,1
+421,Shadow Claw,Ghost,Physical,70,100,15,71.4,0
+422,Thunder Fang,Electric,Physical,65,95,15,61.8,0
+423,Ice Fang,Ice,Physical,65,95,15,61.8,0
+424,Fire Fang,Fire,Physical,65,95,15,61.8,0
+425,Shadow Sneak,Ghost,Physical,40,100,30,75.8,1
+426,Mud Bomb,Ground,Special,65,85,10,55.2,0
+427,Psycho Cut,Psychic,Physical,70,100,20,71.4,0
+428,Zen Headbutt,Psychic,Physical,80,90,15,72.0,0
+429,Mirror Shot,Steel,Special,65,85,10,55.2,0
+430,Flash Cannon,Steel,Special,80,100,10,81.6,0
+431,Rock Climb,Normal,Physical,90,85,20,76.5,0
+432,Defog,Flying,Status,0,100,15,45.0,0
+433,Trick Room,Psychic,Status,0,100,5,80.0,-7
+434,Draco Meteor,Dragon,Special,130,90,5,117.0,0
+435,Discharge,Electric,Special,80,100,15,93.6,0
+436,Lava Plume,Fire,Special,80,100,15,93.6,0
+437,Leaf Storm,Grass,Special,130,90,5,117.0,0
+438,Power Whip,Grass,Physical,120,85,10,102.0,0
+439,Rock Wrecker,Rock,Physical,150,90,5,87.8,0
+440,Cross Poison,Poison,Physical,70,100,20,71.4,0
+441,Gunk Shot,Poison,Physical,120,80,5,96.0,0
+442,Iron Head,Steel,Physical,80,100,15,93.6,0
+443,Magnet Bomb,Steel,Physical,60,100,20,61.2,0
+444,Stone Edge,Rock,Physical,100,80,5,92.0,0
+445,Captivate,Normal,Status,0,100,20,45.0,0
+446,Stealth Rock,Rock,Status,0,100,20,95.0,0
+447,Grass Knot,Grass,Special,0,100,20,45.0,0
+448,Chatter,Flying,Special,65,100,20,66.3,0
+449,Judgment,Normal,Special,100,100,10,102.0,0
+450,Bug Bite,Bug,Physical,60,100,20,61.2,0
+451,Charge Beam,Electric,Special,50,90,10,45.0,0
+452,Wood Hammer,Grass,Physical,120,100,15,134.4,0
+453,Aqua Jet,Water,Physical,40,100,20,75.8,1
+454,Attack Order,Bug,Physical,90,100,15,91.8,0
+455,Defend Order,Bug,Status,0,100,10,45.0,0
+456,Heal Order,Bug,Status,0,100,10,45.0,0
+457,Head Smash,Rock,Physical,150,80,5,120.0,0
+458,Double Hit,Normal,Physical,35,90,10,31.5,0
+459,Roar Of Time,Dragon,Special,150,90,5,87.8,0
+460,Spacial Rend,Dragon,Special,100,95,5,95.0,0
+461,Lunar Dance,Psychic,Status,0,100,10,45.0,0
+462,Crush Grip,Normal,Physical,0,100,5,45.0,0
+463,Magma Storm,Fire,Special,100,75,5,75.0,0
+464,Dark Void,Dark,Status,0,50,10,90.0,0
+465,Seed Flare,Grass,Special,120,85,5,102.0,0
+466,Ominous Wind,Ghost,Special,60,100,5,61.2,0
+467,Shadow Force,Ghost,Physical,120,100,5,122.4,0
