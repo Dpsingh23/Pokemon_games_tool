@@ -1,5 +1,14 @@
+# Old editor & compiled junk
 tempCodeRunnerFile
 tempCodeRunnerFile.cpp
-assets
-build
-CMakeLists.txt
+build/
+*.o
+
+# Auto-downloaded Pokémon assets (kept off GitHub!)
+assets/sprites/
+assets/balls/
+assets/types/
+
+# Safety net so SSH keys can NEVER be committed
+*OpenSSHprivatekey*
+*.pub

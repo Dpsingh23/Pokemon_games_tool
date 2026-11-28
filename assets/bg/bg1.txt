@@ -1,0 +1,104 @@
+
+Search Bar:
+size:
+793,105
+and radius 67 if needed for rounded corners
+pos:
+159,46
+
+
+
+4X4 Square:
+size:
+293, 283
+and radius 47 if needed for rounded corners
+cords:
+X,Y
+-________________-________________-________________-________________-
+|
+|   91   ,  258  |  402  ,   1y   |  712  ,   1y   |  1024  ,  1y
+|
+-
+|
+|   1x   ,  557  |
+|
+-
+|
+|   1x   ,  855  |
+|
+-
+|
+|   1x   ,  1152 |
+|
+-
+
+sprits for 4x4
+size:
+199 sq
+cords:
+X,Y
+-________________-________________-________________-________________-
+|
+|  136  ,  276   |   499   ,  1y  |   760   ,  1y  |   1072   ,   1y
+|
+-
+|
+|  1x  ,   574   |
+|
+-
+|
+|  1x  ,   872   |
+|
+-
+|
+|  1x  ,   1170  |
+|
+-
+
+Y axis beyond which 4x4 squares should dissapper
+top:
+Y: 187
+end:
+Y: 1499.
+
+
+The main display for Pokemon:
+the id display:
+size: 140 , 115
+pos: 1568 , 245
+
+Name display:
+Size: 905 , 115
+pos: 1724 , 245
+
+the gender display:
+size:
+110 sq
+pos:
+2198 , 438
+
+the sprite:
+size: 475 sq
+pos: 1720 570
+
+arena sprite:
+size: 664 , 242
+pos: 1630 , 780
+
+the result display:
+size: 967 , 373
+pos: 1478 , 1086
+rounded corners: 65
+
+
+The right side button:
+
+all squares of 121 px
+
+1. 2495, 408     - pkmon discription
+2. same x, 555   - pkmon hight, weight etc.
+3. x, 705        - pkmon stats
+4. x, 855        - pkmon type matchup
+5. x, 1001       - pkmon evotree
+6, x, 1155       - pkmon moves it can learn
+7, x, 1300       - pkmon ability
