@@ -8,6 +8,9 @@ build/
 assets/sprites/
 assets/balls/
 assets/types/
+assets/bg
+*.txt
+*.xcf
 
 # Safety net so SSH keys can NEVER be committed
 *OpenSSHprivatekey*

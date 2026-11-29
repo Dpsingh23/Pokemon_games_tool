@@ -1,40 +1,16 @@
 #include <iostream>
+#include "brain.h"
 #include <unordered_map>
 #include <string>
 #include <fstream>
 #include <sstream>
 #include <cctype>
 #include <vector>
-#include <raylib.h>
 #include <algorithm>
 #include <cmath>
 #include <tuple>
 
 using namespace std;
-
-// Defining Pokemons
-
-struct Pokemon {
-
-    int id;
-    string name;
-    string type;
-    string second_type;
-    int tot_stats;
-    int health;
-    int attack;
-    int defense;
-    int sp_attack;
-    int sp_defense;
-    int speed;
-    int gen;
-    bool legendary;
-    int catch_rate;
-    string ability;
-    string second_ability;
-    int baserating;
-    int evo_level;
-};
 
 // A Factory function to create multiple pokemons using data
 
@@ -66,21 +42,6 @@ Pokemon createPokemon( int idt , string namet , string typet , string second_typ
 };
 
 
-struct Moves {
-
-    int id;
-    string name;
-    string type;
-    string category;
-    int power;
-    int accuracy;
-    int pp;
-    float rating;
-    int priority;
- 
-    void searchMove(string);
-};
-
 
 Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte , float ratingte ,
      int priorityte)
@@ -103,15 +64,6 @@ Moves createmove(int idte , string namete , string typete , string categoryte , 
 };
 
 
-struct Movesets {
-
-    int pid;
-    int mid;
-    string learn_methord;
-    int level;
-
-};
-
 Movesets createmoveset(int pidt , int midt , string learn_methordt , int levelt)
 {
     Movesets temp;
@@ -124,16 +76,6 @@ Movesets createmoveset(int pidt , int midt , string learn_methordt , int levelt)
 };
 
 
-struct Pokeballs {
-
-int ball_id;
-string ball_name;
-string effect_type;
-float base_multi;
-float conditional_multi;
-string condition;
-
-};
 
 Pokeballs createpokeballs(int ball_idt , string ball_namet , string effect_typet , float base_multit ,
     float conditional_multit , string conditiont)
@@ -162,382 +104,370 @@ bool isInt(const string & str)
 };
 
 
-//  POKEDEX STRUCT Defined all the function here
+bool Pokeset::loadData()
+{
 
-
-struct Pokedex {
-
-    unordered_map <int , Pokemon> PokedexByid;
-    unordered_map <string , Pokemon> PokedexByname;
-    unordered_map<string ,vector<int>> PokedexBytype;
-
-
-    // 1. FILE LOADING LOGIC
-    bool loadData() {
-
-        int i;//-----------------> Index variable for pokemons
-        string n;//--------------> name string for pokemons
-        string t;//--------------> Type string for pokemons
-        string st;//-------------> second string type for pokemons
-        int ts;//----------------> total variable stats for pokemons
-        int h;//-----------------> health variable for pokemons
-        int a;//-----------------> attack variable for pokemons
-        int d;//-----------------> defense variable for pokemons
-        int sa;//----------------> special variable attack for pokemons
-        int sd;//----------------> special variable defense for pokemons
-        int s;//-----------------> speed variable for pokemons
-        int g;//-----------------> generation variable for pokemons
-        bool l;//----------------> Legendary bool for pokemons
-        int c;//-----------------> catch rate variable for pokemons
-        string ab;//-------------> ability string for pokemons
-        string sab;//------------> second ability string for pokemons
-        int br;//----------------> base rating variable for pokemons
-        int el;//----------------> evolution level variable for pokemons
-
-        // Loading Comma Seperated Value charts that contain pokemons and type matchup data
-        ifstream pokemons("pokemon.csv");
-
-
-        // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
-        if (pokemons.is_open()) 
-        {
-            cout<<"Pokemon File opened successfully!"<<endl;
-            string line;
-            getline(pokemons, line);
-
-            while (getline(pokemons, line)) 
-            {
-                stringstream ss(line);
-                string cell;
-
-                getline(ss, cell, ','); 
-                i = stoi(cell); 
-                getline(ss, cell, ','); 
-                n = cell;
-                getline(ss, cell, ','); 
-                t = cell;
-                getline(ss, cell, ','); 
-                st = cell;
-                getline(ss, cell, ','); 
-                ts = stoi(cell);
-                getline(ss, cell, ','); 
-                h = stoi(cell); 
-                getline(ss, cell, ','); 
-                a = stoi(cell); 
-                getline(ss, cell, ','); 
-                d = stoi(cell); 
-                getline(ss, cell, ','); 
-                sa = stoi(cell); 
-                getline(ss, cell, ','); 
-                sd = stoi(cell); 
-                getline(ss, cell, ','); 
-                s = stoi(cell); 
-                getline(ss, cell, ','); 
-                g = stoi(cell); 
-                getline(ss, cell, ','); 
-                l = (cell == "True");
-                getline(ss, cell, ','); 
-                c = stoi(cell); 
-                getline(ss, cell, ','); 
-                ab = cell; 
-                getline(ss, cell, ','); 
-                sab = cell; 
-                getline(ss, cell, ','); 
-                br = stof(cell); 
-                getline(ss, cell, ','); 
-                el = stof(cell); 
-
-
-                Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , c , ab , sab , br , el);
-                PokedexByname[n] = p;
-                PokedexByid[i] = p;
-                PokedexBytype[t].push_back(i);
-
-                if (!st.empty() && st != "None")
-                {
-                    PokedexBytype[st].push_back(i);
-                }
-            }
-        }
-        else 
-        {
-            cout << "ERROR: Could not find or open the Pokemon.csv file." << endl;
-            return false;
-        }
-        return true;
-    }
-
-
-    //  SEARCH LOGIC
-    vector<int> searchPokemon(string ainput) 
+    int i;//-----------------> Index variable for pokemons
+    string n;//--------------> name string for pokemons
+    string t;//--------------> Type string for pokemons
+    string st;//-------------> second string type for pokemons
+    int ts;//----------------> total variable stats for pokemons
+    int h;//-----------------> health variable for pokemons
+    int a;//-----------------> attack variable for pokemons
+    int d;//-----------------> defense variable for pokemons
+    int sa;//----------------> special variable attack for pokemons
+    int sd;//----------------> special variable defense for pokemons
+    int s;//-----------------> speed variable for pokemons
+    int g;//-----------------> generation variable for pokemons
+    bool l;//----------------> Legendary bool for pokemons
+    int ca;//-----------------> catch rate variable for pokemons
+    string ab;//-------------> ability string for pokemons
+    string sab;//------------> second ability string for pokemons
+    int br;//----------------> base rating variable for pokemons
+    int el;//----------------> evolution level variable for pokemons
+           
+    int mi;//-----------------> Index variable for moves
+    string mn;//--------------> String for name in moves
+    string mt;//--------------> String for Type in moves
+    string mc;//--------------> String for category in moves
+    int ma;//-----------------> accuracy variable for moves
+    int mp;//-----------------> power variable for moves
+    int mpp;//----------------> PP variable for moves
+    float mr;//----------------> Rating variable for moves
+    int pr;
+                  
+    int pi;//-----------------> pokemonIndex variable for movesets
+    int im;//-----------------> Index variable for moves in movesets
+    string lm;//--------------> String for learn meathod in movesets  
+    int le;//-----------------> Level variable for moveset
+                     
+    int bi;//-----------------> Ball Index variable for pokeballs
+    string bn;//--------------> String for ball name in pokeballs
+    string et;//--------------> String for effect Type in pokeballs
+    float bm;//---------------> Base multi varible for pokeballs
+    float cm;//---------------> Conditional multi variable for pokeballs
+    string c;//---------------> String for condition in pokeballs
+                 
+    string attype;// a helper variable for type calculation
+                          
+    //comman directory for the spreadsheets
+    const string DATA_DIR = "/home/dp/Project/Pokemon_games_tool/";
+    // loading csv spreadsheets
+    ifstream pokemons(DATA_DIR + "pokemon.csv");
+    ifstream Chart (DATA_DIR + "Type_chart.csv");
+    ifstream moves (DATA_DIR + "moves.csv");
+    ifstream moveset (DATA_DIR + "pokemon_movesets.csv");
+    ifstream balls (DATA_DIR + "pokeballs.csv");
+                       
+                          
+    if (pokemons.is_open()) 
     {
-        int PMsearchid;
-        vector<int> pkids;
-        
-        if (isInt(ainput))
+        cout<<"Pokemon File opened successfully!"<<endl;
+        string line;
+        getline(pokemons, line);
+               
+        while (getline(pokemons, line)) 
         {
-            PMsearchid = stoi(ainput);
+            stringstream ss(line);
+            string cell;
+                          
+            getline(ss, cell, ','); 
+            i = stoi(cell); 
+            getline(ss, cell, ','); 
+            n = cell;
+            getline(ss, cell, ','); 
+            t = cell;
+            getline(ss, cell, ','); 
+            st = cell;
+            getline(ss, cell, ','); 
+            ts = stoi(cell);
+            getline(ss, cell, ','); 
+            h = stoi(cell); 
+            getline(ss, cell, ','); 
+            a = stoi(cell); 
+            getline(ss, cell, ','); 
+            d = stoi(cell); 
+            getline(ss, cell, ','); 
+            sa = stoi(cell); 
+            getline(ss, cell, ','); 
+            sd = stoi(cell); 
+            getline(ss, cell, ','); 
+            s = stoi(cell); 
+            getline(ss, cell, ','); 
+            g = stoi(cell); 
+            getline(ss, cell, ','); 
+            l = (cell == "True");
+            getline(ss, cell, ','); 
+            ca = stoi(cell); 
+            getline(ss, cell, ','); 
+            ab = cell; 
+            getline(ss, cell, ','); 
+            sab = cell; 
+            getline(ss, cell, ','); 
+            br = stof(cell); 
+            getline(ss, cell, ','); 
+            el = stof(cell); 
+                       
+                        
+            Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , ca , ab , sab , br , el);
+            PokedexByname[n] = p;
+            PokedexByid[i] = p;
+            PokedexBytype[t].push_back(i);
+                       
+            if (!st.empty() && st != "None")
+            {
+                PokedexBytype[st].push_back(i);
+            }
         }
-
-        else
-        {
-            if (PokedexByname.count(ainput) > 0)
-            {
-                PMsearchid = PokedexByname[ainput].id;
-            }
-            
-            else
-            {
-                if (PokedexBytype.count(ainput) > 0)
-                {
-                    return PokedexBytype[ainput];
-                }
-                
-                else
-                {
-                cout<<"Pokemon with name "<<ainput<<" not found!"<<endl;
-                return pkids;
-                }
-            }
-        }
-        
-
-            if (PokedexByid.count(PMsearchid) > 0) 
-            {
-                cout<<"Found "<< PokedexByid[PMsearchid].name<<"!"<<endl;
-                cout<<"Index: "<<PokedexByid[PMsearchid].id<<endl;
-                cout<<"Name: "<<PokedexByid[PMsearchid].name<<endl;
-                cout<<"Type: "<<PokedexByid[PMsearchid].type<<endl;
-                cout<<"Second Type: "<<PokedexByid[PMsearchid].second_type<<endl;
-                cout<<"Total Stats: "<<PokedexByid[PMsearchid].tot_stats<<endl;
-                cout<<"Health: "<<PokedexByid[PMsearchid].health<<endl;
-                cout<<"Attack: "<<PokedexByid[PMsearchid].attack<<endl;
-                cout<<"Defense: "<<PokedexByid[PMsearchid].defense<<endl;
-                cout<<"Special Attack: "<<PokedexByid[PMsearchid].sp_attack<<endl;
-                cout<<"Special Defense: "<<PokedexByid[PMsearchid].sp_defense<<endl;
-                cout<<"Speed: "<<PokedexByid[PMsearchid].speed<<endl;
-                cout<<"Generation: "<<PokedexByid[PMsearchid].gen<<endl;
-                cout<<"Legendary: "<<PokedexByid[PMsearchid].legendary<<endl;
-                cout<<"Catch Rate: "<<PokedexByid[PMsearchid].catch_rate<<endl;
-                cout<<"Ability: "<<PokedexByid[PMsearchid].ability<<endl;
-                cout<<"Second Ability: "<<PokedexByid[PMsearchid].second_ability<<endl;
-                if(PokedexByid[PMsearchid].evo_level != 0){
-                cout<<"Evolution: "<<PokedexByid[PMsearchid].evo_level<<endl;
-                }
-                else{
-                cout<<"Evolution: None"<<endl;
-                }
-            }
-
-            else
-            {
-                cout << "Error: Pokedex ID not found." << endl;
-            }
-
-    return pkids;
     }
-
+    else 
+    {
+        cout << "ERROR: Could not find or open the Pokemon.csv file." << endl;
+        return false;
+    }
+                
+                 
+// Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
+                  
+    if (moves.is_open()) 
+    {
+        cout<<"Move.csv opend succesfully"<<endl;
+        string line;
+        getline(moves, line);
+                     
+        while (getline(moves, line)) 
+        {
+            stringstream ss(line);
+            string cell;
+            getline(ss, cell, ','); 
+            mi = stoi(cell); 
+            getline(ss, cell, ','); 
+            mn = cell;
+            getline(ss, cell, ','); 
+            mt = cell;
+            getline(ss, cell, ','); 
+            mc = cell;
+            getline(ss, cell, ','); 
+            mp = stoi(cell);
+            getline(ss, cell, ','); 
+            ma = stoi(cell); 
+            getline(ss, cell, ','); 
+            mpp = stoi(cell);
+            getline(ss, cell, ','); 
+            mr = stof(cell);
+            getline(ss, cell, ','); 
+            pr = stoi(cell);
+                       
+            Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr , pr);
+            movesByname[mn] = m;
+            movesByid[mi] = m;
+        }
+    }
+                            
+    else 
+    {
+        cout << "ERROR: Could not find or open the moves.csv file." << endl;
+        return false;
+    }
+                   
+                      
+    if (Chart.is_open())
+    {
+        string line1;
+        string cell;
+        getline(Chart , line1);
+                    
+        stringstream ss(line1);
+        getline(ss, cell, ',');
+                             
+        while (getline(ss, cell , ','))
+        {
+            deftype.push_back(cell);
+        }
+                         
+        while (getline(Chart , line1))
+        {
+            stringstream ss2(line1); // renamed inner stream to ss2 to avoid confusion
+            getline(ss2, cell , ',');
+            attype = cell ;
+            int attyIndex = 0;
+                                
+            while (getline(ss2, cell ,','))
+            {
+                typechart[attype][deftype[attyIndex]] = stof(cell);
+                ++attyIndex;
+            }
+        }
+                        
+    }
+                          
+    else 
+    {
+        cout << "ERROR: Could not find or open the Chart.csv file." << endl;
+        return false;
+    }
+                        
+    if (moveset.is_open())
+    {
+        cout<<"Moveset file successfully opened"<<endl;
+                               
+        string line2;
+        getline(moveset , line2);
+              
+        while (getline(moveset , line2))
+        {
+            stringstream ss(line2);
+            string cell;
+                       
+            getline(ss, cell, ','); 
+            pi = stoi(cell); 
+                      
+            getline(ss, cell, ','); 
+            im = stoi(cell); 
+                       
+            getline(ss, cell, ','); 
+            lm = cell; 
+                               
+            getline(ss, cell, ','); 
+            le = stoi(cell); 
+                  
+            Movesets ms = createmoveset(pi , im , lm , le);
+            movesetBypokeid[pi].push_back(ms);
+        }
+    }
+                                
+    else 
+    {
+        cout << "ERROR: Could not find or open the Moveset.csv file." << endl;
+        return false;
+    }
+                
+                        
+    if (balls.is_open())
+    {
+        cout<<"Pokeball.csv succesfully opened"<<endl;
+        string line3;
+        getline(balls , line3);
+                            
+        while (getline(balls , line3))
+        {
+            stringstream ss(line3);
+            string cell;
+                     
+            getline(ss , cell , ',');
+            bi = stoi(cell);
+            getline(ss , cell , ',');
+            bn = cell;
+            getline(ss , cell , ',');
+            et = cell;
+            getline(ss , cell , ',');
+            bm = stof(cell);
+            getline(ss , cell , ',');
+            cm = stof(cell);
+            getline(ss , cell , ',');
+            c = cell;
+                                       
+            Pokeballs ball = createpokeballs(bi , bn , et , bm , cm , c);
+            pokeballsByid[bi] = ball;                
+            pokeballsByname[bn] = ball;
+        }
+                      
+    } 
+                        
+    else 
+    {
+        cout << "ERROR: Could not find or open the Pokeballs.csv file." << endl;
+        return false;
+    }
+                      
+    cout<<"Successfully loaded Pokemon data into Pokeset!"<<endl;
+    cout<<"Successfully loaded Pokemon Types into Pokeset!"<<endl;
+    cout<<"Successfully loaded Pokemons Move into Pokeset!"<<endl;
+    cout<<"Successfully loaded Pokemon Movesets into Pokeset!"<<endl;
+    cout<<"Successfully loaded Pokeball data into Pokeset!"<<endl;
+                
+    return true;
+             
 };
 
-struct Pokeset {
 
-    unordered_map<string, unordered_map<string, float>> typechart;
-    vector<string> deftype;
+bool Brain::init() {
+return set.loadData();
+}
 
-    unordered_map <string , Moves> movesByname;
-    unordered_map <int , Moves> movesByid;
 
-    unordered_map <string , vector<Movesets>> movesetBypokename;
-    unordered_map <int , vector<Movesets>> movesetBypokeid;
-
-    unordered_map <string , Pokeballs> pokeballsByname;
-    unordered_map <int , Pokeballs> pokeballsByid;
-
-    bool loadData()
+//  SEARCH LOGIC
+vector<int> Brain::searchPokemon(string ainput) 
+{
+    int PMsearchid;
+    vector<int> pkids;
+    
+    if (isInt(ainput))
     {
-
-        int mi;//-----------------> Index variable for moves
-        string mn;//--------------> String for name in moves
-        string mt;//--------------> String for Type in moves
-        string mc;//--------------> String for category in moves
-        int ma;//-----------------> accuracy variable for moves
-        int mp;//-----------------> power variable for moves
-        int mpp;//----------------> PP variable for moves
-        int mr;//-----------------> Rating variable for moves
-        int pr;
-
-        int pi;//-----------------> pokemonIndex variable for movesets
-        int im;//-----------------> Index variable for moves in movesets
-        string lm;//--------------> String for learn meathod in movesets  
-        int le;//-----------------> Level variable for moveset
-
-        int bi;//-----------------> Ball Index variable for pokeballs
-        string bn;//--------------> String for ball name in pokeballs
-        string et;//--------------> String for effect Type in pokeballs
-        float bm;//---------------> Base multi varible for pokeballs
-        float cm;//---------------> Conditional multi variable for pokeballs
-        string c;//---------------> String for condition in pokeballs
-
-        string attype;// a helper variable for type calculation
-
-        ifstream Chart ("Type_chart.csv");
-        ifstream moves ("moves.csv");
-        ifstream moveset ("pokemon_movesets.csv");
-        ifstream balls ("pokeballs.csv");
-
-
-    // Getting data from chart and putting them into usable variables then using the variables to Load whole data into the program
-
-        if (moves.is_open()) 
-        {
-            cout<<"Move.csv opend succesfully"<<endl;
-            string line;
-            getline(moves, line);
-
-            while (getline(moves, line)) 
-            {
-                stringstream ss(line);
-                string cell;
-
-                getline(ss, cell, ','); 
-                mi = stoi(cell); 
-                getline(ss, cell, ','); 
-                mn = cell;
-                getline(ss, cell, ','); 
-                mt = cell;
-                getline(ss, cell, ','); 
-                mc = cell;
-                getline(ss, cell, ','); 
-                mp = stoi(cell);
-                getline(ss, cell, ','); 
-                ma = stoi(cell); 
-                getline(ss, cell, ','); 
-                mpp = stoi(cell);
-                getline(ss, cell, ','); 
-                mr = stof(cell);
-                getline(ss, cell, ','); 
-                pr = stoi(cell);
-
-                Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr , pr);
-                movesByname[mn] = m;
-                movesByid[mi] = m;
-            }
-        }
-
-
-        else 
-        {
-            cout << "ERROR: Could not find or open the moves.csv file." << endl;
-            return false;
-        }
-
-
-        if (Chart.is_open())
-        {
-            string line1;
-            string cell;
-            getline(Chart , line1);
-
-            stringstream ss(line1);
-            getline(ss, cell, ',');
-
-            while (getline(ss, cell , ','))
-            {
-                deftype.push_back(cell);
-            }
-            
-            while (getline(Chart , line1))
-            {
-                stringstream ss2(line1); // renamed inner stream to ss2 to avoid confusion
-                getline(ss2, cell , ',');
-                attype = cell ;
-                int attyIndex = 0;
-
-                while (getline(ss2, cell ,','))
-                {
-                    typechart[attype][deftype[attyIndex]] = stof(cell);
-                    ++attyIndex;
-                }
-            }
-
-        }
-
-        if (moveset.is_open())
-        {
-            cout<<"Moveset file successfully opened"<<endl;
-
-            string line2;
-            getline(moveset , line2);
-            
-            while (getline(moveset , line2))
-            {
-                stringstream ss(line2);
-                string cell;
-
-                getline(ss, cell, ','); 
-                pi = stoi(cell); 
-
-                getline(ss, cell, ','); 
-                im = stoi(cell); 
-
-                getline(ss, cell, ','); 
-                lm = cell; 
-
-                getline(ss, cell, ','); 
-                le = stoi(cell); 
-
-                Movesets ms = createmoveset(pi , im , lm , le);
-                movesetBypokeid[pi].push_back(ms);
-            }
-            
-        }
-
-
-        if (balls.is_open())
-        {
-            cout<<"Pokeball.csv succesfully opened"<<endl;
-            string line3;
-            getline(balls , line3);
-
-            while (getline(balls , line3))
-            {
-                stringstream ss(line3);
-                string cell;
-
-                getline(ss , cell , ',');
-                bi = stoi(cell);
-                getline(ss , cell , ',');
-                bn = cell;
-                getline(ss , cell , ',');
-                et = cell;
-                getline(ss , cell , ',');
-                bm = stof(cell);
-                getline(ss , cell , ',');
-                cm = stof(cell);
-                getline(ss , cell , ',');
-                c = cell;
-
-                Pokeballs ball = createpokeballs(bi , bn , et , bm , cm , c);
-                pokeballsByid[bi] = ball;                
-                pokeballsByname[bn] = ball;
-
-            }
-
-        }
-        
-
-        cout<<"Successfully loaded data into Pokedex!"<<endl;
-        cout<<"Successfully loaded Pokemon Types into Pokeset!"<<endl;
-        cout<<"Successfully loaded Pokemons Move into Pokeset!"<<endl;
-        cout<<"Successfully loaded Pokemon Movesets into Pokeset!"<<endl;
-        cout<<"Successfully loaded Pokeball data into Pokeset!"<<endl;
-
-        return true;
-
+        PMsearchid = stoi(ainput);
     }
+                   
+    else
+    {
+        if (set.PokedexByname.count(ainput) > 0)
+        {
+            PMsearchid = set.PokedexByname[ainput].id;
+        }
+                           
+        else
+        {
+            if (set.PokedexBytype.count(ainput) > 0)
+            {
+                return set.PokedexBytype[ainput];
+            }
+                            
+            else
+            {
+            cout<<"Pokemon with name "<<ainput<<" not found!"<<endl;
+            return pkids;
+            }
+        }
+    }
+                      
+                               
+        if (set.PokedexByid.count(PMsearchid) > 0) 
+        {
+            cout<<"Found "<< set.PokedexByid[PMsearchid].name<<"!"<<endl;
+            cout<<"Index: "<<set.PokedexByid[PMsearchid].id<<endl;
+            cout<<"Name: "<<set.PokedexByid[PMsearchid].name<<endl;
+            cout<<"Type: "<<set.PokedexByid[PMsearchid].type<<endl;
+            cout<<"Second Type: "<<set.PokedexByid[PMsearchid].second_type<<endl;
+            cout<<"Total Stats: "<<set.PokedexByid[PMsearchid].tot_stats<<endl;
+            cout<<"Health: "<<set.PokedexByid[PMsearchid].health<<endl;
+            cout<<"Attack: "<<set.PokedexByid[PMsearchid].attack<<endl;
+            cout<<"Defense: "<<set.PokedexByid[PMsearchid].defense<<endl;
+            cout<<"Special Attack: "<<set.PokedexByid[PMsearchid].sp_attack<<endl;
+            cout<<"Special Defense: "<<set.PokedexByid[PMsearchid].sp_defense<<endl;
+            cout<<"Speed: "<<set.PokedexByid[PMsearchid].speed<<endl;
+            cout<<"Generation: "<<set.PokedexByid[PMsearchid].gen<<endl;
+            cout<<"Legendary: "<<set.PokedexByid[PMsearchid].legendary<<endl;
+            cout<<"Catch Rate: "<<set.PokedexByid[PMsearchid].catch_rate<<endl;
+            cout<<"Ability: "<<set.PokedexByid[PMsearchid].ability<<endl;
+            cout<<"Second Ability: "<<set.PokedexByid[PMsearchid].second_ability<<endl;
+            if(set.PokedexByid[PMsearchid].evo_level != 0){
+            cout<<"Evolution: "<<set.PokedexByid[PMsearchid].evo_level<<endl;
+            }
+            else{
+            cout<<"Evolution: None"<<endl;
+            }
+        }
+                      
+        else
+        {
+            cout << "Error: Pokedex ID not found." << endl;
+        }
+              
+return pkids;
+}
+
 
 // Move search function
-void searchMove(string binput){
+void Brain::searchMove(string binput){
 
     int MVsearchid;
 
@@ -548,9 +478,9 @@ void searchMove(string binput){
 
     else
     {
-        if (movesByname.count(binput) > 0)
+        if (set.movesByname.count(binput) > 0)
         {
-            MVsearchid = movesByname[binput].id;
+            MVsearchid = set.movesByname[binput].id;
         }
         
         else
@@ -560,17 +490,17 @@ void searchMove(string binput){
         }
     }
 
-    if(movesByid.count(MVsearchid) > 0)
+    if(set.movesByid.count(MVsearchid) > 0)
     {
-     cout<<"Found "<< movesByid[MVsearchid].name<<"!"<<endl;
-     cout<<"Index: "<<movesByid[MVsearchid].id<<endl;
-     cout<<"Name: "<<movesByid[MVsearchid].name<<endl;
-     cout<<"Type: "<<movesByid[MVsearchid].type<<endl;
-     cout<<"Category: "<<movesByid[MVsearchid].category<<endl;
-     cout<<"Power: "<<movesByid[MVsearchid].power<<endl;
-     cout<<"Accuracy: "<<movesByid[MVsearchid].accuracy<<endl;
-     cout<<"PP: "<<movesByid[MVsearchid].pp<<endl;
-     cout<<"Rating: "<<movesByid[MVsearchid].rating<<endl;
+     cout<<"Found "<< set.movesByid[MVsearchid].name<<"!"<<endl;
+     cout<<"Index: "<<set.movesByid[MVsearchid].id<<endl;
+     cout<<"Name: "<<set.movesByid[MVsearchid].name<<endl;
+     cout<<"Type: "<<set.movesByid[MVsearchid].type<<endl;
+     cout<<"Category: "<<set.movesByid[MVsearchid].category<<endl;
+     cout<<"Power: "<<set.movesByid[MVsearchid].power<<endl;
+     cout<<"Accuracy: "<<set.movesByid[MVsearchid].accuracy<<endl;
+     cout<<"PP: "<<set.movesByid[MVsearchid].pp<<endl;
+     cout<<"Rating: "<<set.movesByid[MVsearchid].rating<<endl;
     }
 
     else
@@ -579,23 +509,10 @@ void searchMove(string binput){
     }
 
 }
-// Type match calculator this is absolute dogshit ai sloppy toppy trash i will not even delete this shit just because it is so bad and useless
 
-    //     void calculateMatchup(string attcktype, string defendingtype, string defendingtypetwo) {
-    //     if (defendingtypetwo == "NO")
-    //     {
-    //         cout<<attcktype<<" VS "<<defendingtype<<" Multiplier is: "<<typechart[attcktype][defendingtype]<<endl;
-    //     }
 
-    //     else
-    //     {
-    //         float multi1 = typechart[attcktype][defendingtype];
-    //         float multi2 = typechart[attcktype][defendingtypetwo];
-    //         cout<<attcktype<<" VS "<<defendingtype<<"/"<<defendingtypetwo<<" Multiplier is: "<<multi1*multi2<<endl;
-    //     }
-    // }
-    // better and improved virsion in the brain struct
-void searchball(string finput)
+
+void Brain::searchball(string finput)
 {
     int searchballID;
 
@@ -606,9 +523,9 @@ void searchball(string finput)
 
     else
     {
-        if (pokeballsByname.count(finput) > 0)
+        if (set.pokeballsByname.count(finput) > 0)
         {
-            searchballID = pokeballsByname[finput].ball_id;
+            searchballID = set.pokeballsByname[finput].ball_id;
         }
         
         else
@@ -618,15 +535,15 @@ void searchball(string finput)
         }
     }
 
-    if (pokeballsByid.count(searchballID) > 0)
+    if (set.pokeballsByid.count(searchballID) > 0)
     {
         cout<<"Found :"<<searchballID<<"!"<<endl;
-        cout<<"Ball ID :"<<pokeballsByid[searchballID].ball_id<<endl;
-        cout<<"Ball Name :"<<pokeballsByid[searchballID].ball_name<<endl;
-        cout<<"Effect Type :"<<pokeballsByid[searchballID].effect_type<<endl;
-        cout<<"Ball Multiplyer :"<<pokeballsByid[searchballID].base_multi<<endl;
-        cout<<"Ball Conditional Multiplyer :"<<pokeballsByid[searchballID].conditional_multi<<endl;
-        cout<<"Ball Condition :"<<pokeballsByid[searchballID].condition<<endl;
+        cout<<"Ball ID :"<<set.pokeballsByid[searchballID].ball_id<<endl;
+        cout<<"Ball Name :"<<set.pokeballsByid[searchballID].ball_name<<endl;
+        cout<<"Effect Type :"<<set.pokeballsByid[searchballID].effect_type<<endl;
+        cout<<"Ball Multiplyer :"<<set.pokeballsByid[searchballID].base_multi<<endl;
+        cout<<"Ball Conditional Multiplyer :"<<set.pokeballsByid[searchballID].conditional_multi<<endl;
+        cout<<"Ball Condition :"<<set.pokeballsByid[searchballID].condition<<endl;
 
     }
 
@@ -635,28 +552,10 @@ void searchball(string finput)
         cout<<"Pokeball with ID: "<<searchballID<<" not found!"<<endl;
     }
   };
-};
 
+  
 
-struct Brain {
-
-    Pokedex dex;
-    Pokeset set;
-
-    bool init() {
-    return dex.loadData() && set.loadData();
-    }
-
-
-struct scoredmove 
-{
-    float score;
-    Moves move;
-    int level_learned;
-};
-
-
-void printmoveset(string cinput)
+void Brain::printmoveset(string cinput)
 {
     int searchPokeid;
 
@@ -667,9 +566,9 @@ void printmoveset(string cinput)
 
     else
     {
-        if (dex.PokedexByname.count(cinput) > 0)
+        if (set.PokedexByname.count(cinput) > 0)
         {
-            searchPokeid = dex.PokedexByname[cinput].id;
+            searchPokeid = set.PokedexByname[cinput].id;
         }
         
         else
@@ -714,7 +613,7 @@ void printmoveset(string cinput)
 };
 
 
-unordered_map<string , float> pokemon_typematchup_calc(string pokename)
+unordered_map<string , float> Brain::pokemon_typematchup_calc(string pokename)
 {
   int pokid = -1;
   bool found_type = false;
@@ -733,9 +632,9 @@ unordered_map<string , float> pokemon_typematchup_calc(string pokename)
 
   else
   {
-    if (dex.PokedexByname.count(pokename) > 0)
+    if (set.PokedexByname.count(pokename) > 0)
     {
-      pokid = dex.PokedexByname[pokename].id;
+      pokid = set.PokedexByname[pokename].id;
     }
     
     else
@@ -757,12 +656,12 @@ unordered_map<string , float> pokemon_typematchup_calc(string pokename)
     }
   }
 
-    if (dex.PokedexByid.count(pokid) > 0)
+    if (set.PokedexByid.count(pokid) > 0)
     {
-        ty1 = dex.PokedexByid[pokid].type;
-        ty2 = dex.PokedexByid[pokid].second_type;
-        ab1= dex.PokedexByid[pokid].ability;
-        ab2= dex.PokedexByid[pokid].second_ability;
+        ty1 = set.PokedexByid[pokid].type;
+        ty2 = set.PokedexByid[pokid].second_type;
+        ab1= set.PokedexByid[pokid].ability;
+        ab2= set.PokedexByid[pokid].second_ability;
     }
 
   
@@ -811,7 +710,7 @@ return results;
   
 };
 
- void print_pokematchup(string pokname){
+ void Brain::print_pokematchup(string pokname){
 
     string attack_type;
     float multi;
@@ -920,14 +819,14 @@ return results;
 
 
 
-tuple<vector<scoredmove> ,vector<scoredmove> ,vector<scoredmove>>  findbestmoveset(string dinput ,int lcap)
+tuple<vector<Brain::scoredmove> ,vector<Brain::scoredmove> ,vector<Brain::scoredmove>>  Brain::findbestmoveset(string dinput ,int lcap)
 {
     int pokeid;
     string l = "Level";
     string t = "TM/HM";
-    vector<scoredmove> candidatePool;
-    vector<scoredmove> finalFour;
-    vector<scoredmove> tm_hm_reco;
+    vector<Brain::scoredmove> candidatePool;
+    vector<Brain::scoredmove> finalFour;
+    vector<Brain::scoredmove> tm_hm_reco;
     string movename;
     float rating;
 
@@ -942,16 +841,16 @@ tuple<vector<scoredmove> ,vector<scoredmove> ,vector<scoredmove>>  findbestmoves
     }
 
     else {
-            if (dex.PokedexByname.count(dinput) > 0) {
-                pokeid = dex.PokedexByname[dinput].id; // geting the id from the name!
+            if (set.PokedexByname.count(dinput) > 0) {
+                pokeid = set.PokedexByname[dinput].id; // geting the id from the name!
             }
             else {
                 cout << "Pokemon " << dinput << " not found!" << endl;
-                return make_tuple(candidatePool, finalFour , tm_hm_reco);
+                return make_tuple(candidatePool, tm_hm_reco , finalFour);
             }
         }
 
-    if (set.movesetBypokeid.count(pokeid) > 0  &&  dex.PokedexByid.count(pokeid) > 0)
+    if (set.movesetBypokeid.count(pokeid) > 0  &&  set.PokedexByid.count(pokeid) > 0)
     {
         for ( Movesets ms : set.movesetBypokeid[pokeid])
         {
@@ -960,7 +859,7 @@ tuple<vector<scoredmove> ,vector<scoredmove> ,vector<scoredmove>>  findbestmoves
             if (set.movesByid.count(moveID) > 0)
             {
                 Moves aMove = set.movesByid[moveID];
-                Pokemon aPokemon = dex.PokedexByid[pokeid];
+                Pokemon aPokemon = set.PokedexByid[pokeid];
 
                 rating = aMove.rating;
 
@@ -1072,7 +971,7 @@ if (finalFour.size() < 4)
 return make_tuple(candidatePool ,tm_hm_reco ,finalFour);
 };
 
-void printbestmovest(string pname,int levcap)
+void Brain::printbestmovest(string pname,int levcap)
 {
     int pid;
 
@@ -1085,9 +984,9 @@ void printbestmovest(string pname,int levcap)
 
     else
     {
-        if (dex.PokedexByname.count(pname) > 0)
+        if (set.PokedexByname.count(pname) > 0)
         {
-            pid = dex.PokedexByname[pname].id;
+            pid = set.PokedexByname[pname].id;
         }
         
         else
@@ -1125,36 +1024,31 @@ void printbestmovest(string pname,int levcap)
     }    
 };
 
-struct best_ball{
-    string ball_name;
-    float multi;
-    string reason;
-};
 
 
-void best_pkball_calc (int pmid , int pkweight , bool caught , vector<Pokeballs> Pinventory, int taret_level 
+void Brain::best_pkball_calc (int pmid , int pkweight , bool caught , vector<Pokeballs> Pinventory, int taret_level 
     , int self_level , int turns , bool night)
 {
     string pkspec;
     string pktype;
     string pktype2;
-    int pkspeed;
-    bool pklegendary;
+    int pkspeed = 0;
+    bool pklegendary = false;
 
     string bestball;
-    float cbestmulti;
+    string condition;
 
     vector<best_ball> candidatepool2;
     vector<best_ball> topthree;
     vector<string> usedballs;
 
-    if (dex.PokedexByid.count(pmid) > 0)
+    if (set.PokedexByid.count(pmid) > 0)
     {
-        pkspec = dex.PokedexByid[pmid].name;
-        pktype = dex.PokedexByid[pmid].type;
-        pktype2 = dex.PokedexByid[pmid].second_type;
-        pkspeed = dex.PokedexByid[pmid].speed;
-        pklegendary = dex.PokedexByid[pmid].legendary;
+        pkspec = set.PokedexByid[pmid].name;
+        pktype = set.PokedexByid[pmid].type;
+        pktype2 = set.PokedexByid[pmid].second_type;
+        pkspeed = set.PokedexByid[pmid].speed;
+        pklegendary = set.PokedexByid[pmid].legendary;
     }
 
     
@@ -1168,44 +1062,61 @@ void best_pkball_calc (int pmid , int pkweight , bool caught , vector<Pokeballs>
         for (Pokeballs pb : Pinventory)
         {
             string cball = pb.ball_name;
-            string condition = pb.condition;
-            
-            // 1. Start by assuming we just get the base multiplier (e.g. 1.0x)
-            float current_multi = pb.base_multi; 
+            string condi = pb.condition;
 
-            // 2. Check conditions to see if we earn the conditional multiplier!
-            if (cball == "Master Ball" && pklegendary == true) 
+            // reseting the values
+            float current_multi = pb.base_multi;
+            bestball = cball;
+            condition = "Base multiplier"; 
+
+            // condition checks
+            if (pklegendary == true && cball == "Master Ball") 
             {
                 current_multi = pb.conditional_multi;
+                bestball = cball;
+                condition = condi;
             }
             else if (cball == "Repeat Ball" && caught == true) 
             {
                 current_multi = pb.conditional_multi;
+                bestball = cball;
+                condition = condi;
             }
             else if (cball == "Net Ball") 
             {
                 // Explicitly check each variable to avoid C++ string truth traps
-                if (pktype == "Bug" || pktype == "Water" || pktype2 == "Bug" || pktype2 == "Water") {
-                    current_multi = pb.conditional_multi; 
+                if (pktype == "Bug" || pktype == "Water" || pktype2 == "Bug" || pktype2 == "Water")
+                {
+                    current_multi = pb.conditional_multi;
+                    bestball = cball;
+                    condition = condi; 
                 }
             }
             else if (cball == "Quick Ball" && turns == 1) 
             {
                 current_multi = pb.conditional_multi;
+                bestball = cball;
+                condition = condi;
             }
             else if (cball == "Dusk Ball" && night == true) 
             {
                 current_multi = pb.conditional_multi;
+                bestball = cball;
+                condition = condi;
             }
             else if (cball == "Fast Ball" && pkspeed >= 100) 
             {
                 current_multi = pb.conditional_multi;
+                bestball = cball;
+                condition = condi;
             }
             else if (cball == "Timer Ball") 
             {
                 float timer_calc = (turns + 10) / 10.0f;
                 if (timer_calc > 4.0f) timer_calc = 4.0f;
                 current_multi = timer_calc;
+                bestball = cball;
+                condition = condi;
             }
             else if (cball == "Level Ball") 
             {
@@ -1213,10 +1124,10 @@ void best_pkball_calc (int pmid , int pkweight , bool caught , vector<Pokeballs>
                 else if (self_level > taret_level * 2) current_multi = 4.0f;
                 else if (self_level > taret_level) current_multi = 2.0f;
                 else current_multi = 1.0f;
+                if(current_multi > 1.0f) condition = condi;
             }
-         
-    }
-
+        candidatepool2.push_back({bestball , current_multi , condition});
+        }
     }
 
 std::sort(candidatepool2.begin(), candidatepool2.end(), [](const best_ball& a, const best_ball& b)
@@ -1225,26 +1136,23 @@ return a.multi > b.multi; // '>' sorts from highest to lowest
 });
 
 
-for (best_ball bb : candidatepool2) 
+for (best_ball bb : candidatepool2)
 {
+    if (topthree.size() >= 3) break;
 
-if (topthree.size() >= 3) break; // We got our 3 balls
-
-bool alreadypicked = false;
-
-for (string b : usedballs) {
-        if (b == bestball) {
+    bool alreadypicked = false;
+    for (string b : usedballs) {
+        if (b == bb.ball_name) {
             alreadypicked = true;
             break;
         }
     }
 
-if (alreadypicked == false)
-{
-    topthree.push_back(bb);
+    if (!alreadypicked) {
+        topthree.push_back(bb);
+        usedballs.push_back(bb.ball_name); 
+    }
 }
-
-};
 
 cout<<"The best Pokeballs to catch this Pokemon :"<<pkspec<<" are:"<<endl;
 
@@ -1259,7 +1167,7 @@ for (int i = 0; i < topthree.size(); i++)
 
 
 
-void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id , string st_condition , int taret_level 
+void Brain::catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id , string st_condition , int taret_level 
     , int self_level , int turns , bool night , int pmid , int pkweight , bool caught)
 {
     string pktype;
@@ -1275,12 +1183,16 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
 
     float final_ball_multi;
     
-    if (dex.PokedexByid.count(pokeid) > 0)
+    if (set.PokedexByid.count(pokeid) > 0 && max_hp > 0)
     {
-        pktype = dex.PokedexByid[pokeid].type;
-        pktype2 = dex.PokedexByid[pokeid].second_type;
-        pkspeed = dex.PokedexByid[pokeid].speed;
-        pkbase_catch_rate = dex.PokedexByid[pokeid].catch_rate;
+        pktype = set.PokedexByid[pokeid].type;
+        pktype2 = set.PokedexByid[pokeid].second_type;
+        pkspeed = set.PokedexByid[pokeid].speed;
+        pkbase_catch_rate = set.PokedexByid[pokeid].catch_rate;
+        pklegendary = set.PokedexByid[pokeid].legendary; 
+    }
+    else{
+        return;
     }
 
    if (set.pokeballsByid.count(pokeball_id) > 0)
@@ -1293,7 +1205,7 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
         final_ball_multi = multi;
 
         // Clean conditional logic check
-        if (pokeball == "Master Ball" && pklegendary == true) {
+        if (pklegendary == true && pokeball == "Master Ball" ) {
             final_ball_multi = cmulti;
         }
         else if (pokeball == "Repeat Ball" && caught == true) {
@@ -1337,7 +1249,7 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
         catch_rate_multi = catch_rate_multi*2;
     }
 
-    if (st_condition == "Poision" || st_condition == "Burn" || st_condition == "Paralysis")
+    if (st_condition == "Poison" || st_condition == "Burn" || st_condition == "Paralysis")
     {
         catch_rate_multi = catch_rate_multi*1.5;
     }
@@ -1371,16 +1283,9 @@ void catch_rate_calc (int pokeid , int current_hp , int max_hp , int pokeball_id
 };
 };
 
-struct pokescored{
-    int pkid;
-    float score;
-};
-struct typefilter{
-    string type;
-    int score;
-};
 
-void party_builder(vector<Pokemon> Pparty , string permanent_member1 , string permanent_member2 , string permanent_member3 ,
+
+void Brain::party_builder(vector<Pokemon> Pparty , string permanent_member1 , string permanent_member2 , string permanent_member3 ,
 string permanent_member4 , string permanent_member5 , int level_cap , int gen_cap , string preffered_stats)
 {
     int idk = 0;
@@ -1544,7 +1449,7 @@ else if (!six_weak.empty())
                 }
             }
             
-            if (multi <= 0.6f)
+            else if (multi <= 0.6f)
             {
                 for(typefilter &tf : e8x_map)
                 {
@@ -1588,7 +1493,7 @@ else if (!four_weak.empty())
                 }
             }
             
-            if (multi <= 0.6f)
+            else if (multi <= 0.6f)
             {
                 for(typefilter &tf : e8x_map)
                 {
@@ -1630,12 +1535,12 @@ if (!eightormore_weak.empty() || !six_weak.empty() || !four_weak.empty())
     {
         if (e8x_map[i].score > 0)
         {
-            tempid_map = dex.searchPokemon(e8x_map[i].type);
+            tempid_map = searchPokemon(e8x_map[i].type);
         }
 
         else
         {
-            tempid_map = dex.searchPokemon(e8x_map[i].type);
+            tempid_map = searchPokemon(e8x_map[i].type);
         }
 
         for (int k : tempid_map)
@@ -1649,17 +1554,17 @@ if (!eightormore_weak.empty() || !six_weak.empty() || !four_weak.empty())
     {
         int gen;
         int level;
-        int a = dex.PokedexByid[l].attack;
-        int d = dex.PokedexByid[l].defense;
-        int h = dex.PokedexByid[l].health;
-        int sa = dex.PokedexByid[l].sp_attack;
-        int sd = dex.PokedexByid[l].sp_defense;
-        int s = dex.PokedexByid[l].speed;
-        float score = dex.PokedexByid[l].baserating;
+        int a = set.PokedexByid[l].attack;
+        int d = set.PokedexByid[l].defense;
+        int h = set.PokedexByid[l].health;
+        int sa = set.PokedexByid[l].sp_attack;
+        int sd = set.PokedexByid[l].sp_defense;
+        int s = set.PokedexByid[l].speed;
+        float score = set.PokedexByid[l].baserating;
         bool alreadyinparty = false;
 
-        level = dex.PokedexByid[l].evo_level;
-        gen = dex.PokedexByid[l].gen;
+        level = set.PokedexByid[l].evo_level;
+        gen = set.PokedexByid[l].gen;
 
         for (Pokemon p : Pparty)
         {
@@ -1676,7 +1581,7 @@ if (!eightormore_weak.empty() || !six_weak.empty() || !four_weak.empty())
             }
         }
 
-        if (level_cap <= 60 && dex.PokedexByid[l].legendary == true || alreadyinparty == true)
+        if (level_cap <= 60 && set.PokedexByid[l].legendary == true || alreadyinparty == true)
         {
             continue;
         }
@@ -1691,7 +1596,7 @@ if (!eightormore_weak.empty() || !six_weak.empty() || !four_weak.empty())
             score += 60;
         }
                  
-        else if (preffered_stats == "Deffense" && d>a && d>h && d>s && d>sa && d>sd)
+        else if (preffered_stats == "Defense" && d>a && d>h && d>s && d>sa && d>sd)
         {
             score += 60;
         }
@@ -1785,72 +1690,13 @@ for(pokescored pk : final5)
                  
     cout<<"Candidate "<<i<<endl<<endl;
       
-    cout<<"POKEMON: "<<dex.PokedexByid[pkeid].name<<endl;
-    cout<<"POKEMON ID: "<<dex.PokedexByid[pkeid].id<<endl;
-    cout<<"POKEMON First Type: "<<dex.PokedexByid[pkeid].type<<endl;
-    cout<<"POKEMON Second Type: "<<dex.PokedexByid[pkeid].second_type<<endl;
-    cout<<"POKEMON Catch Rate: "<<dex.PokedexByid[pkeid].catch_rate<<endl;
+    cout<<"POKEMON: "<<set.PokedexByid[pkeid].name<<endl;
+    cout<<"POKEMON ID: "<<set.PokedexByid[pkeid].id<<endl;
+    cout<<"POKEMON First Type: "<<set.PokedexByid[pkeid].type<<endl;
+    cout<<"POKEMON Second Type: "<<set.PokedexByid[pkeid].second_type<<endl;
+    cout<<"POKEMON Catch Rate: "<<set.PokedexByid[pkeid].catch_rate<<endl;
     cout<<"POKEMON RATING(according to your preferance if any): "<<rating<<endl;
              
     i++;
 }
-};
-};
-
-int main()
-{
-    // 1. Load data into your app
-    Brain app;
-    
-    if (!app.init()) {
-        return 1;
-    }
-
-    // 2. Initialize Raylib 60 FPS Window (800x450 resolution)
-    InitWindow(800, 450, "SoulSilver Live Companion - Raylib Test");
-    SetTargetFPS(60);
-
-    // Fetch test Pokemon data once
-    Pokemon totodile = app.dex.PokedexByid[158];
-
-    // 3. The 60 FPS Graphical Loop
-    while (!WindowShouldClose())
-    {
-        // --- DRAWING PHASE ---
-        BeginDrawing();
-            ClearBackground(RAYWHITE);
-
-            // Title
-            DrawText("SoulSilver Live Companion (Raylib 60 FPS)", 20, 20, 20, DARKGRAY);
-            DrawLine(20, 50, 780, 50, LIGHTGRAY);
-
-            // Pokemon Card Box
-            DrawRectangle(20, 70, 350, 320, LIGHTGRAY);
-            DrawRectangleLines(20, 70, 350, 320, DARKGRAY);
-
-            // Render Pokemon Stats onto Screen
-            DrawText(TextFormat("Name: %s (#%d)", totodile.name.c_str(), totodile.id), 40, 90, 20, BLACK);
-            DrawText(TextFormat("Type: %s / %s", totodile.type.c_str(), totodile.second_type.c_str()), 40, 120, 18, DARKBLUE);
-            DrawText(TextFormat("HP: %d", totodile.health), 40, 160, 18, RED);
-            DrawText(TextFormat("Attack: %d", totodile.attack), 40, 185, 18, ORANGE);
-            DrawText(TextFormat("Defense: %d", totodile.defense), 40, 210, 18, GOLD);
-            DrawText(TextFormat("Sp. Atk: %d", totodile.sp_attack), 40, 235, 18, BLUE);
-            DrawText(TextFormat("Sp. Def: %d", totodile.sp_defense), 40, 260, 18, GREEN);
-            DrawText(TextFormat("Speed: %d", totodile.speed), 40, 285, 18, PURPLE);
-
-            // Type Matchup Quick Test Box
-            DrawRectangle(400, 70, 370, 150, SKYBLUE);
-            DrawText("Type Matchup Calculator Test:", 410, 85, 18, DARKBLUE);
-            DrawText("Electric VS Water/Flying (Gyarados)", 410, 120, 16, BLACK);
-            DrawText("Multiplier: 4.0x (SUPER EFFECTIVE!)", 410, 150, 18, RED);
-
-            // Instructions
-            DrawText("Press ESC to close window", 20, 410, 16, GRAY);
-
-        EndDrawing();
-    }
-
-    // 4. Cleanup
-    CloseWindow();
-    return 0;
 };

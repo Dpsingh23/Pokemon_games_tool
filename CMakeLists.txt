@@ -1,20 +1,30 @@
-# Minimum version of CMake required
 cmake_minimum_required(VERSION 3.16)
+project(Pokemon_games_tool LANGUAGES CXX)
 
-# Name of your project and language
-project(Pokemon_game_tool LANGUAGES CXX)
-
-# Use C++17 standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find the Raylib library on your system
 find_package(raylib REQUIRED)
 
-# Tell CMake which files to compile
+# ⚠️ CHECK THESE TWO PATHS against the exact folder names inside your include/ folder!
+set(RLIMGUI_DIR "${CMAKE_SOURCE_DIR}/include/rlImGui-main")
+set(IMGUI_DIR   "${CMAKE_SOURCE_DIR}/include/rlImGui-main/imgui-master")
+
 add_executable(Pokemon_games_tool
+    main.cpp
+    ui.cpp
     brain.cpp
+    ${RLIMGUI_DIR}/rlImGui.cpp
+    ${IMGUI_DIR}/imgui.cpp
+    ${IMGUI_DIR}/imgui_draw.cpp
+    ${IMGUI_DIR}/imgui_tables.cpp
+    ${IMGUI_DIR}/imgui_widgets.cpp
 )
 
-# Link Raylib to your executable
-target_link_libraries(Pokemon_games_tool raylib)
+target_include_directories(Pokemon_games_tool PRIVATE
+    ${CMAKE_SOURCE_DIR}
+    ${RLIMGUI_DIR}
+    ${IMGUI_DIR}
+)
+
+target_link_libraries(Pokemon_games_tool PRIVATE raylib)
