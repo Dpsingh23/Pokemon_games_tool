@@ -1,16 +1,19 @@
-# Old editor & compiled junk
-tempCodeRunnerFile
-tempCodeRunnerFile.cpp
+# Build artifacts
 build/
 *.o
+*.out
 
-# Auto-downloaded Pokémon assets (kept off GitHub!)
+# External downloaded sprites (fetched in First-Launch Downloader)
 assets/sprites/
-assets/balls/
+assets/sprites_hd/
+assets/shiny/
+assets/items/
 assets/types/
-assets/bg
-*.txt
-*.xcf
+assets/balls/
+assets/data/
+
+# Editor & backup files
+.vscode/
 
 # Safety net so SSH keys can NEVER be committed
 *OpenSSHprivatekey*

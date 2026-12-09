@@ -25,6 +25,7 @@ struct Pokemon {
     std::string second_ability;
     int baserating;
     int evo_level;
+    std::string discription;
 };
 
 struct Moves {
@@ -37,6 +38,7 @@ struct Moves {
     int pp;
     float rating;
     int priority;
+    std::string discription;
 };
 
 struct Movesets {
@@ -55,20 +57,53 @@ struct Pokeballs {
     std::string condition;
 };
 
+struct evo_tree {
+    int tree_id;
+    int from_id;
+    int to_id;
+    std::string catylist;
+    int level_req;
+    std::string item;
+    std::string conditions;
+};
+
+struct Pkinfo {
+    int pid;
+    float height;
+    float weight;
+    std::string genus;
+    std::string color;
+    std::string habitat;
+    int happiness;
+    std::string growth_rate;
+};
+
+struct abilitydis {
+    std::string abname;
+    std::string discription; 
+};
+
 //the creator & helper functions
 
 Pokemon createPokemon(int idt, std::string namet, std::string typet, std::string second_typet,
                       int tot_statst, int healtht, int attackt, int defenset, int sp_attackt,
                       int sp_defenset, int speedt, int gent, bool legendaryt, int catch_ratet,
-                      std::string abilityt, std::string second_abilityt, int baseratingt, int evo_levelt);
+                      std::string abilityt, std::string second_abilityt, int baseratingt, int evo_levelt , std::string discription);
 
 Moves createmove(int idte, std::string namete, std::string typete, std::string categoryte,
-                 int powerte, int accuracyte, int ppte, float ratingte, int priorityte);
+                 int powerte, int accuracyte, int ppte, float ratingte, int priorityte , std::string discription);
 
 Movesets createmoveset(int pidt, int midt, std::string learn_methordt, int levelt);
 
 Pokeballs createpokeballs(int ball_idt, std::string ball_namet, std::string effect_typet,
                           float base_multit, float conditional_multit, std::string conditiont);
+
+evo_tree createevotree(int tree_idt , int from_idt , int to_idt , std::string catylistt , int level_reqt , std::string itemt , std::string conditiont);
+
+Pkinfo createinfo(int pidt , float heightt , float weightt , std::string genust,
+    std::string colort , std::string habitatt ,int happinesst , std::string growth_ratet);
+
+abilitydis createdis(std::string , std::string discription);
 
 bool isInt(const std::string& str);
 
@@ -91,6 +126,13 @@ struct Pokeset {
 
     std::unordered_map<std::string, Pokeballs> pokeballsByname;
     std::unordered_map<int, Pokeballs> pokeballsByid;
+
+    std::unordered_map<int, int> pokeToTreeId;
+    std::unordered_map<int, std::vector<evo_tree>> evotreeByTreeId;
+
+    std::unordered_map<int , Pkinfo> infobyid;
+
+    std::unordered_map<std::string , abilitydis> disbypid;
 
     bool loadData();
 };
@@ -128,7 +170,11 @@ struct Brain {
     std::vector<int> searchPokemon(std::string ainput);
     void searchMove(std::string binput);
     void searchball(std::string finput);
+    void searchinfo(std::string kinput);
+    void searchdis(std::string jinput);
+
     void printmoveset(std::string cinput);
+    void searchEvo_tree(std::string linput);
 
     std::unordered_map<std::string, float> pokemon_typematchup_calc(std::string pokename);
     void print_pokematchup(std::string pokname);
@@ -149,4 +195,7 @@ struct Brain {
                        std::string permanent_member2, std::string permanent_member3,
                        std::string permanent_member4, std::string permanent_member5,
                        int level_cap, int gen_cap, std::string preffered_stats);
+
+    std::vector<int> filter_search(const std::string& input1);
+
 };

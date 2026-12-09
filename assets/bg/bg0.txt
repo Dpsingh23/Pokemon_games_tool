@@ -1,0 +1,16 @@
+people to thank
+pokemon api github
+duiker101 github
+
+also pulling lists:
+assets/sprites/ (80x80 sprites)
+
+assets/sprites_hd/ (475x475 normal artwork)
+
+assets/shiny/ (475x475 shiny artwork)
+
+assets/types/ (18 colored SVG→PNG badges)
+
+description.csv, pokemon_info.csv, evolutions.csv, move_description.csv,ability_description.csv,pokemon.csv,moves.csv,pokeballs.csv,pokemon_movesets.csv , type_chart.csv
+
+assets/items/ (evolution item sprites from evolutions.csv)

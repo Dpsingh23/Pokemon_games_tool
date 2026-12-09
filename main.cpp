@@ -10,7 +10,9 @@ int main() {
         return 1;
     }
 
-    InitWindow(1280, 720, "Pokemon Companion Tool");
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_TOPMOST | FLAG_MSAA_4X_HINT);
+    InitWindow(1376, 768, "Pokemon Games Tool");
+    SetWindowMinSize(380, 300);
     SetExitKey(KEY_ESCAPE);
     SetTargetFPS(60);
     rlImGuiSetup(true);

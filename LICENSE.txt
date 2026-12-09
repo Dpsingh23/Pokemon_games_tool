@@ -1,0 +1,48 @@
+Copyright (c) 2026 [Your Name / GitHub Handle]. All Rights Reserved.
+
+PROPRIETARY SOURCE-AVAILABLE PERSONAL USE LICENSE
+
+1. OWNERSHIP
+This software, including its original C++ source code, shaders, UI layouts,
+and custom artwork (backgrounds, arenas, icons, and visual assets created
+for this project), is the exclusive copyrighted property of
+[Your Name / GitHub Handle].
+
+2. PERMITTED USE (PERSONAL & PRIVATE ONLY)
+You are granted a free, non-exclusive, revocable right to download, compile,
+and run this software strictly for your own personal, private, non-commercial
+use.
+
+3. RESTRICTIONS
+Without prior written permission from the copyright holder, you may NOT:
+- Use this software, its source code, or its custom artwork for any
+  commercial purpose, paid product, ad-supported service, or monetization.
+- Redistribute, re-upload, sell, or publish copies or modified versions of
+  this software, its source code, or its custom artwork on your own
+  repositories, websites, app stores, or third-party platforms.
+- Extract or reuse any custom artwork or source code from this project in
+  other projects.
+
+4. CONTRIBUTIONS
+Community contributions to improve the code or artwork are welcome and
+appreciated! You may fork this repository on GitHub strictly for the purpose
+of submitting Pull Requests back to the official repository, or contact the
+author at [your-email@example.com] to discuss sharing edits.
+
+By submitting a contribution (via Pull Request or email), you agree that the
+copyright holder may include and maintain your contribution in the official
+repository under this license. If your contribution is accepted and merged
+into the official repository, your GitHub username will be credited in the
+project's Contributors list.
+
+5. THIRD-PARTY COMPONENTS
+This project uses third-party open-source software and fonts, which remain
+subject to their own respective licenses:
+- JetBrains Mono font (SIL Open Font License 1.1 — see fonts/OFL.txt)
+- Raylib (zlib/libpng License)
+- Dear ImGui & rlImGui (MIT / zlib Licenses)
+
+6. DISCLAIMER OF WARRANTY
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.

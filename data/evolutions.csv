@@ -1,0 +1,374 @@
+chain_id,from_id,to_id,trigger,level,item,condition
+1,1,2,level-up,16,rare_candy,Level 16
+1,2,3,level-up,32,rare_candy,Level 32
+2,4,5,level-up,16,rare_candy,Level 16
+2,5,6,level-up,36,rare_candy,Level 36
+3,7,8,level-up,16,rare_candy,Level 16
+3,8,9,level-up,36,rare_candy,Level 36
+4,10,11,level-up,7,rare_candy,Level 7
+4,11,12,level-up,10,rare_candy,Level 10
+5,13,14,level-up,7,rare_candy,Level 7
+5,14,15,level-up,10,rare_candy,Level 10
+6,16,17,level-up,18,rare_candy,Level 18
+6,17,18,level-up,36,rare_candy,Level 36
+7,19,20,level-up,20,rare_candy,Level 20
+8,21,22,level-up,20,rare_candy,Level 20
+9,23,24,level-up,22,rare_candy,Level 22
+10,25,26,use-item,0,thunder_stone,Thunder Stone
+10,172,25,level-up,0,soothe_bell,High Friendship
+11,27,28,level-up,22,rare_candy,Level 22
+12,29,30,level-up,16,rare_candy,Level 16
+12,30,31,use-item,0,moon_stone,Moon Stone
+13,32,33,level-up,16,rare_candy,Level 16
+13,33,34,use-item,0,moon_stone,Moon Stone
+14,35,36,use-item,0,moon_stone,Moon Stone
+14,173,35,level-up,0,soothe_bell,High Friendship
+15,37,38,use-item,0,fire_stone,Fire Stone
+16,39,40,use-item,0,moon_stone,Moon Stone
+16,174,39,level-up,0,soothe_bell,High Friendship
+17,41,42,level-up,22,rare_candy,Level 22
+17,42,169,level-up,0,soothe_bell,High Friendship
+18,43,44,level-up,21,rare_candy,Level 21
+18,44,45,use-item,0,leaf_stone,Leaf Stone
+18,44,182,use-item,0,sun_stone,Sun Stone
+19,46,47,level-up,24,rare_candy,Level 24
+20,48,49,level-up,31,rare_candy,Level 31
+21,50,51,level-up,26,rare_candy,Level 26
+22,52,53,level-up,28,rare_candy,Level 28
+22,52,863,level-up,28,rare_candy,Level 28
+23,54,55,level-up,33,rare_candy,Level 33
+24,56,57,level-up,28,rare_candy,Level 28
+24,57,979,use-move,0,rare_candy,Use Move
+25,58,59,use-item,0,fire_stone,Fire Stone
+26,60,61,level-up,25,rare_candy,Level 25
+26,61,62,use-item,0,water_stone,Water Stone
+26,61,186,trade,0,kings_rock,Trade holding Kings Rock
+27,63,64,level-up,16,rare_candy,Level 16
+27,64,65,trade,0,linking_cord,Trade
+28,66,67,level-up,28,rare_candy,Level 28
+28,67,68,trade,0,linking_cord,Trade
+29,69,70,level-up,21,rare_candy,Level 21
+29,70,71,use-item,0,leaf_stone,Leaf Stone
+30,72,73,level-up,30,rare_candy,Level 30
+31,74,75,level-up,25,rare_candy,Level 25
+31,75,76,trade,0,linking_cord,Trade
+32,77,78,level-up,40,rare_candy,Level 40
+33,79,80,level-up,37,rare_candy,Level 37
+33,79,199,trade,0,kings_rock,Trade holding Kings Rock
+34,81,82,level-up,30,rare_candy,Level 30
+34,82,462,level-up,0,rare_candy,Level at Mt Coronet
+35,83,865,three-critical-hits,0,rare_candy,Three Critical Hits
+36,84,85,level-up,31,rare_candy,Level 31
+37,86,87,level-up,34,rare_candy,Level 34
+38,88,89,level-up,38,rare_candy,Level 38
+39,90,91,use-item,0,water_stone,Water Stone
+40,92,93,level-up,25,rare_candy,Level 25
+40,93,94,trade,0,linking_cord,Trade
+41,95,208,trade,0,metal_coat,Trade holding Metal Coat
+42,96,97,level-up,26,rare_candy,Level 26
+43,98,99,level-up,28,rare_candy,Level 28
+44,100,101,level-up,30,rare_candy,Level 30
+45,102,103,use-item,0,leaf_stone,Leaf Stone
+46,104,105,level-up,28,rare_candy,Level 28
+47,236,106,level-up,20,rare_candy,Level 20
+47,236,107,level-up,20,rare_candy,Level 20
+47,236,237,level-up,20,rare_candy,Level 20
+48,108,463,level-up,0,rare_candy,Know Rollout
+49,109,110,level-up,35,rare_candy,Level 35
+50,111,112,level-up,42,rare_candy,Level 42
+50,112,464,trade,0,protector,Trade holding Protector
+51,113,242,level-up,0,soothe_bell,High Friendship
+51,440,113,level-up,0,rare_candy,Level Up
+52,114,465,level-up,0,rare_candy,Know Ancient Power
+54,116,117,level-up,32,rare_candy,Level 32
+54,117,230,trade,0,dragon_scale,Trade holding Dragon Scale
+55,118,119,level-up,33,rare_candy,Level 33
+56,120,121,use-item,0,water_stone,Water Stone
+57,122,866,level-up,42,rare_candy,Level 42
+57,439,122,level-up,0,rare_candy,Know Mimic
+58,123,212,trade,0,metal_coat,Trade holding Metal Coat
+58,123,900,use-item,0,black_augurite,Black Augurite
+59,238,124,level-up,30,rare_candy,Level 30
+60,125,466,trade,0,electirizer,Trade holding Electirizer
+60,239,125,level-up,30,rare_candy,Level 30
+61,126,467,trade,0,magmarizer,Trade holding Magmarizer
+61,240,126,level-up,30,rare_candy,Level 30
+64,129,130,level-up,20,rare_candy,Level 20
+67,133,134,use-item,0,water_stone,Water Stone
+67,133,135,use-item,0,thunder_stone,Thunder Stone
+67,133,136,use-item,0,fire_stone,Fire Stone
+67,133,196,level-up,0,soothe_bell,High Friendship (Day)
+67,133,197,level-up,0,soothe_bell,High Friendship (Night)
+67,133,470,level-up,0,rare_candy,Level at Eterna Forest
+67,133,471,level-up,0,rare_candy,Level at Sinnoh Route 217
+67,133,700,level-up,0,rare_candy,Level Up
+68,137,233,trade,0,up_grade,Trade holding Up Grade
+68,233,474,trade,0,dubious_disc,Trade holding Dubious Disc
+69,138,139,level-up,40,rare_candy,Level 40
+70,140,141,level-up,40,rare_candy,Level 40
+72,446,143,level-up,0,soothe_bell,High Friendship
+76,147,148,level-up,30,rare_candy,Level 30
+76,148,149,level-up,55,rare_candy,Level 55
+79,152,153,level-up,16,rare_candy,Level 16
+79,153,154,level-up,32,rare_candy,Level 32
+80,155,156,level-up,14,rare_candy,Level 14
+80,156,157,level-up,36,rare_candy,Level 36
+81,158,159,level-up,18,rare_candy,Level 18
+81,159,160,level-up,30,rare_candy,Level 30
+82,161,162,level-up,15,rare_candy,Level 15
+83,163,164,level-up,20,rare_candy,Level 20
+84,165,166,level-up,18,rare_candy,Level 18
+85,167,168,level-up,22,rare_candy,Level 22
+86,170,171,level-up,27,rare_candy,Level 27
+87,175,176,level-up,0,soothe_bell,High Friendship
+87,176,468,use-item,0,shiny_stone,Shiny Stone
+88,177,178,level-up,25,rare_candy,Level 25
+89,179,180,level-up,15,rare_candy,Level 15
+89,180,181,level-up,30,rare_candy,Level 30
+90,183,184,level-up,18,rare_candy,Level 18
+90,298,183,level-up,0,soothe_bell,High Friendship
+91,438,185,level-up,0,rare_candy,Know Mimic
+92,187,188,level-up,18,rare_candy,Level 18
+92,188,189,level-up,27,rare_candy,Level 27
+93,190,424,level-up,0,rare_candy,Know Double Hit
+94,191,192,use-item,0,sun_stone,Sun Stone
+95,193,469,level-up,0,rare_candy,Know Ancient Power
+96,194,195,level-up,20,rare_candy,Level 20
+96,194,980,level-up,20,rare_candy,Level 20
+97,198,430,use-item,0,dusk_stone,Dusk Stone
+98,200,429,use-item,0,dusk_stone,Dusk Stone
+100,360,202,level-up,15,rare_candy,Level 15
+101,203,981,level-up,0,rare_candy,Know Twin Beam
+102,204,205,level-up,31,rare_candy,Level 31
+103,206,982,level-up,0,rare_candy,Know Hyper Drill
+104,207,472,level-up,0,rare_candy,Level Up
+105,209,210,level-up,23,rare_candy,Level 23
+106,211,904,strong-style-move,0,rare_candy,Strong Style Move
+109,215,461,level-up,0,rare_candy,Level Up
+109,215,903,use-item,0,razor_claw,Razor Claw
+110,216,217,level-up,30,rare_candy,Level 30
+110,217,901,use-item,0,peat_block,Peat Block
+111,218,219,level-up,38,rare_candy,Level 38
+112,220,221,level-up,33,rare_candy,Level 33
+112,221,473,level-up,0,rare_candy,Know Ancient Power
+113,222,864,level-up,38,rare_candy,Level 38
+114,223,224,level-up,25,rare_candy,Level 25
+116,458,226,level-up,0,rare_candy,Level Up
+118,228,229,level-up,24,rare_candy,Level 24
+119,231,232,level-up,25,rare_candy,Level 25
+120,234,899,agile-style-move,0,rare_candy,Agile Style Move
+126,246,247,level-up,30,rare_candy,Level 30
+126,247,248,level-up,55,rare_candy,Level 55
+130,252,253,level-up,16,rare_candy,Level 16
+130,253,254,level-up,36,rare_candy,Level 36
+131,255,256,level-up,16,rare_candy,Level 16
+131,256,257,level-up,36,rare_candy,Level 36
+132,258,259,level-up,16,rare_candy,Level 16
+132,259,260,level-up,36,rare_candy,Level 36
+133,261,262,level-up,18,rare_candy,Level 18
+134,263,264,level-up,20,rare_candy,Level 20
+134,264,862,level-up,35,rare_candy,Level 35
+135,265,266,level-up,7,rare_candy,Level 7
+135,265,268,level-up,7,rare_candy,Level 7
+135,266,267,level-up,10,rare_candy,Level 10
+135,268,269,level-up,10,rare_candy,Level 10
+136,270,271,level-up,14,rare_candy,Level 14
+136,271,272,use-item,0,water_stone,Water Stone
+137,273,274,level-up,14,rare_candy,Level 14
+137,274,275,use-item,0,leaf_stone,Leaf Stone
+138,276,277,level-up,22,rare_candy,Level 22
+139,278,279,level-up,25,rare_candy,Level 25
+140,280,281,level-up,20,rare_candy,Level 20
+140,281,282,level-up,30,rare_candy,Level 30
+140,281,475,use-item,0,dawn_stone,Dawn Stone
+141,283,284,level-up,22,rare_candy,Level 22
+142,285,286,level-up,23,rare_candy,Level 23
+143,287,288,level-up,18,rare_candy,Level 18
+143,288,289,level-up,36,rare_candy,Level 36
+144,290,291,level-up,20,rare_candy,Level 20
+144,290,292,shed,0,rare_candy,Shed
+145,293,294,level-up,20,rare_candy,Level 20
+145,294,295,level-up,40,rare_candy,Level 40
+146,296,297,level-up,24,rare_candy,Level 24
+147,299,476,level-up,0,rare_candy,Level at Mt Coronet
+148,300,301,use-item,0,moon_stone,Moon Stone
+151,304,305,level-up,32,rare_candy,Level 32
+151,305,306,level-up,42,rare_candy,Level 42
+152,307,308,level-up,37,rare_candy,Level 37
+153,309,310,level-up,26,rare_candy,Level 26
+158,315,407,use-item,0,shiny_stone,Shiny Stone
+158,406,315,level-up,0,soothe_bell,High Friendship (Day)
+159,316,317,level-up,26,rare_candy,Level 26
+160,318,319,level-up,30,rare_candy,Level 30
+161,320,321,level-up,40,rare_candy,Level 40
+162,322,323,level-up,33,rare_candy,Level 33
+164,325,326,level-up,32,rare_candy,Level 32
+166,328,329,level-up,35,rare_candy,Level 35
+166,329,330,level-up,45,rare_candy,Level 45
+167,331,332,level-up,32,rare_candy,Level 32
+168,333,334,level-up,35,rare_candy,Level 35
+173,339,340,level-up,30,rare_candy,Level 30
+174,341,342,level-up,30,rare_candy,Level 30
+175,343,344,level-up,36,rare_candy,Level 36
+176,345,346,level-up,40,rare_candy,Level 40
+177,347,348,level-up,40,rare_candy,Level 40
+178,349,350,level-up,0,rare_candy,Level Up
+181,353,354,level-up,37,rare_candy,Level 37
+182,355,356,level-up,37,rare_candy,Level 37
+182,356,477,trade,0,reaper_cloth,Trade holding Reaper Cloth
+184,433,358,level-up,0,soothe_bell,High Friendship (Night)
+186,361,362,level-up,42,rare_candy,Level 42
+186,361,478,use-item,0,dawn_stone,Dawn Stone
+187,363,364,level-up,32,rare_candy,Level 32
+187,364,365,level-up,44,rare_candy,Level 44
+188,366,367,trade,0,deep_sea_tooth,Trade holding Deep Sea Tooth
+188,366,368,trade,0,deep_sea_scale,Trade holding Deep Sea Scale
+191,371,372,level-up,30,rare_candy,Level 30
+191,372,373,level-up,50,rare_candy,Level 50
+192,374,375,level-up,20,rare_candy,Level 20
+192,375,376,level-up,45,rare_candy,Level 45
+203,387,388,level-up,18,rare_candy,Level 18
+203,388,389,level-up,32,rare_candy,Level 32
+204,390,391,level-up,14,rare_candy,Level 14
+204,391,392,level-up,36,rare_candy,Level 36
+205,393,394,level-up,16,rare_candy,Level 16
+205,394,395,level-up,36,rare_candy,Level 36
+206,396,397,level-up,14,rare_candy,Level 14
+206,397,398,level-up,34,rare_candy,Level 34
+207,399,400,level-up,15,rare_candy,Level 15
+208,401,402,level-up,10,rare_candy,Level 10
+209,403,404,level-up,15,rare_candy,Level 15
+209,404,405,level-up,30,rare_candy,Level 30
+211,408,409,level-up,30,rare_candy,Level 30
+212,410,411,level-up,30,rare_candy,Level 30
+213,412,413,level-up,20,rare_candy,Level 20
+213,412,414,level-up,20,rare_candy,Level 20
+214,415,416,level-up,21,rare_candy,Level 21
+216,418,419,level-up,26,rare_candy,Level 26
+217,420,421,level-up,25,rare_candy,Level 25
+218,422,423,level-up,30,rare_candy,Level 30
+219,425,426,level-up,28,rare_candy,Level 28
+220,427,428,level-up,0,soothe_bell,High Friendship
+221,431,432,level-up,38,rare_candy,Level 38
+223,434,435,level-up,34,rare_candy,Level 34
+224,436,437,level-up,33,rare_candy,Level 33
+230,443,444,level-up,24,rare_candy,Level 24
+230,444,445,level-up,48,rare_candy,Level 48
+232,447,448,level-up,0,soothe_bell,High Friendship (Day)
+233,449,450,level-up,34,rare_candy,Level 34
+234,451,452,level-up,40,rare_candy,Level 40
+235,453,454,level-up,37,rare_candy,Level 37
+237,456,457,level-up,31,rare_candy,Level 31
+239,459,460,level-up,40,rare_candy,Level 40
+250,489,490,other,0,rare_candy,Other
+256,495,496,level-up,17,rare_candy,Level 17
+256,496,497,level-up,36,rare_candy,Level 36
+257,498,499,level-up,17,rare_candy,Level 17
+257,499,500,level-up,36,rare_candy,Level 36
+258,501,502,level-up,17,rare_candy,Level 17
+258,502,503,level-up,36,rare_candy,Level 36
+259,504,505,level-up,20,rare_candy,Level 20
+260,506,507,level-up,16,rare_candy,Level 16
+260,507,508,level-up,32,rare_candy,Level 32
+261,509,510,level-up,20,rare_candy,Level 20
+262,511,512,use-item,0,leaf_stone,Leaf Stone
+263,513,514,use-item,0,fire_stone,Fire Stone
+264,515,516,use-item,0,water_stone,Water Stone
+265,517,518,use-item,0,moon_stone,Moon Stone
+266,519,520,level-up,21,rare_candy,Level 21
+266,520,521,level-up,32,rare_candy,Level 32
+267,522,523,level-up,27,rare_candy,Level 27
+268,524,525,level-up,25,rare_candy,Level 25
+268,525,526,trade,0,linking_cord,Trade
+269,527,528,level-up,0,soothe_bell,High Friendship
+270,529,530,level-up,31,rare_candy,Level 31
+272,532,533,level-up,25,rare_candy,Level 25
+272,533,534,trade,0,linking_cord,Trade
+273,535,536,level-up,25,rare_candy,Level 25
+273,536,537,level-up,36,rare_candy,Level 36
+276,540,541,level-up,20,rare_candy,Level 20
+276,541,542,level-up,0,soothe_bell,High Friendship
+277,543,544,level-up,22,rare_candy,Level 22
+277,544,545,level-up,30,rare_candy,Level 30
+278,546,547,use-item,0,sun_stone,Sun Stone
+279,548,549,use-item,0,sun_stone,Sun Stone
+280,550,902,recoil-damage,0,rare_candy,Recoil Damage
+281,551,552,level-up,29,rare_candy,Level 29
+281,552,553,level-up,40,rare_candy,Level 40
+282,554,555,level-up,35,rare_candy,Level 35
+284,557,558,level-up,34,rare_candy,Level 34
+285,559,560,level-up,39,rare_candy,Level 39
+287,562,563,level-up,34,rare_candy,Level 34
+287,562,867,take-damage,0,rare_candy,Level at Dusty Bowl
+288,564,565,level-up,37,rare_candy,Level 37
+289,566,567,level-up,37,rare_candy,Level 37
+290,568,569,level-up,36,rare_candy,Level 36
+291,570,571,level-up,30,rare_candy,Level 30
+292,572,573,use-item,0,shiny_stone,Shiny Stone
+293,574,575,level-up,32,rare_candy,Level 32
+293,575,576,level-up,41,rare_candy,Level 41
+294,577,578,level-up,32,rare_candy,Level 32
+294,578,579,level-up,41,rare_candy,Level 41
+295,580,581,level-up,35,rare_candy,Level 35
+296,582,583,level-up,35,rare_candy,Level 35
+296,583,584,level-up,47,rare_candy,Level 47
+297,585,586,level-up,34,rare_candy,Level 34
+299,588,589,trade,0,linking_cord,Trade
+300,590,591,level-up,39,rare_candy,Level 39
+301,592,593,level-up,40,rare_candy,Level 40
+303,595,596,level-up,36,rare_candy,Level 36
+304,597,598,level-up,40,rare_candy,Level 40
+305,599,600,level-up,38,rare_candy,Level 38
+305,600,601,level-up,49,rare_candy,Level 49
+306,602,603,level-up,39,rare_candy,Level 39
+306,603,604,use-item,0,thunder_stone,Thunder Stone
+307,605,606,level-up,42,rare_candy,Level 42
+308,607,608,level-up,41,rare_candy,Level 41
+308,608,609,use-item,0,dusk_stone,Dusk Stone
+309,610,611,level-up,38,rare_candy,Level 38
+309,611,612,level-up,48,rare_candy,Level 48
+310,613,614,level-up,37,rare_candy,Level 37
+312,616,617,trade,0,linking_cord,Trade
+314,619,620,level-up,50,rare_candy,Level 50
+316,622,623,level-up,43,rare_candy,Level 43
+317,624,625,level-up,52,rare_candy,Level 52
+317,625,983,three-defeated-bisharp,0,rare_candy,Three Defeated Bisharp
+319,627,628,level-up,54,rare_candy,Level 54
+320,629,630,level-up,54,rare_candy,Level 54
+323,633,634,level-up,50,rare_candy,Level 50
+323,634,635,level-up,64,rare_candy,Level 64
+324,636,637,level-up,59,rare_candy,Level 59
+337,650,651,level-up,16,rare_candy,Level 16
+337,651,652,level-up,36,rare_candy,Level 36
+338,653,654,level-up,16,rare_candy,Level 16
+338,654,655,level-up,36,rare_candy,Level 36
+339,656,657,level-up,16,rare_candy,Level 16
+339,657,658,level-up,36,rare_candy,Level 36
+340,659,660,level-up,20,rare_candy,Level 20
+341,661,662,level-up,17,rare_candy,Level 17
+341,662,663,level-up,35,rare_candy,Level 35
+342,664,665,level-up,9,rare_candy,Level 9
+342,665,666,level-up,12,rare_candy,Level 12
+343,667,668,level-up,35,rare_candy,Level 35
+344,669,670,level-up,19,rare_candy,Level 19
+344,670,671,use-item,0,shiny_stone,Shiny Stone
+345,672,673,level-up,32,rare_candy,Level 32
+346,674,675,level-up,32,rare_candy,Level 32
+348,677,678,level-up,25,rare_candy,Level 25
+349,679,680,level-up,35,rare_candy,Level 35
+349,680,681,use-item,0,dusk_stone,Dusk Stone
+350,682,683,trade,0,sachet,Trade holding Sachet
+351,684,685,trade,0,whipped_dream,Trade holding Whipped Dream
+352,686,687,level-up,30,rare_candy,Level 30
+353,688,689,level-up,39,rare_candy,Level 39
+354,690,691,level-up,48,rare_candy,Level 48
+355,692,693,level-up,37,rare_candy,Level 37
+356,694,695,use-item,0,sun_stone,Sun Stone
+357,696,697,level-up,39,rare_candy,Level 39
+358,698,699,level-up,39,rare_candy,Level 39
+362,704,705,level-up,40,rare_candy,Level 40
+362,705,706,level-up,50,rare_candy,Level 50
+364,708,709,trade,0,linking_cord,Trade
+365,710,711,trade,0,linking_cord,Trade
+366,712,713,level-up,37,rare_candy,Level 37
+367,714,715,level-up,48,rare_candy,Level 48

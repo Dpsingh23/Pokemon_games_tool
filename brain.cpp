@@ -16,7 +16,7 @@ using namespace std;
 
 Pokemon createPokemon( int idt , string namet , string typet , string second_typet ,int tot_statst , int healtht 
     ,int attackt , int defenset , int sp_attackt , int sp_defenset , int speedt , int gent , bool legendaryt , int catch_ratet , string abilityt
-    ,string second_abilityt , int baseratingt , int evo_levelt)
+    ,string second_abilityt , int baseratingt , int evo_levelt , string discriptiont)
 {
     Pokemon temp;
     temp.id = idt;
@@ -37,6 +37,7 @@ Pokemon createPokemon( int idt , string namet , string typet , string second_typ
     temp.second_ability = second_abilityt;
     temp.baserating = baseratingt;
     temp.evo_level = evo_levelt;
+    temp.discription = discriptiont;
 
     return temp;
 };
@@ -44,7 +45,7 @@ Pokemon createPokemon( int idt , string namet , string typet , string second_typ
 
 
 Moves createmove(int idte , string namete , string typete , string categoryte , int powerte , int accuracyte , int ppte , float ratingte ,
-     int priorityte)
+     int priorityte , string discriptiont)
 {
 
  Moves temp;
@@ -58,9 +59,9 @@ Moves createmove(int idte , string namete , string typete , string categoryte , 
     temp.pp = ppte;
     temp.rating = ratingte;
     temp.priority = priorityte;
+    temp.discription = discriptiont;
 
     return temp;
-
 };
 
 
@@ -91,6 +92,49 @@ Pokeballs createpokeballs(int ball_idt , string ball_namet , string effect_typet
     return temp;
 };
 
+
+
+evo_tree createevotree(int tree_idt , int from_idt , int to_idt , string catylistt , int level_reqt , string itemt , string conditiont)
+{
+    evo_tree temp;
+
+    temp.tree_id = tree_idt;
+    temp.from_id = from_idt;
+    temp.to_id = to_idt;
+    temp.catylist = catylistt;
+    temp.level_req = level_reqt;
+    temp.item = itemt;
+    temp.conditions = conditiont;
+
+    return temp;
+};
+
+Pkinfo createinfo(int pidt,float heightt,float weightt,string genust,string colort,string habitatt,int happinesst,string growth_ratet)
+{
+    Pkinfo temp;
+
+    temp.pid = pidt;
+    temp.height = heightt;
+    temp.weight = weightt;
+    temp.genus = genust;
+    temp.color = colort;
+    temp.habitat = habitatt;
+    temp.happiness = happinesst;
+    temp.growth_rate = growth_ratet;
+
+    return temp;
+}
+
+abilitydis createdis(string abnamet , string discriptiont)
+{
+    abilitydis tmp;
+
+    tmp.abname = abnamet;
+    tmp.discription = discriptiont;
+
+    return tmp;
+}
+
 // Helper Function to identify if a string is purely Integer or not
 
 bool isInt(const string & str) 
@@ -103,6 +147,44 @@ bool isInt(const string & str)
     return true;
 };
 
+// fucking dogshit should have paid more attention while learning fffa 
+// i could have just use tolower(c) function in a for  looppp fffffaafafaf
+// idgaf i m keeping my code
+
+string cap_conversion(const string & input3)
+{
+    string input4 = "";
+
+    for (char c : input3)
+    {
+        int pos_of_up = 0;
+        bool is_upper = false;
+        const string & upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const string & lower = "abcdefghijklmnopqrstuvwxyz";
+
+        for (char a : upper)
+        {
+            if(c == a)
+            {
+            input4 += lower[pos_of_up];
+            is_upper = true;
+            break;
+            }
+            else
+            {
+            ++pos_of_up;
+            }
+        }
+    if (!is_upper)
+    {
+        input4 += c;
+    }
+    
+    }
+   
+return input4;
+
+};
 
 bool Pokeset::loadData()
 {
@@ -133,8 +215,8 @@ bool Pokeset::loadData()
     int ma;//-----------------> accuracy variable for moves
     int mp;//-----------------> power variable for moves
     int mpp;//----------------> PP variable for moves
-    float mr;//----------------> Rating variable for moves
-    int pr;
+    float mr;//---------------> Rating variable for moves
+    int pr;//-----------------> priority variable for moves
                   
     int pi;//-----------------> pokemonIndex variable for movesets
     int im;//-----------------> Index variable for moves in movesets
@@ -147,18 +229,40 @@ bool Pokeset::loadData()
     float bm;//---------------> Base multi varible for pokeballs
     float cm;//---------------> Conditional multi variable for pokeballs
     string c;//---------------> String for condition in pokeballs
+
+    int tri;//----------------> tree id variable for evo tree
+    int fi;//-----------------> evoluting poke id variable for evo tree
+    int toi;//----------------> evolved poke id variable for evo tree
+    string cat;//-------------> catylist variable for evo tree
+    int lerq;//---------------> level req variable for evo tree
+    string it;//--------------> item variable for evo tree
+    string co;//--------------> condition variable for evo tree
+
+    int pokid;//--------------> pkid variable for pkinfo
+    float ht;//---------------> Height variable for pkinfo
+    float wt;//---------------> weight variable for pkinfo
+    string gn;//--------------> genus variable for pkinfo
+    string col;//-------------> color variable for pkinfo
+    string hb;//--------------> habitat variable for pkinfo
+    int hpi;//----------------> happiness variable for pkinfo
+    string gr;//--------------> growth rate variable for pkinfo
+
+    string abname;//-------------> ability name string
                  
     string attype;// a helper variable for type calculation
                           
     //comman directory for the spreadsheets
-    const string DATA_DIR = "/home/dp/Project/Pokemon_games_tool/";
+    const string DATA_DIR = "/home/dp/Project/Pokemon_games_tool/data/";
     // loading csv spreadsheets
     ifstream pokemons(DATA_DIR + "pokemon.csv");
     ifstream Chart (DATA_DIR + "Type_chart.csv");
     ifstream moves (DATA_DIR + "moves.csv");
     ifstream moveset (DATA_DIR + "pokemon_movesets.csv");
     ifstream balls (DATA_DIR + "pokeballs.csv");
-                       
+    ifstream Evo_tree (DATA_DIR + "evolutions.csv");
+    ifstream Pinfo (DATA_DIR + "pokemon_info.csv");
+    ifstream abdis (DATA_DIR + "ability_description.csv");
+
                           
     if (pokemons.is_open()) 
     {
@@ -170,6 +274,7 @@ bool Pokeset::loadData()
         {
             stringstream ss(line);
             string cell;
+            string disp;
                           
             getline(ss, cell, ','); 
             i = stoi(cell); 
@@ -206,10 +311,16 @@ bool Pokeset::loadData()
             getline(ss, cell, ','); 
             br = stof(cell); 
             getline(ss, cell, ','); 
-            el = stof(cell); 
+            el = stof(cell);
+            getline(ss, cell);
+            disp = cell;
                        
-                        
-            Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , ca , ab , sab , br , el);
+            // 🛡️ Skip Megas & alt forms that reuse the base Pokémon's ID!
+            if (PokedexByid.count(i) > 0) {
+                continue;
+            }
+
+            Pokemon p = createPokemon(i , n , t , st , ts , h , a , d , sa , sd , s , g , l , ca , ab , sab , br , el , disp);
             PokedexByname[n] = p;
             PokedexByid[i] = p;
             PokedexBytype[t].push_back(i);
@@ -239,6 +350,8 @@ bool Pokeset::loadData()
         {
             stringstream ss(line);
             string cell;
+            string dism;
+
             getline(ss, cell, ','); 
             mi = stoi(cell); 
             getline(ss, cell, ','); 
@@ -257,8 +370,10 @@ bool Pokeset::loadData()
             mr = stof(cell);
             getline(ss, cell, ','); 
             pr = stoi(cell);
+            getline(ss, cell);
+            dism = cell;
                        
-            Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr , pr);
+            Moves m = createmove(mi , mn , mt , mc , mp , ma , mpp , mr , pr , dism);
             movesByname[mn] = m;
             movesByid[mi] = m;
         }
@@ -379,7 +494,117 @@ bool Pokeset::loadData()
         cout << "ERROR: Could not find or open the Pokeballs.csv file." << endl;
         return false;
     }
-                      
+            
+    
+    if (Evo_tree.is_open())
+    {
+        cout<<"evo_tree.csv succesfully opened"<<endl;
+        string line4;
+        getline(Evo_tree , line4);
+                            
+        while (getline(Evo_tree , line4))
+        {
+            stringstream ss(line4);
+            string cell;
+                     
+            getline(ss , cell , ',');
+            tri = stoi(cell);
+            getline(ss , cell , ',');
+            fi = stoi(cell);
+            getline(ss , cell , ',');
+            toi = stoi(cell);
+            getline(ss , cell , ',');
+            cat = cell;
+            getline(ss , cell , ',');
+            lerq = stoi(cell);
+            getline(ss , cell , ',');
+            it = cell;
+            getline(ss , cell , ',');
+            co = cell;
+                                       
+            evo_tree tree = createevotree(tri , fi , toi , cat , lerq , it , co);
+            evotreeByTreeId[tri].push_back(tree);
+            pokeToTreeId[fi] = tri;
+            pokeToTreeId[toi] = tri;
+        }
+    } 
+                        
+    else 
+    {
+        cout << "ERROR: Could not find or open the evo_tree.csv file." << endl;
+        return false;
+    }
+
+
+    if (Pinfo.is_open())
+    {
+        cout<<"pokemon_info.csv succesfully opened"<<endl;
+        string line5;
+        getline(Pinfo , line5);
+                            
+        while (getline(Pinfo , line5))
+        {
+            stringstream ss(line5);
+            string cell;
+                     
+            getline(ss , cell , ',');
+            pokid = stoi(cell);
+            getline(ss , cell , ',');
+            ht = stof(cell);
+            getline(ss , cell , ',');
+            wt = stof(cell);
+            getline(ss , cell , ',');
+            gn = cell;
+            getline(ss , cell , ',');
+            col = cell;
+            getline(ss , cell , ',');
+            hb = cell;
+            getline(ss , cell , ',');
+            hpi = stoi(cell);
+            getline(ss , cell , ',');
+            gr = cell;
+                                       
+            Pkinfo info = createinfo(pokid , ht , wt , gn , col , hb , hpi, gr);
+            infobyid[pokid] = info;
+        }
+    } 
+                        
+    else 
+    {
+        cout << "ERROR: Could not find or open the pokemon_info.csv file." << endl;
+        return false;
+    }
+
+
+
+    if (abdis.is_open())
+    {
+        cout<<"ability_description.csv succesfully opened"<<endl;
+        string line6;
+        getline(abdis , line6);
+                            
+        while (getline(abdis , line6))
+        {
+            stringstream ss(line6);
+            string cell;
+            string disc;
+                     
+            getline(ss , cell , ',');
+            abname = cell;
+            getline(ss , cell );
+            disc =  cell;
+
+            abilitydis dis = createdis(abname , disc);
+            disbypid[abname] = dis;
+        }
+    } 
+                        
+    else 
+    {
+        cout << "ERROR: Could not find or open the ability_description.csv file." << endl;
+        return false;
+    }
+
     cout<<"Successfully loaded Pokemon data into Pokeset!"<<endl;
     cout<<"Successfully loaded Pokemon Types into Pokeset!"<<endl;
     cout<<"Successfully loaded Pokemons Move into Pokeset!"<<endl;
@@ -449,6 +674,7 @@ vector<int> Brain::searchPokemon(string ainput)
             cout<<"Catch Rate: "<<set.PokedexByid[PMsearchid].catch_rate<<endl;
             cout<<"Ability: "<<set.PokedexByid[PMsearchid].ability<<endl;
             cout<<"Second Ability: "<<set.PokedexByid[PMsearchid].second_ability<<endl;
+            cout<<"Discription: "<<set.PokedexByid[PMsearchid].discription<<endl;
             if(set.PokedexByid[PMsearchid].evo_level != 0){
             cout<<"Evolution: "<<set.PokedexByid[PMsearchid].evo_level<<endl;
             }
@@ -501,6 +727,7 @@ void Brain::searchMove(string binput){
      cout<<"Accuracy: "<<set.movesByid[MVsearchid].accuracy<<endl;
      cout<<"PP: "<<set.movesByid[MVsearchid].pp<<endl;
      cout<<"Rating: "<<set.movesByid[MVsearchid].rating<<endl;
+     cout<<"Discription: "<<set.movesByid[MVsearchid].discription<<endl;
     }
 
     else
@@ -553,7 +780,58 @@ void Brain::searchball(string finput)
     }
   };
 
-  
+
+void Brain::searchdis(string jinput)
+{
+
+    if(set.disbypid.count(jinput) > 0)
+    {
+        cout<<"Pk name: "<<jinput<<"Found!"<<endl;
+        cout<<"Description: "<<set.disbypid[jinput].discription<<endl;
+    }
+
+    else
+    {
+        cout<<"Pk : "<<jinput<<" not found"<<endl;
+    }
+};
+
+void Brain::searchinfo(string kinput)
+{
+
+    int pkid1;
+
+    if(isInt(kinput))
+    {
+        pkid1 = stoi(kinput);
+    }
+        
+        else
+        {
+            cout<<"Info for pokemon with id "<<kinput<<" not found!"<<endl;
+            return;
+        }
+    
+
+    if(set.infobyid.count(pkid1) > 0)
+    {
+     cout<<"Pokemon ID "<< set.infobyid[pkid1].pid<<"!"<<endl;
+     cout<<"Pokemon ID: "<< set.infobyid[pkid1].pid<<endl;
+     cout<<"Height: "<<set.infobyid[pkid1].height<<endl;
+     cout<<"Weight: "<<set.infobyid[pkid1].weight<<endl;
+     cout<<"Genus: "<<set.infobyid[pkid1].genus<<endl;
+     cout<<"Color: "<<set.infobyid[pkid1].color<<endl;
+     cout<<"Habitat: "<<set.infobyid[pkid1].habitat<<endl;
+     cout<<"Happiness: "<<set.infobyid[pkid1].happiness<<endl;
+     cout<<"Growth Rate: "<<set.infobyid[pkid1].growth_rate<<endl;
+    }
+
+    else
+    {
+        cout<<"Error: pokemon id : "<<pkid1<<" not found !"<<endl;
+    }
+
+}
 
 void Brain::printmoveset(string cinput)
 {
@@ -580,7 +858,7 @@ void Brain::printmoveset(string cinput)
 
     if (set.movesetBypokeid.count(searchPokeid) > 0)
     {
-        cout<<"The moveset for the pokemon with ID: "<<searchPokeid<<":"<<endl;
+        cout<<"The moveset for the pokemon with ID: "<<searchPokeid<<" can learn the following moves:"<<endl;
     
         for ( Movesets ms : set.movesetBypokeid[searchPokeid])
         {
@@ -590,8 +868,7 @@ void Brain::printmoveset(string cinput)
             {
                 Moves aMove = set.movesByid[moveID];
 
-                cout<<"The Pokemon with ID: "<<searchPokeid<<" Can learn "<<aMove.name<<" at "<<ms.level<<" By "<<ms.learn_methord<<endl;
-                cout<<"Move Info :"<<endl;
+                cout<<" At "<<ms.level<<" By "<<ms.learn_methord<<endl<<endl;
 
                 cout<<"Name :"<<aMove.name<<endl;
                 cout<<"Move Type :"<<aMove.type<<endl;
@@ -599,7 +876,7 @@ void Brain::printmoveset(string cinput)
                 cout<<"Move Power :"<<aMove.power<<endl;
                 cout<<"Move Accuracy :"<<aMove.accuracy<<endl;
                 cout<<"Move PP :"<<aMove.pp<<endl;
-                cout<<"Move Rating : "<<aMove.rating<<endl;
+                cout<<"Move Rating : "<<aMove.rating<<endl<<endl<<endl;
             }
             
         }
@@ -611,6 +888,53 @@ void Brain::printmoveset(string cinput)
         cout<<"No moves found for Pokemon with ID "<<searchPokeid<<endl;
     }
 };
+
+
+
+void Brain::searchEvo_tree(string linput)
+{
+    int pkid3;
+    int treeid;
+
+    if (isInt(linput))
+    {
+        pkid3 = stoi(linput);
+    }
+
+    if (set.pokeToTreeId.count(pkid3) > 0)
+    {
+        treeid = set.pokeToTreeId[pkid3];
+    }
+    
+    else
+    {
+        cout<<"Pokemon with id: "<<linput<<" either has no evolutions or doesn't exist"<<endl;
+        return;
+    }
+
+    if (set.evotreeByTreeId.count(treeid) > 0)
+    {
+    for ( evo_tree et : set.evotreeByTreeId[treeid])
+        {
+            cout<<"Evotree for pokemon with id: "<<linput<<"Found!"<<endl;
+
+            cout<<"Tree id: "<<et.tree_id<<endl;
+            cout<<"Evolving id: "<<et.from_id<<endl;
+            cout<<"Evolution id: "<<et.to_id<<endl;
+            cout<<"Catylist: "<<et.catylist<<endl;
+            cout<<"Level Requirements: "<<et.level_req<<endl;
+            cout<<"Items: "<<et.item<<endl;
+            cout<<"Conditions: "<<et.conditions<<endl;
+        }
+        
+    }
+    
+    else
+    {
+        cout<<"No Evo Tree found for Pokemon with ID "<<pkid3<<endl;
+    }
+};
+
 
 
 unordered_map<string , float> Brain::pokemon_typematchup_calc(string pokename)
@@ -1699,4 +2023,97 @@ for(pokescored pk : final5)
              
     i++;
 }
+};
+
+vector<int> Brain::filter_search(const string& input1)
+{
+    int rid;
+    string input2;
+    vector<pokescored>candidpool;
+    vector<int> filtered_results;
+
+    if (input1.empty())
+    {
+    for (int ids = 1; ids <= 721; ids++)
+    {
+        if (set.PokedexByid.count(ids) > 0)
+        {
+            filtered_results.push_back(ids);
+        }
+    }
+    }
+    
+    else
+    {
+        input2 = cap_conversion(input1);
+
+        for (int ids = 1; ids <= 721; ids++)
+        {
+            if (set.PokedexByid.count(ids) > 0)
+            {
+                int inputindx = 0;
+                int matchedaplhabet = 0;
+                float score = 100.0;
+                bool atleast2alp = false;
+                const string & pkn = cap_conversion(set.PokedexByid[ids].name);
+
+                for (char z : input2)
+                {
+                int counter = 0;
+
+                    for (char y : pkn)
+                    {
+                    if (z != y) 
+                    {
+                        ++counter; 
+                        continue;
+                    }
+
+                   
+                    if(z == y)
+                    {
+                        score -= 20.0;
+                        score += counter;
+                        ++matchedaplhabet;
+                        
+                        if(counter == inputindx)
+                        {
+                            score -=10.0;
+                        }
+                        counter = 0;
+
+                        if(inputindx == 0 || inputindx == 1  )
+                        {
+                            atleast2alp = true;
+                        }
+
+                        break; 
+                    }
+                    }
+                }
+                
+                if (input2.size() <= 2)
+                {
+                    if(matchedaplhabet >=1) candidpool.push_back({ids , score});
+                    else{continue;}
+                }
+
+                else if (input2.size() >= 3 && atleast2alp == true && matchedaplhabet > 2){ candidpool.push_back({ids , score}); }
+            }
+        }
+
+        sort(candidpool.begin(), candidpool.end(), [](const pokescored& a, const pokescored& b) 
+        {
+        return a.score < b.score; // < sorts from lowest to highest
+        }
+        );
+    }
+
+for (pokescored dud : candidpool )
+{
+    rid = dud.pkid;
+    if (set.PokedexByid.count(rid) > 0) filtered_results.push_back(rid);
+}
+
+return filtered_results;
 };
