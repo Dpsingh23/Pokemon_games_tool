@@ -24,6 +24,18 @@ enum PokedexTab {
     TAB_ABILITIES   = 6
 };
 
+enum MovesFilterMode {
+    MOVES_FILTER_ALL   = 0,
+    MOVES_FILTER_MOVES = 1,
+    MOVES_FILTER_BALLS = 2
+};
+
+struct MoveOrBallEntry {
+    bool isBall           = false;
+    const Moves* move     = nullptr;
+    const Pokeballs* ball = nullptr;
+};
+
 struct MenuButton {
     const char* id;
     const char* label;
@@ -32,7 +44,7 @@ struct MenuButton {
     AppScreen targetScreen;
 };
 
-// Lazy-loads small grid sprites only when needed
+// Lazy-loads small grid sprites only when needed (Portable relative path!)
 struct SpriteCache {
     std::unordered_map<int, Texture2D> textures;
 
@@ -40,8 +52,7 @@ struct SpriteCache {
         auto it = textures.find(pokeId);
         if (it != textures.end()) return it->second;
 
-        std::string path = "/home/dp/Project/Pokemon_games_tool/assets/sprites/"
-                         + std::to_string(pokeId) + ".png";
+        std::string path = "assets/sprites/" + std::to_string(pokeId) + ".png";
 
         Texture2D tex{};
         if (FileExists(path.c_str())) {
@@ -65,11 +76,14 @@ struct SpriteCache {
 struct UIState {
     AppScreen currentScreen = SCREEN_MAIN_MENU;
 
-    // Backgrounds
-    Texture2D bg0{};        // Idle Main Menu (bg0.png)
-    Texture2D bg0Pressed{}; // Pressed Main Menu (bg0.1.png)
-    Texture2D bg1{};        // Pokédex Base Background (bg1.png)
-    Texture2D bg1Resized{}; // Pokédex Resized Background (bg1.1.png)
+    // Backgrounds & Card Templates
+    Texture2D bg0{};         // Idle Main Menu (bg0.png)
+    Texture2D bg0Pressed{};  // Pressed Main Menu (bg0.1.png)
+    Texture2D bg1{};         // Pokédex Base Background (bg1.png)
+    Texture2D bg1Resized{};  // Pokédex Resized Background (bg1.1.png)
+    Texture2D bg2{};         // Moves & Pokéballs Base Background (bg2.png)
+    Texture2D bg2Resized{};  // Moves & Pokéballs Resized Background (bg2.1.png)
+    Texture2D moveCardTex{}; // Moves & Pokéballs Card Template (assets/bg/card.png — 240x67)
 
     // Main Menu center circle cutout shader
     Shader circleMaskShader{};
@@ -125,20 +139,39 @@ struct UIState {
     int locBtnRadius   = -1;
     int locSwapGold    = -1;
 
-    // Dual-size Custom App Font (JetBrains Mono inside /fonts/)
+    // Dual-size Custom App Font (JetBrains Mono inside fonts/)
     Font appFont{};
     Font appFontSmall{};
     bool hasCustomFont      = false;
     bool hasCustomFontSmall = false;
 
-    // Resizable 3-Panel Splitters (Grid | Main Display | Result Box)
+    // Pokédex Resizable 3-Panel Splitters (Grid | Main Display | Result Box)
     bool   customLayout    = false;
-    float  splitXRatio     = 0.5065f;
+    float  splitXRatio     = 0.5000f;
     float  splitYRatio     = 0.6927f;
     bool   draggingSplitX  = false;
     bool   draggingSplitY  = false;
     double lastSplitXClick = -1.0;
     double lastSplitYClick = -1.0;
+
+    // Screen 2 (Moves & Pokéballs — bg2.png): Search Bar, Card Grid & Right Display
+    std::string movesSearchText;
+    bool            movesSearchFocused     = false;
+    MovesFilterMode movesFilterMode        = MOVES_FILTER_ALL;
+    std::vector<MoveOrBallEntry> movesList;
+    MoveOrBallEntry selectedMoveOrBall{};
+    float movesListScrollY         = 0.0f;
+    float movesListScrollTargetY   = 0.0f;
+    float movesInfoScrollY         = 0.0f;
+    float movesInfoScrollTargetY   = 0.0f;
+    float movesInfoContentHeight   = 0.0f;
+    RenderTexture2D movesListTarget{};
+    RenderTexture2D movesInfoTarget{};
+
+    bool   movesCustomLayout    = false;
+    float  movesSplitXRatio     = 0.5002f; // Dead-center between 1354 and 1399 on bg2.png!
+    bool   draggingMovesSplitX  = false;
+    double lastMovesSplitXClick = -1.0;
 
     // Window Overlay / NDS Compact Mode state (F2 Pin | F3 NDS | F4 Borderless | F5 Reset)
     bool isPinned     = true;

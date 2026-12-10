@@ -252,7 +252,7 @@ bool Pokeset::loadData()
     string attype;// a helper variable for type calculation
                           
     //comman directory for the spreadsheets
-    const string DATA_DIR = "/home/dp/Project/Pokemon_games_tool/data/";
+    const string DATA_DIR = "data/";
     // loading csv spreadsheets
     ifstream pokemons(DATA_DIR + "pokemon.csv");
     ifstream Chart (DATA_DIR + "Type_chart.csv");
